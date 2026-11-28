@@ -8,7 +8,7 @@ Ubicación: `backend/`
 
 ## Estado actual
 
-El backend tiene un servidor Express con autenticación conectada a PostgreSQL (registro, login con JWT, `/me` y control de acceso por roles), un CRUD de cursos para administradores, un CRUD de módulos y temas para administradores y docentes editores, y el aprendizaje del estudiante con datos reales: sus cursos, el contenido publicado, los intentos de actividades (iniciar, guardar, entregar y calificar en el servidor), resultados, progreso, actividad reciente, minutos por día y la recomendación del motor adaptativo (Python) por inscripción y tema. La API está documentada con OpenAPI y Swagger UI.
+El backend tiene un servidor Express con autenticación conectada a PostgreSQL (registro, login con JWT, `/me` y control de acceso por roles), un CRUD de cursos para administradores, un CRUD de módulos y temas para administradores y docentes editores, y el aprendizaje del estudiante con datos reales: sus cursos, el contenido publicado, los intentos de actividades (iniciar, guardar, entregar y calificar en el servidor), resultados, progreso, actividad reciente, minutos por día y la recomendación del motor adaptativo (Python) por inscripción y tema. La API está documentada con OpenAPI y Swagger UI. También incluye la administración de usuarios y roles para administradores (migración 011) y la revalidación de cuenta y roles en cada petición.
 
 Los endpoints del Dashboard antiguo (`/api/students/:id` y `/progress`) también usan ya datos reales (`"simulado": false`); ver "Endpoints de estudiantes". Ya no queda ningún dato simulado en el backend.
 
@@ -75,6 +75,14 @@ Flujo de una petición: ruta → middlewares (token, permisos, validación) → 
 | GET | `/api/cursos/:id` | Consulta un curso | Admin |
 | PUT | `/api/cursos/:id` | Edita un curso | Admin |
 | PATCH | `/api/cursos/:id/estado` | Activa o archiva un curso | Admin |
+| GET | `/api/admin/usuarios` | Lista usuarios (paginada, con filtros) | Admin |
+| POST | `/api/admin/usuarios` | Crea un usuario con un rol | Admin |
+| GET | `/api/admin/usuarios/:id` | Consulta un usuario | Admin |
+| PATCH | `/api/admin/usuarios/:id` | Edita nombre, apellido y correo | Admin |
+| PATCH | `/api/admin/usuarios/:id/estado` | Bloquea o reactiva la cuenta | Admin |
+| POST | `/api/admin/usuarios/:id/roles` | Agrega un rol sin quitar los demás | Admin |
+| DELETE | `/api/admin/usuarios/:id/roles/:rol` | Revoca un rol | Admin |
+| PUT | `/api/admin/usuarios/:id/rol-academico` | Cambia entre ESTUDIANTE y DOCENTE | Admin |
 | GET | `/api/modulos` | Lista módulos de un curso | Admin / docente editor |
 | POST | `/api/modulos` | Crea un módulo | Admin / docente editor |
 | PUT | `/api/modulos/:id` | Edita un módulo | Admin / docente editor |
@@ -215,6 +223,38 @@ Usa las funciones de PostgreSQL de la migración 005 (`crear_curso_admin`, `list
 
 Mapeo de errores de la base: `42501` → 403, `22023` → 400, `P0002` → 404, `23505` → 409 (código duplicado), `55000` → 409 (estado incompatible).
 
+## Administración de usuarios (solo administrador)
+
+Usa las funciones de la migración 011 (`listar_usuarios_admin`, `obtener_usuario`, `crear_usuario_admin`, `actualizar_usuario_admin`, `cambiar_estado_usuario_admin`, `asignar_rol_usuario`, `desactivar_rol_usuario`, `cambiar_rol_academico`). El actor sale siempre del token y la base vuelve a validar que sea administrador activo. Archivos: `routes/userAdminRoutes.js`, `controllers/userAdminController.js`, `services/userAdminService.js`, `models/userAdminModel.js` y `dtos/userAdmin.dto.js`. Permiso: `users:manage`.
+
+Respuesta: `{ "success": true, "data": usuario }` con `usuario = { id, nombre, apellido, email, activo, creadoEn, actualizadoEn, rolesActivos, rolPrincipal }`. `rolesActivos` es la lista completa y `rolPrincipal` el de mayor jerarquía (`null` si no tiene ninguno). Nunca se devuelve el hash de la contraseña.
+
+- `GET /api/admin/usuarios`: `limite` (1 a 100, por defecto 50), `desplazamiento`, `activo` (`true` o `false`), `rol` y `busqueda` (nombre, apellido o correo). No devuelve el total: si llegan menos de `limite` elementos, es la última página.
+- `POST /api/admin/usuarios`: `nombre`, `apellido`, `email`, `password` (8 a 72 caracteres) y `rol`. El hash bcrypt se calcula en el servidor **antes** de llamar a SQL, porque la 011 toma un candado global y las transacciones deben ser cortas.
+- `PATCH /api/admin/usuarios/:id`: `nombre`, `apellido` y `email`. No cambia contraseña, estado ni roles.
+- `PATCH /api/admin/usuarios/:id/estado`: `{ "activo": true|false }`. Es la baja lógica: conserva roles, inscripciones, intentos y asignaciones y se puede revertir. No se borran usuarios.
+- `POST /api/admin/usuarios/:id/roles`: `{ "rol": "..." }` **agrega** o reactiva un rol sin quitar los demás.
+- `DELETE /api/admin/usuarios/:id/roles/:rol`: revoca el rol (la asignación queda inactiva).
+- `PUT /api/admin/usuarios/:id/rol-academico`: `{ "rol": "ESTUDIANTE" | "DOCENTE" }` desactiva el contrario y activa el pedido en una sola operación, conservando `ADMINISTRADOR`.
+
+Reglas de negocio (las valida la base de datos salvo la indicada):
+
+- `ADMINISTRADOR` puede convivir con `ESTUDIANTE` o `DOCENTE`; `ESTUDIANTE` y `DOCENTE` activos a la vez se rechazan con `409`.
+- Debe quedar siempre al menos un administrador activo (`409`).
+- Quitar `DOCENTE` desactiva sus asignaciones como editor de curso y docente de sección. Quitar `ESTUDIANTE` se rechaza con `409` si tiene un intento en curso.
+- La cuenta debe estar activa para asignarle roles (`409`).
+- **Regla de la API (no de la base de datos):** un administrador no puede cambiar su propio estado ni sus roles (`403`).
+- Los DTO son estrictos: cualquier campo no documentado (por ejemplo `password_hash`) se rechaza con `400`.
+- Un usuario puede quedar sin roles; entonces no tiene acceso a la API.
+
+Mapeo de errores: `42501` → 403, `22023` → 400, `P0002` → 404, `23505` → 409, `55000` → 409.
+
+### Revalidación del token en cada petición
+
+`verifyToken` es asíncrono: además de verificar la firma del JWT, llama a `obtener_usuario(actor, actor)` en **cada petición** y construye `req.user` con el `rol` (principal) y `roles` **actuales** de la base. Un token emitido antes de bloquear la cuenta o revocar un rol pierde el acceso de inmediato: cuenta bloqueada o sin roles → `401`; rol perdido → `403`. El rol que viaja dentro del token ya no se usa para autorizar. Cuesta una consulta corta por petición.
+
+Probado con datos reales: bloqueo y repetición con el mismo token (401), revocación de `ADMINISTRADOR` con token viejo (403), cuenta sin roles (401), cambio de rol académico conservando `ADMINISTRADOR`, asignar `ESTUDIANTE` a un `DOCENTE` (409), estudiante en ruta de administrador (403) y administrador sobre sí mismo (403).
+
 ## CRUD de módulos y temas
 
 Usa las funciones de la migración 006 (`crear_modulo`, `listar_modulos_por_curso`, `obtener_modulo`, `actualizar_modulo`, `cambiar_estado_modulo`, `eliminar_modulo` y sus equivalentes de tema). Respuesta: `{ "success": true, "data": ... }`. El actor sale siempre del token.
@@ -256,6 +296,8 @@ El motor está en `adaptive-engine/` (Python y Pandas, de Daniel). El backend lo
 - El cuestionario nunca incluye `es_correcta` ni explicaciones; el backend no puede leer `opciones_respuestas.es_correcta` y la calificación se hace solo en el servidor.
 - En las rutas del estudiante, el usuario sale del token y la base valida la propiedad de la inscripción, el intento y la respuesta (otro estudiante recibe `403`).
 - Los errores de la base se traducen a códigos HTTP sin exponer el texto interno de SQL.
+- Cada petición protegida revalida cuenta y roles en la base; un token anterior a un bloqueo o a una revocación pierde el acceso de inmediato.
+- El registro público usa `registrar_estudiante` (rol fijo `ESTUDIANTE` dentro de la base).
 
 ## CORS y conexión con el frontend
 
@@ -268,27 +310,32 @@ Con el servidor encendido: http://localhost:3000/api/docs (JSON en `/api/docs.js
 ## Roles y permisos
 
 - Roles (`ESTUDIANTE`, `DOCENTE`, `ADMINISTRADOR`) definidos en `src/config/roles.js`; deben coincidir con `roles.codigo` en PostgreSQL y el servidor lo verifica al arrancar.
-- Permisos por rol en `src/config/permissions.js` (incluye `courses:manage`, `content:read` y `content:write`).
+- Permisos por rol en `src/config/permissions.js` (incluye `users:manage`, `courses:manage`, `content:read` y `content:write`).
 - Rutas protegidas con `verifyToken` y `requireRole(...)` o `requirePermission('permiso')`.
-- El registro público siempre crea usuarios `ESTUDIANTE`, para evitar escalada de privilegios.
-- El token guarda `id` y `rol`; si el rol cambia, el token anterior conserva el valor hasta que expire.
+- El registro público siempre crea usuarios `ESTUDIANTE`, para evitar escalada de privilegios (función `registrar_estudiante`).
+- El token guarda `id` y `rol`, pero **no se usa para autorizar**: `verifyToken` consulta la base en cada petición y usa el rol actual. Un cambio de rol o un bloqueo se aplica de inmediato.
+- Un usuario puede tener varios roles activos (`req.user.roles`); `req.user.rol` es el de mayor jerarquía.
 
 ## Configuración
 
-Variables en `backend/.env` (no se sube a GitHub; el ejemplo está en `.env.example`): `PORT`, `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `JWT_SECRET` y `CORS_ORIGIN`. `PYTHONUTF8=1` y `PYTHONIOENCODING=utf-8` (necesarias en Windows para los acentos del motor). Opcional: `PYTHON_EXECUTABLE`. `DB_USER` debe ser `plataforma_backend`. Sin `JWT_SECRET` el servidor no arranca.
+Variables en `backend/.env` (no se sube a GitHub; el ejemplo está en `.env.example`): `PORT`, `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `JWT_SECRET` y `CORS_ORIGIN`. Para una base remota: `DB_SSL` (`true` si el servidor exige SSL; por defecto `false`), `DB_SSL_REJECT_UNAUTHORIZED` (`false` solo con certificado autofirmado) y `DB_CONNECT_TIMEOUT_MS` (por defecto 5000). `PYTHONUTF8=1` y `PYTHONIOENCODING=utf-8` (necesarias en Windows para los acentos del motor). Opcional: `PYTHON_EXECUTABLE`. `DB_USER` debe ser `plataforma_backend`. Sin `JWT_SECRET` el servidor no arranca.
+
+**Arranque:** `cd backend`, `npm install` y `npm start`. Al iniciar, el servidor verifica que los tres roles existan en la base; si falta algo, muestra `No se pudo iniciar: ...` y termina. Las migraciones y los seeds nunca se ejecutan al arrancar.
+
+**Base de datos central:** el backend se apunta a otra base cambiando `DB_HOST`, `DB_PORT`, `DB_NAME` y `DB_PASSWORD` en el `.env`, sin tocar el código; `DB_USER` sigue siendo `plataforma_backend`. La contraseña se recibe por un canal privado y nunca se sube al repositorio. El acceso de red (VPN, túnel o red privada) lo prepara el responsable de la base. La base central debe tener aplicadas las migraciones 001 a 011 y el script de seguridad; si no hay conexión, el servidor falla en pocos segundos (`DB_CONNECT_TIMEOUT_MS`).
 
 ## Base de datos
 
 PostgreSQL con la base `motor_adaptativo`, elaborada por el compañero de base de datos (carpeta `database/`):
 
-- Se aplican en orden: `001`, `002`, `003`, `security/001_roles_permisos.sql`, `004` (inscripciones), `005` (CRUD de cursos), `006` (CRUD de módulos y temas), `007` (lectura de contenido y cuestionarios del estudiante) y `008` (consultas de integración: selector docente, inscripciones, resultados, progreso, actividad reciente, minutos y motor). El seed inicial es obligatorio porque inserta los roles.
+- Se aplican en orden: `001`, `002`, `003`, `security/001_roles_permisos.sql`, `004` (inscripciones), `005` (CRUD de cursos), `006` (CRUD de módulos y temas), `007` (lectura de contenido y cuestionarios del estudiante), `008` (consultas de integración: selector docente, inscripciones, resultados, progreso, actividad reciente, minutos y motor), `009` (dificultad y candidatas), `010` (gestión de actividades, preguntas y opciones; aún sin endpoints) y `011` (usuarios y roles; **obligatoria**, el backend usa `registrar_estudiante` y `obtener_usuario`; se aplica después de la 010). El seed inicial es obligatorio porque inserta los roles.
 - 17 tablas y la vista `resultados_actividades`. La escritura de intentos, inscripciones, cursos, módulos y temas se hace solo mediante funciones.
 - Los usuarios del seed inicial tienen hash ficticio y no inician sesión. Para probar: `POST /api/auth/register`, o las cuentas demo: administrador (`datos_prueba_administrador.sql`), estudiante (`datos_prueba_actividades_intentos.sql`) y docente (`datos_prueba_docente.sql`), que piden un hash bcrypt generado con bcryptjs.
 - El seed `datos_prueba_actividades_intentos.sql` crea al estudiante demo con el curso `DEMO-003` (práctica con promedio 50, evaluación con nota 100 y una práctica sin intentos).
 - El seed `datos_prueba_integracion_resultados.sql` (no pide hash; usa al estudiante demo) agrega el curso `DEMO-SQL-007`: tres temas (SQL SELECT, SQL WHERE y SQL JOIN), cuatro actividades y nueve intentos calificados repartidos en dos semanas, con promedios 91.67, 66.67 y 16.67. Sirve para probar resultados, progreso, minutos y las tres acciones del motor.
 - Las migraciones 007 y 008 y los seeds con `\prompt` deben ejecutarse con `psql` (pgAdmin no entiende esos comandos). Cada migración se aplica una sola vez; las pruebas (`database/test/pruebas_migracion_007.sql`, `pruebas_migracion_008.sql` y `pruebas_seed_integracion_resultados.sql`) revierten sus cambios.
 - Roles de PostgreSQL: `plataforma_backend` (conexión de Express, escritura solo por funciones) y `plataforma_operaciones` (interno).
-- El registro crea el usuario y su rol en una sola transacción.
+- El registro llama a `registrar_estudiante`, que crea el usuario y su rol `ESTUDIANTE` de forma atómica. `plataforma_backend` ya no puede hacer `UPDATE` ni `DELETE` directos sobre `usuarios` y `usuario_roles`; conserva `INSERT` hasta ejecutar `security/002_cerrar_registro_directo.sql`, que se aplica solo cuando lo coordine el responsable de la base.
 
 ## Trabajo realizado
 
@@ -387,6 +434,10 @@ Frontend → Backend / API → Base de datos → Motor adaptativo → Recomendac
 
 ## Próximos pasos
 
+- Cerrar el registro directo (`security/002_cerrar_registro_directo.sql`) cuando el cambio de `userModel.create` esté en `main` y se haya comprobado registro y login.
+- Endpoints para gestionar actividades, preguntas y opciones con las funciones de la migración 010.
+- Conectar la pantalla de usuarios del frontend con `/api/admin/usuarios` (hoy usa datos simulados y espera un solo `rol`).
+- Conectar el backend a la base central cuando el responsable entregue el acceso.
 - Que el frontend use la recomendación por `inscripcionId` y `temaId` (después se retira la ruta por nombre) y muestre un guion cuando una variación llegue en `null`.
 - Endpoint de inscripción con la función `inscribir_estudiante` (falta una consulta de secciones abiertas para que el estudiante elija).
 - Guardar capturas diarias del progreso si se quiere calcular `porcentajeSemanal`.

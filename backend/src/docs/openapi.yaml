@@ -22,6 +22,8 @@ tags:
     description: Selector de cursos y CRUD de módulos y temas (administrador o docente editor del curso)
   - name: Aprendizaje del estudiante
     description: Cursos, contenido publicado, intentos, resultados, progreso y recomendación del estudiante autenticado. Todas las rutas son de autoservicio (rol ESTUDIANTE) y el estudiante sale siempre del token.
+  - name: Administración de usuarios
+    description: Gestión de usuarios y roles (solo ADMINISTRADOR). Un usuario puede tener varios roles activos; ADMINISTRADOR convive con un rol académico (ESTUDIANTE o DOCENTE), y ESTUDIANTE y DOCENTE no pueden estar activos a la vez. Nunca se devuelve el hash de la contraseña. Eliminar un usuario es una baja lógica (bloquear la cuenta).
 
 paths:
   /api/health:
@@ -394,6 +396,294 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CourseResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/ServerError'
+
+  /api/admin/usuarios:
+    get:
+      tags: [Administración de usuarios]
+      operationId: listUsers
+      summary: Lista usuarios
+      description: |
+        Solo administrador. Paginación estable por id. No devuelve el total de usuarios: si `data` trae menos elementos que `limite`, es la última página.
+        `rol` filtra por asignaciones **activas**. `busqueda` compara con nombre, apellido y correo (sin distinguir mayúsculas).
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: limite
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 50 }
+        - name: desplazamiento
+          in: query
+          schema: { type: integer, minimum: 0, default: 0 }
+        - name: activo
+          in: query
+          description: Filtra por cuenta activa (`true`) o bloqueada (`false`)
+          schema: { type: boolean }
+        - name: rol
+          in: query
+          schema: { type: string, enum: [ESTUDIANTE, DOCENTE, ADMINISTRADOR] }
+        - name: busqueda
+          in: query
+          schema: { type: string, maxLength: 254 }
+      responses:
+        '200':
+          description: Lista de usuarios
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserListResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/ServerError'
+    post:
+      tags: [Administración de usuarios]
+      operationId: createUser
+      summary: Crea un usuario con un rol
+      description: |
+        Solo administrador. Crea la cuenta con **un** rol inicial. La contraseña se convierte en hash bcrypt en el servidor; el cliente nunca envía hashes. Se rechazan campos no documentados (400).
+        El correo se guarda en minúsculas y es único sin distinguir mayúsculas (409 si ya existe).
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateUserBody'
+      responses:
+        '201':
+          description: Usuario creado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/ServerError'
+  /api/admin/usuarios/{id}:
+    get:
+      tags: [Administración de usuarios]
+      operationId: getUser
+      summary: Consulta un usuario
+      description: Solo administrador.
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/UserId'
+      responses:
+        '200':
+          description: Usuario
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/ServerError'
+    patch:
+      tags: [Administración de usuarios]
+      operationId: updateUser
+      summary: Edita nombre, apellido y correo
+      description: |
+        Solo administrador. Recibe los tres campos completos. No cambia contraseña, estado ni roles (tienen operaciones propias).
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/UserId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateUserBody'
+      responses:
+        '200':
+          description: Usuario actualizado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/ServerError'
+  /api/admin/usuarios/{id}/estado:
+    patch:
+      tags: [Administración de usuarios]
+      operationId: changeUserStatus
+      summary: Bloquea o reactiva una cuenta
+      description: |
+        Solo administrador. Es la **baja lógica** del usuario: conserva roles, inscripciones, intentos y asignaciones, y es reversible. Una cuenta bloqueada pierde el acceso de inmediato, incluso con un token todavía vigente (401).
+        Reglas: un administrador no puede cambiar su propio estado (403) y debe quedar al menos un administrador activo (409).
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/UserId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserStatusBody'
+      responses:
+        '200':
+          description: Estado actualizado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/ServerError'
+  /api/admin/usuarios/{id}/roles:
+    post:
+      tags: [Administración de usuarios]
+      operationId: assignUserRole
+      summary: Asigna o reactiva un rol (sin quitar los demás)
+      description: |
+        Solo administrador. **Agrega** el rol; no reemplaza a los otros. Repetirlo sobre un rol ya activo no cambia nada.
+        ADMINISTRADOR puede convivir con ESTUDIANTE o DOCENTE. Asignar ESTUDIANTE a un DOCENTE (o al revés) se rechaza con 409: para pasar de uno a otro usar `PUT /api/admin/usuarios/{id}/rol-academico`.
+        Reglas: un administrador no cambia sus propios roles (403). La cuenta debe estar activa (409).
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/UserId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserRoleBody'
+      responses:
+        '200':
+          description: Rol asignado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/ServerError'
+  /api/admin/usuarios/{id}/roles/{rol}:
+    delete:
+      tags: [Administración de usuarios]
+      operationId: removeUserRole
+      summary: Revoca un rol (baja lógica de la asignación)
+      description: |
+        Solo administrador. La asignación no se borra: queda inactiva. Revocar un rol que no está activo no cambia nada.
+        - Revocar DOCENTE desactiva también sus asignaciones como editor de curso y docente de sección; volver a darle el rol **no** las reactiva.
+        - Revocar ESTUDIANTE se rechaza (409) si tiene un intento EN_CURSO.
+        - Revocar ADMINISTRADOR se rechaza (409) si es el último administrador activo.
+        - Un usuario puede quedar sin roles: entonces no tiene acceso a la API.
+        Un administrador no cambia sus propios roles (403).
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/UserId'
+        - name: rol
+          in: path
+          required: true
+          schema: { type: string, enum: [ESTUDIANTE, DOCENTE, ADMINISTRADOR] }
+      responses:
+        '200':
+          description: Rol revocado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/ServerError'
+  /api/admin/usuarios/{id}/rol-academico:
+    put:
+      tags: [Administración de usuarios]
+      operationId: changeAcademicRole
+      summary: Cambia entre ESTUDIANTE y DOCENTE de forma atómica
+      description: |
+        Solo administrador. Desactiva el rol académico contrario y activa el pedido en una sola operación; **conserva ADMINISTRADOR** si lo tiene. Es el cambio que debe usar un selector Estudiante/Docente.
+        Se rechaza (409) si la cuenta está bloqueada o si al pasar a DOCENTE el usuario tiene un intento EN_CURSO. Un administrador no cambia sus propios roles (403).
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/UserId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AcademicRoleBody'
+      responses:
+        '200':
+          description: Rol académico actualizado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -1167,7 +1457,8 @@ components:
       type: http
       scheme: bearer
       bearerFormat: JWT
-      description: Token obtenido en `POST /api/auth/login`.
+      description: |
+        Token obtenido en `POST /api/auth/login`. En **cada petición** el servidor revalida en la base de datos que la cuenta siga activa y con roles, y toma el rol **actual** de la base (no el del token). Si se bloquea la cuenta o se le quitan todos los roles, el token deja de servir de inmediato (401); si pierde un rol, pierde ese acceso (403).
 
   parameters:
     StudentId:
@@ -1262,6 +1553,16 @@ components:
         minimum: 1
         example: 48
 
+    UserId:
+      name: id
+      in: path
+      required: true
+      description: Id del usuario
+      schema:
+        type: integer
+        minimum: 1
+        example: 16
+
   responses:
     BadRequest:
       description: Datos inválidos o JSON mal formado
@@ -1270,7 +1571,7 @@ components:
           schema:
             $ref: '#/components/schemas/ValidationError'
     Unauthorized:
-      description: Credenciales inválidas, o token requerido, inválido o expirado
+      description: Credenciales inválidas, o token requerido, inválido o expirado, o cuenta bloqueada o sin roles activos
       content:
         application/json:
           schema:
@@ -1325,6 +1626,82 @@ components:
             message: El motor de recomendación no está disponible
 
   schemas:
+    UserSummary:
+      type: object
+      description: Ficha segura de un usuario. Nunca incluye la contraseña ni su hash.
+      required: [id, nombre, apellido, email, activo, creadoEn, actualizadoEn, rolesActivos, rolPrincipal]
+      properties:
+        id: { type: integer, example: 16 }
+        nombre: { type: string, example: Prueba }
+        apellido: { type: string, example: Registro }
+        email: { type: string, example: prueba.registro1@example.com }
+        activo:
+          type: boolean
+          description: "`false` = cuenta bloqueada (sin acceso aunque conserve roles)"
+        creadoEn: { type: string, format: date-time }
+        actualizadoEn: { type: string, format: date-time }
+        rolesActivos:
+          type: array
+          description: Asignaciones activas, ordenadas ADMINISTRADOR > DOCENTE > ESTUDIANTE. Vacío si no tiene ninguna.
+          items: { type: string, enum: [ADMINISTRADOR, DOCENTE, ESTUDIANTE] }
+          example: [ADMINISTRADOR, DOCENTE]
+        rolPrincipal:
+          type: string
+          nullable: true
+          enum: [ADMINISTRADOR, DOCENTE, ESTUDIANTE]
+          description: Rol de mayor jerarquía, útil para mostrar. `null` si no tiene roles activos.
+    UserResponse:
+      type: object
+      required: [success, data]
+      properties:
+        success: { type: boolean, example: true }
+        data:
+          $ref: '#/components/schemas/UserSummary'
+    UserListResponse:
+      type: object
+      required: [success, data]
+      properties:
+        success: { type: boolean, example: true }
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/UserSummary'
+    CreateUserBody:
+      type: object
+      additionalProperties: false
+      required: [nombre, apellido, email, password, rol]
+      properties:
+        nombre: { type: string, minLength: 1, maxLength: 50, example: Docente }
+        apellido: { type: string, minLength: 1, maxLength: 50, example: Nuevo }
+        email: { type: string, maxLength: 254, example: docente.nuevo@example.com }
+        password: { type: string, minLength: 8, maxLength: 72, example: Docente-2026! }
+        rol: { type: string, enum: [ESTUDIANTE, DOCENTE, ADMINISTRADOR] }
+    UpdateUserBody:
+      type: object
+      additionalProperties: false
+      required: [nombre, apellido, email]
+      properties:
+        nombre: { type: string, minLength: 1, maxLength: 50 }
+        apellido: { type: string, minLength: 1, maxLength: 50 }
+        email: { type: string, maxLength: 254 }
+    UserStatusBody:
+      type: object
+      additionalProperties: false
+      required: [activo]
+      properties:
+        activo: { type: boolean, example: false }
+    UserRoleBody:
+      type: object
+      additionalProperties: false
+      required: [rol]
+      properties:
+        rol: { type: string, enum: [ESTUDIANTE, DOCENTE, ADMINISTRADOR] }
+    AcademicRoleBody:
+      type: object
+      additionalProperties: false
+      required: [rol]
+      properties:
+        rol: { type: string, enum: [ESTUDIANTE, DOCENTE] }
     HealthResponse:
       type: object
       required: [status, service, timestamp]

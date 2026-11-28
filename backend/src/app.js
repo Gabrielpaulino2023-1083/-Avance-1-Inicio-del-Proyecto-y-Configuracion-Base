@@ -8,6 +8,7 @@ const healthRoutes = require('./routes/healthRoutes');
 const authRoutes = require('./routes/authRoutes');
 const studentRoutes = require('./routes/studentRoutes');
 const courseRoutes = require('./routes/courseRoutes');
+const userAdminRoutes = require('./routes/userAdminRoutes');
 const contentRoutes = require('./routes/contentRoutes');
 const studentLearningRoutes = require('./routes/studentLearningRoutes');
 const { notFound, errorHandler } = require('./middlewares/errorHandler');
@@ -26,6 +27,7 @@ app.use('/api/health', healthRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/students', studentRoutes);
 app.use('/api/cursos', courseRoutes);
+app.use('/api/admin/usuarios', userAdminRoutes);
 
 // Swagger ANTES de las rutas que usan app.use('/api', ...)
 app.get('/api/docs.json', (req, res) => res.json(openApiSpec));
