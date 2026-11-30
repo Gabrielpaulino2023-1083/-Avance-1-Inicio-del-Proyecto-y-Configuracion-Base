@@ -79,6 +79,32 @@ Las rutas protegidas necesitan el encabezado `Authorization: Bearer <token>`. Un
 
 El CRUD de cursos no borra registros: **eliminar es una baja lógica** (estado `ARCHIVADO`), para conservar el historial. Archivar se rechaza con `409` si el curso tiene ediciones planificadas, abiertas o en curso, y un curso archivado no se puede editar ni reactivar. La administración de cursos usa funciones de PostgreSQL y el administrador sale siempre del token, nunca del cuerpo de la petición.
 
+### Administración de usuarios (solo administrador)
+
+Usa las funciones de la migración 011 (`listar_usuarios_admin`, `obtener_usuario`, `crear_usuario_admin`, `actualizar_usuario_admin`, `cambiar_estado_usuario_admin`, `asignar_rol_usuario`, `desactivar_rol_usuario`, `cambiar_rol_academico`). El administrador sale siempre del token y la base vuelve a validar que sea administrador activo. Respuesta: `{ "success": true, "data": usuario }`, donde `usuario` es `{ id, nombre, apellido, email, activo, creadoEn, actualizadoEn, rolesActivos, rolPrincipal }`. **Nunca se devuelve el hash de la contraseña.**
+
+* `GET /api/admin/usuarios` — lista con paginación (`limite` de 1 a 100, `desplazamiento`) y filtros `activo`, `rol` y `busqueda`. No devuelve el total.
+* `GET /api/admin/usuarios/:id` — consulta un usuario.
+* `POST /api/admin/usuarios` — crea un usuario con **un** rol (`nombre`, `apellido`, `email`, `password`, `rol`). La contraseña se cifra en el servidor.
+* `PATCH /api/admin/usuarios/:id` — edita `nombre`, `apellido` y `email`.
+* `PATCH /api/admin/usuarios/:id/estado` — `{ "activo": true|false }`. Bloquear es la **baja lógica**: conserva roles, inscripciones e intentos y se puede revertir.
+* `POST /api/admin/usuarios/:id/roles` — `{ "rol": "..." }` agrega un rol **sin quitar los demás**.
+* `DELETE /api/admin/usuarios/:id/roles/:rol` — revoca un rol (la asignación queda inactiva, no se borra).
+* `PUT /api/admin/usuarios/:id/rol-academico` — `{ "rol": "ESTUDIANTE" | "DOCENTE" }` cambia de uno a otro de forma atómica y conserva `ADMINISTRADOR`.
+
+Reglas:
+
+* Un usuario puede tener varios roles activos. `ADMINISTRADOR` convive con `ESTUDIANTE` o `DOCENTE`, pero `ESTUDIANTE` y `DOCENTE` no pueden estar activos a la vez (`409`).
+* Siempre debe quedar al menos un administrador activo (`409`).
+* Un administrador **no puede cambiar su propio estado ni sus roles** (`403`). Es una regla de la API; la base de datos no la impone.
+* Quitar `DOCENTE` desactiva también sus asignaciones como editor de curso y docente de sección; volver a darle el rol no las reactiva. Quitar `ESTUDIANTE` se rechaza con `409` si tiene un intento en curso.
+* Se rechazan los campos no documentados (por ejemplo `password_hash`) con `400`.
+* Un usuario puede quedar sin roles; entonces no tiene acceso a la API.
+
+### Revalidación del token en cada petición
+
+`verifyToken` no se limita a verificar la firma del JWT: en **cada petición** consulta la base (`obtener_usuario`) y toma de ahí la cuenta y los roles **actuales**. Si se bloquea la cuenta o se le quitan todos los roles, el token deja de servir de inmediato (`401`); si pierde un rol, pierde ese acceso (`403`) aunque el token todavía no haya expirado. El rol del token ya no se usa para autorizar.
+
 ### Módulos y temas
 
 Respuesta `{ "success": true, "data": ... }`. Cada módulo incluye `totalTemas`. Campos: `nombre`, `descripcion`, `orden` y `estado` (`BORRADOR`, `PUBLICADO`, `ARCHIVADO`). Reglas, validadas por la base de datos:
@@ -177,7 +203,10 @@ Crear una base llamada `motor_adaptativo` y cargar en ella los scripts de la car
 7. `database/migrations/006_crud_modulos_temas.sql`
 8. `database/migrations/007_lectura_contenido_estudiantes.sql`
 9. `database/migrations/008_consultas_integracion.sql`
-10. `database/seeds/datos_prueba.sql` y luego `database/seeds/datos_prueba_modulos_temas.sql`
+10. `database/migrations/009_dificultad_candidatas.sql`
+11. `database/migrations/010_gestion_actividades_cuestionarios.sql`
+12. `database/migrations/011_usuarios_roles.sql`
+13. `database/seeds/datos_prueba.sql` y luego `database/seeds/datos_prueba_modulos_temas.sql`
 
 Por ejemplo, desde la terminal (en una sola línea cada comando):
 
@@ -188,7 +217,7 @@ psql -U postgres -d motor_adaptativo -v ON_ERROR_STOP=1 -f database/migrations/0
 
 y así con cada archivo. También se puede hacer desde pgAdmin con el Query Tool y la opción **Open File**. El seed inicial es obligatorio, porque inserta los roles (`ESTUDIANTE`, `DOCENTE`, `ADMINISTRADOR`) y el servidor no arranca si faltan. Si `psql` no se reconoce en Windows, agregar su carpeta al PATH de la ventana: `set PATH=%PATH%;C:\Program Files\PostgreSQL\18\bin`. Más detalles en `database/README.md`.
 
-Las migraciones 007 y 008 y los seeds con `\prompt` (que piden un hash) deben ejecutarse con `psql`; pgAdmin no entiende esos comandos.
+Las migraciones 007 y 008 y los seeds con `\prompt` (que piden un hash) deben ejecutarse con `psql`; pgAdmin no entiende esos comandos. Las migraciones 010 y 011 no usan comandos de `psql` y también se pueden ejecutar desde pgAdmin. La 011 debe aplicarse **después** de la 010, y es obligatoria: el backend usa `registrar_estudiante` y `obtener_usuario`, y sin ella el registro y todas las rutas protegidas fallan.
 
 ### 3. Crear la contraseña del rol del backend
 
@@ -247,11 +276,28 @@ DB_PORT=5432
 DB_NAME=motor_adaptativo
 DB_USER=plataforma_backend
 DB_PASSWORD=la_contraseña_del_rol_plataforma_backend
+DB_SSL=false
+DB_SSL_REJECT_UNAUTHORIZED=true
+DB_CONNECT_TIMEOUT_MS=5000
 JWT_SECRET=una-clave-larga-y-secreta
 CORS_ORIGIN=http://localhost:5173
 PYTHONUTF8=1
 PYTHONIOENCODING=utf-8
 ```
+
+| Variable | Obligatoria | Para qué sirve |
+|---|---|---|
+| `PORT` | No (3000) | Puerto del servidor |
+| `DB_HOST`, `DB_PORT`, `DB_NAME` | Sí | Dónde está la base de datos |
+| `DB_USER` | Sí | Siempre `plataforma_backend`, nunca `postgres` |
+| `DB_PASSWORD` | Sí | Contraseña del rol `plataforma_backend` |
+| `DB_SSL` | No (`false`) | `true` si el servidor de la base exige SSL |
+| `DB_SSL_REJECT_UNAUTHORIZED` | No (`true`) | `false` solo con un certificado autofirmado |
+| `DB_CONNECT_TIMEOUT_MS` | No (5000) | Tiempo máximo para conectar con la base |
+| `JWT_SECRET` | Sí | Clave para firmar los tokens; sin ella el servidor no arranca |
+| `CORS_ORIGIN` | No | Origen del frontend permitido (`http://localhost:5173`) |
+| `PYTHON_EXECUTABLE` | No | Python del motor adaptativo |
+| `PYTHONUTF8`, `PYTHONIOENCODING` | Recomendadas | Acentos correctos en Windows |
 
 `CORS_ORIGIN` es la dirección del frontend que puede llamar a la API (por defecto, el servidor de Vite en `http://localhost:5173`). `PYTHONUTF8` y `PYTHONIOENCODING` hacen que Python lea y escriba en UTF-8; sin ellas, en Windows los acentos de las recomendaciones salen dañados. Opcionalmente, `PYTHON_EXECUTABLE` indica el Python del motor adaptativo. El archivo `.env` es personal y **no se sube a GitHub**. Cada integrante crea el suyo. Sin `JWT_SECRET` el servidor no arranca.
 
@@ -262,6 +308,26 @@ npm start
 ```
 
 Debe aparecer `Servidor corriendo en http://localhost:3000`. Para comprobarlo, abrir http://localhost:3000/api/health.
+
+Al arrancar, el servidor comprueba que exista `JWT_SECRET` y que los tres roles estén en la base; si algo falla, muestra `No se pudo iniciar: ...` y se detiene. Las migraciones y los seeds **nunca** se ejecutan al arrancar: cada entorno aplica su SQL por separado.
+
+#### Usar la base de datos central
+
+Para apuntar el backend a una base compartida (en lugar de la local) solo cambian las variables del `.env`; no hay que tocar el código:
+
+```
+DB_HOST=<dirección que entregue el responsable de la base>
+DB_PORT=<puerto>
+DB_NAME=<nombre de la base>
+DB_USER=plataforma_backend
+DB_PASSWORD=<contraseña recibida por un canal privado>
+DB_SSL=true            # solo si el servidor exige SSL
+```
+
+* La contraseña se pide al responsable de la base y **nunca** se sube al repositorio ni se comparte por el chat del equipo.
+* La base central debe tener aplicadas las migraciones 001 a 011 y el script de seguridad, en el orden de arriba. No se ejecutan desde la API.
+* Si la conexión pasa por una red privada, VPN o túnel, el acceso lo prepara el responsable de la base; el backend solo necesita el `DB_HOST` y el `DB_PORT` que ese acceso le dé.
+* Si no conecta, el servidor termina con `No se pudo iniciar: ...` a los pocos segundos (`DB_CONNECT_TIMEOUT_MS`) en lugar de quedarse colgado.
 
 ## Motor adaptativo
 
@@ -284,6 +350,9 @@ También se puede indicar otro Python con la variable `PYTHON_EXECUTABLE`. El mo
 * El cuestionario nunca incluye `es_correcta` ni explicaciones, y la calificación se hace solo en el servidor.
 * Los errores de la base se traducen a códigos HTTP sin enviar el texto interno de SQL.
 * Si un usuario tiene varios roles activos, se usa el de mayor jerarquía.
+* Cada petición protegida revalida en la base que la cuenta siga activa y con roles, y usa el rol actual (no el del token).
+* El registro público usa la función `registrar_estudiante`, que fija el rol `ESTUDIANTE` dentro de la base; el cliente nunca elige el rol.
+* Los hashes de contraseña nunca salen de la API ni se aceptan desde el cliente.
 
 ## Conexión con el frontend
 
@@ -319,6 +388,11 @@ Para ver cursos reales en el resumen, el usuario necesita una inscripción en la
 * **Acentos dañados (`�`) en la recomendación**: faltan `PYTHONUTF8=1` y `PYTHONIOENCODING=utf-8` en el `.env`.
 * **`permission denied` (42501)**: faltan las migraciones 004 a 008 o el script de seguridad.
 * **`psql` no se reconoce**: agregar la carpeta `bin` de PostgreSQL al PATH de la ventana.
+* **`401` "La cuenta está inactiva o ya no tiene acceso" con un token vigente**: la cuenta fue bloqueada o se le quitaron todos los roles. Es el comportamiento esperado; hay que reactivarla o asignarle un rol.
+* **`function obtener_usuario(...) does not exist` o `registrar_estudiante`**: falta aplicar la migración 011 en esa base.
+* **`403` en `/api/admin/usuarios`**: el usuario no es administrador activo, o un administrador intenta cambiar su propio estado o roles.
+* **`409` al asignar un rol**: `ESTUDIANTE` y `DOCENTE` no pueden coexistir (usar `rol-academico`), la cuenta está bloqueada, o se intenta dejar al sistema sin administrador activo.
+* **El servidor no conecta con la base remota**: revisar `DB_HOST`, `DB_PORT`, el acceso de red (VPN o túnel) y si hace falta `DB_SSL=true`.
 * **"Token requerido" al abrir `/api/docs`**: un router con `verifyToken` está montado antes que Swagger en `app.js`.
 
 ## Documentación

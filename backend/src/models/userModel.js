@@ -1,4 +1,5 @@
 const pool = require('../config/db');
+const AppError = require('../errors/AppError');
 
 // Si un usuario tiene varios roles activos, se usa el de mayor jerarquía:
 // ADMINISTRADOR > DOCENTE > ESTUDIANTE.
@@ -37,39 +38,44 @@ const findById = async (id) => {
   return rows[0] || null;
 };
 
-// Crea el usuario y su rol en una sola transacción:
-// si algo falla, no queda nada a medias.
-const create = async ({ nombre, apellido, email, passwordHash, rol }) => {
-  const client = await pool.connect();
-  try {
-    await client.query('BEGIN');
+// Estado ACTUAL de la cuenta y sus roles (migración 011).
+// Lanza 42501 si la cuenta está inactiva o sin roles activos, y P0002 si no existe.
+// Devuelve { id, activo, roles_activos: [...], rol_principal }.
+const findCurrentAccess = async (id) => {
+  const { rows } = await pool.query(
+    'SELECT * FROM public.obtener_usuario($1, $1)',
+    [id]
+  );
+  return rows[0] || null;
+};
 
-    const { rows } = await client.query(
-      `INSERT INTO usuarios (nombre, apellido, email, password_hash)
-       VALUES ($1, $2, $3, $4)
-       RETURNING id, nombre, apellido, email`,
+// Registro público: la función SQL fija el rol ESTUDIANTE y crea usuario y rol
+// en una sola llamada atómica. El parámetro `rol` se mantiene solo por
+// compatibilidad con authService y se rechaza si no es ESTUDIANTE.
+const create = async ({ nombre, apellido, email, passwordHash, rol }) => {
+  if (rol !== 'ESTUDIANTE') {
+    throw new Error('El registro público solo puede crear usuarios ESTUDIANTE.');
+  }
+  try {
+    const { rows } = await pool.query(
+      'SELECT * FROM public.registrar_estudiante($1, $2, $3, $4)',
       [nombre, apellido, email, passwordHash]
     );
-    const user = rows[0];
-
-    // El registro público se asigna a sí mismo (asignado_por = su propio id)
-    const roleResult = await client.query(
-      `INSERT INTO usuario_roles (usuario_id, rol_id, asignado_por)
-       SELECT $1, id, $1 FROM roles WHERE codigo = $2`,
-      [user.id, rol]
-    );
-    if (roleResult.rowCount === 0) {
-      throw new Error(`El rol ${rol} no existe en la base de datos (¿corriste el seed?)`);
-    }
-
-    await client.query('COMMIT');
-    return { ...user, rol };
+    const u = rows[0];
+    return {
+      id: u.id,
+      nombre: u.nombre,
+      apellido: u.apellido,
+      email: u.email,
+      rol: u.rol_principal
+    };
   } catch (err) {
-    await client.query('ROLLBACK');
-    throw err;
-  } finally {
-    client.release();
+    // 22023: nombre, apellido o email no cumplen las reglas de la base
+    if (err.code === '22023') {
+      throw new AppError(400, 'Nombre, apellido o email inválidos');
+    }
+    throw err; // 23505 (email duplicado) lo traduce el errorHandler a 409
   }
 };
 
-module.exports = { findByEmail, findById, create };
+module.exports = { findByEmail, findById, findCurrentAccess, create };

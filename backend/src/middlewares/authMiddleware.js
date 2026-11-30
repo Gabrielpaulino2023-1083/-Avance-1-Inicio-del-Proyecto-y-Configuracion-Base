@@ -2,9 +2,16 @@ const jwt = require('jsonwebtoken');
 const config = require('../config/config');
 const AppError = require('../errors/AppError');
 const { PERMISSIONS } = require('../config/permissions');
+const userModel = require('../models/userModel');
 
-// Verifica el token. Encabezado: Authorization: Bearer <token>
-const verifyToken = (req, res, next) => {
+// Códigos SQL que significan "esta cuenta ya no tiene acceso":
+// 42501 cuenta inactiva o sin roles activos, P0002 usuario inexistente.
+const NO_ACCESS_CODES = ['42501', 'P0002'];
+
+// Verifica el token y revalida en la base la cuenta y los roles ACTUALES.
+// Así un token emitido antes de bloquear la cuenta o revocar un rol pierde
+// acceso de inmediato. Encabezado: Authorization: Bearer <token>
+const verifyToken = async (req, res, next) => {
   const header = req.headers.authorization || '';
   const [type, token] = header.split(' ');
 
@@ -12,11 +19,38 @@ const verifyToken = (req, res, next) => {
     throw new AppError(401, 'Token requerido');
   }
 
+  let payload;
   try {
-    req.user = jwt.verify(token, config.jwtSecret); // { id, rol, iat, exp }
+    payload = jwt.verify(token, config.jwtSecret); // { id, rol, iat, exp }
   } catch (err) {
     throw new AppError(401, 'Token inválido o expirado');
   }
+
+  if (!Number.isInteger(payload.id) || payload.id <= 0) {
+    throw new AppError(401, 'Token inválido o expirado');
+  }
+
+  let access;
+  try {
+    access = await userModel.findCurrentAccess(payload.id);
+  } catch (err) {
+    if (NO_ACCESS_CODES.includes(err.code)) {
+      throw new AppError(401, 'La cuenta está inactiva o ya no tiene acceso');
+    }
+    throw err;
+  }
+  if (!access) {
+    throw new AppError(401, 'La cuenta está inactiva o ya no tiene acceso');
+  }
+
+  // El rol sale de la base, no del token.
+  req.user = {
+    id: payload.id,
+    rol: access.rol_principal,
+    roles: access.roles_activos,
+    iat: payload.iat,
+    exp: payload.exp
+  };
   next();
 };
 
