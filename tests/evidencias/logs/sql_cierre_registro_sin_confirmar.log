@@ -5,5 +5,5 @@ BEGIN
 (1 row)
 
 
-psql:/home/claude/v5/proyecto-grupo4/database/security/002_cerrar_registro_directo.sql:13: ERROR:  Migrar primero userModel.create a registrar_estudiante y confirmar registro_backend_migrado=true.
+psql:/home/claude/v6/proyecto-grupo4/database/security/002_cerrar_registro_directo.sql:13: ERROR:  Migrar primero userModel.create a registrar_estudiante y confirmar registro_backend_migrado=true.
 CONTEXT:  PL/pgSQL function inline_code_block line 2 at RAISE

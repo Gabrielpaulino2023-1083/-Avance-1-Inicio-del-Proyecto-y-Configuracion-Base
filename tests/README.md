@@ -2,15 +2,15 @@
 
 Matriz de casos de prueba, pruebas automatizadas, evidencias e incidencias de toda la aplicación.
 
-## Resultado actual (main, 30/11/2026)
+## Resultado actual (main con el PR #29, 30/11/2026)
 
 | Casos | Aprobados | Fallidos | Bloqueados |
 |---:|---:|---:|---:|
-| 196 | 176 | 6 | 14 |
+| 196 | 193 | 3 | 0 |
 
-- **Fallido:** se ejecutó y encontró un defecto (INC-18, INC-19 e INC-20).
-- **Bloqueado:** todavía no se puede probar porque falta una integración. Los 14 bloqueados son de INC-09: las rutas `/api/admin/usuarios` están en la rama de Porfirio y todavía no llegan a main. No cuentan como fallo.
-- Con main + la rama de Porfirio el resultado es **191 aprobados, 3 fallidos (INC-18) y 2 sin ejecutar**. El detalle está en `reportes/validacion_rama_inc09.md`.
+- **Fallido:** se ejecutó y encontró un defecto. Los 3 fallos (CP-UI-17, 18 y 19) son de INC-18: el menú del docente perdió el enlace a la gestión de contenido.
+- **Bloqueado:** todavía no se puede probar porque falta una integración. No cuenta como fallo. Hoy no hay ninguno.
+- INC-09, INC-19 e INC-20 quedaron verificadas tras el merge del PR #29. La validación previa está en `reportes/validacion_rama_inc09.md`.
 
 Cubre autenticación, roles y permisos, gestión de usuarios (INC-09), CRUD de cursos, módulos y temas contra PostgreSQL, el motor adaptativo por la API, los escenarios de rendimiento bajo, medio y alto, la actividad sugerida por dificultad, conexiones simultáneas, pérdida de conexión, un recorrido visual completo y la instalación desde cero. Incluye las pruebas SQL de `database/test/` (001–011 y la concurrencia de 010/011) y las 20 pruebas del motor de `adaptive-engine/tests/`.
 

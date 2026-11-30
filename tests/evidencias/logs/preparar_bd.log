@@ -539,7 +539,7 @@ COMMIT
  estudiante.demo@example.com | DEMO-003: práctica disponible   | PRACTICA   |                    0 |                     |                          
 (3 rows)
 
-psql:/tmp/instalacion-limpia-Dd8TEY/proyecto/database/seeds/datos_prueba_actividades_intentos.sql:148: NOTICE:  Seed creado: estudiante 4, inscripción 2, curso 2.
+psql:/tmp/instalacion-limpia-bBV55a/proyecto/database/seeds/datos_prueba_actividades_intentos.sql:148: NOTICE:  Seed creado: estudiante 4, inscripción 2, curso 2.
 
 
 ### seeds/datos_prueba_administrador.sql
@@ -554,7 +554,7 @@ COMMIT
   5 | administrador.demo@example.com | t      | ADMINISTRADOR
 (1 row)
 
-psql:/tmp/instalacion-limpia-Dd8TEY/proyecto/database/seeds/datos_prueba_administrador.sql:42: NOTICE:  Administrador demo creado. ID: 5.
+psql:/tmp/instalacion-limpia-bBV55a/proyecto/database/seeds/datos_prueba_administrador.sql:42: NOTICE:  Administrador demo creado. ID: 5.
 
 
 ### seeds/datos_prueba_docente.sql
@@ -569,7 +569,7 @@ COMMIT
           6 | docente.demo@example.com | DOCENTE |        3 | DEMO-006
 (1 row)
 
-psql:/tmp/instalacion-limpia-Dd8TEY/proyecto/database/seeds/datos_prueba_docente.sql:41: NOTICE:  Docente demo 6, curso 3, modulo 4 creados.
+psql:/tmp/instalacion-limpia-bBV55a/proyecto/database/seeds/datos_prueba_docente.sql:41: NOTICE:  Docente demo 6, curso 3, modulo 4 creados.
 
 
 ### seeds/datos_prueba_integracion_resultados.sql
@@ -596,7 +596,7 @@ DO
 (2 rows)
 
 COMMIT
-psql:/tmp/instalacion-limpia-Dd8TEY/proyecto/database/seeds/datos_prueba_integracion_resultados.sql:231: NOTICE:  Seed creado: estudiante 4, curso 4, inscripcion 3. Semana de referencia: 2026-11-30 00:00:00-04 (America/Santo_Domingo).
+psql:/tmp/instalacion-limpia-bBV55a/proyecto/database/seeds/datos_prueba_integracion_resultados.sql:231: NOTICE:  Seed creado: estudiante 4, curso 4, inscripcion 3. Semana de referencia: 2026-11-30 00:00:00-04 (America/Santo_Domingo).
 
 
 ### seeds/datos_prueba_dificultad_009.sql
@@ -616,7 +616,7 @@ DO
 (4 rows)
 
 COMMIT
-psql:/tmp/instalacion-limpia-Dd8TEY/proyecto/database/seeds/datos_prueba_dificultad_009.sql:98: NOTICE:  Demo creada: curso 5, inscripcion 4, tema 10. Referencia MEDIA calificada en 0/20; tres candidatas nuevas.
+psql:/tmp/instalacion-limpia-bBV55a/proyecto/database/seeds/datos_prueba_dificultad_009.sql:98: NOTICE:  Demo creada: curso 5, inscripcion 4, tema 10. Referencia MEDIA calificada en 0/20; tres candidatas nuevas.
 
 
 ### seeds/datos_prueba_gestion_cuestionarios_010.sql
@@ -626,7 +626,7 @@ CREATE TABLE
 INSERT 0 1
 DO
 COMMIT
-psql:/tmp/instalacion-limpia-Dd8TEY/proyecto/database/seeds/datos_prueba_gestion_cuestionarios_010.sql:49: NOTICE:  DEMO 010 creada: curso 6, seccion 8, tema 11, docente 6, estudiante 4. Sin intentos iniciales.
+psql:/tmp/instalacion-limpia-bBV55a/proyecto/database/seeds/datos_prueba_gestion_cuestionarios_010.sql:49: NOTICE:  DEMO 010 creada: curso 6, seccion 8, tema 11, docente 6, estudiante 4. Sin intentos iniciales.
 
 
 ### ALTER ROLE (password oculto)

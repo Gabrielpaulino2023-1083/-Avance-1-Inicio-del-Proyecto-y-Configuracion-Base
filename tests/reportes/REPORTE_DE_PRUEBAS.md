@@ -1,6 +1,6 @@
 # Reporte de pruebas — Motor de Aprendizaje Adaptativo — Grupo 4
 
-**Fecha de ejecución:** 30 de noviembre de 2026 a las 11:33 a. m. · **Duración:** — · **Casos:** 196 · **Verificaciones automatizadas:** 268
+**Fecha de ejecución:** 30 de noviembre de 2026 a las 1:33 p. m. · **Duración:** — · **Casos:** 196 · **Verificaciones automatizadas:** 269
 
 > Archivo generado automáticamente con `npm test` (carpeta `tests/`). No editarlo a mano.
 
@@ -8,9 +8,9 @@
 
 | Estado | Casos | % |
 |---|---:|---:|
-| ✅ APROBADO | 176 | 90 % |
-| ❌ FALLIDO | 6 | 3 % |
-| ⛔ BLOQUEADO | 14 | 7 % |
+| ✅ APROBADO | 193 | 98 % |
+| ❌ FALLIDO | 3 | 2 % |
+| ⛔ BLOQUEADO | 0 | 0 % |
 | **Total** | **196** | 100 % |
 
 **Criterio:** un caso es BLOQUEADO cuando no puede ejecutarse por falta de integración (endpoint o pantalla pendiente). No se cuenta como fallo.
@@ -19,29 +19,29 @@
 
 | Requisito | Descripción | ✅ | ❌ | ⛔ | Casos |
 |---|---|---:|---:|---:|---|
-| RF-01 | Autenticación: registro, inicio y cierre de sesión | 17 | 0 | 1 | CP-LOG-01, CP-LOG-02, CP-LOG-03, CP-LOG-04, CP-LOG-05, CP-LOG-06, CP-LOG-07, CP-LOG-08, CP-LOG-09, CP-LOG-10, CP-LOG-11, CP-LOG-12, CP-UI-01, CP-UI-02, CP-UI-03, CP-UI-06, CP-UI-08, CP-USR-12 |
-| RF-02 | Roles y permisos (estudiante, docente, administrador) | 8 | 1 | 2 | CP-ROL-01, CP-ROL-02, CP-ROL-03, CP-ROL-04, CP-ROL-05, CP-CRUD-04, CP-BE-06, CP-UI-05, CP-UI-18, CP-USR-02, CP-USR-07 |
-| RF-03 | Gestión de usuarios | 3 | 0 | 5 | CP-CRUD-01, CP-CRUD-02, CP-CRUD-05, CP-CRUD-06, CP-CRUD-07, CP-USR-01, CP-USR-04, CP-USR-08 |
+| RF-01 | Autenticación: registro, inicio y cierre de sesión | 18 | 0 | 0 | CP-LOG-01, CP-LOG-02, CP-LOG-03, CP-LOG-04, CP-LOG-05, CP-LOG-06, CP-LOG-07, CP-LOG-08, CP-LOG-09, CP-LOG-10, CP-LOG-11, CP-LOG-12, CP-UI-01, CP-UI-02, CP-UI-03, CP-UI-06, CP-UI-08, CP-USR-12 |
+| RF-02 | Roles y permisos (estudiante, docente, administrador) | 10 | 1 | 0 | CP-ROL-01, CP-ROL-02, CP-ROL-03, CP-ROL-04, CP-ROL-05, CP-CRUD-04, CP-BE-06, CP-UI-05, CP-UI-18, CP-USR-02, CP-USR-07 |
+| RF-03 | Gestión de usuarios | 8 | 0 | 0 | CP-CRUD-01, CP-CRUD-02, CP-CRUD-05, CP-CRUD-06, CP-CRUD-07, CP-USR-01, CP-USR-04, CP-USR-08 |
 | RF-04 | CRUD de cursos (administrador) | 7 | 0 | 0 | CP-CUR-01, CP-CUR-02, CP-CUR-03, CP-CUR-04, CP-CUR-05, CP-CUR-06, CP-UI-16 |
 | RF-05 | CRUD de módulos y temas (docente/administrador) | 8 | 2 | 0 | CP-MT-01, CP-MT-02, CP-MT-03, CP-MT-04, CP-MT-05, CP-MT-06, CP-MT-07, CP-MT-08, CP-UI-17, CP-UI-19 |
 | RF-06 | Actividades, intentos y resultados del estudiante | 2 | 0 | 0 | CP-CRUD-09, CP-DIF-02 |
 | RF-07 | Motor adaptativo: recomendaciones según desempeño | 42 | 0 | 0 | CP-BD-13, CP-MOTD-01, CP-MOTD-02, CP-MOTD-03, CP-MOTD-04, CP-MOTD-05, CP-MOTD-06, CP-MOTD-16, CP-MOTD-17, CP-MOT-01, CP-MOT-02, CP-MOT-03, CP-MOT-04, CP-MOT-05, CP-MOT-06, CP-MOT-07, CP-MOT-08, CP-MOT-09, CP-MOT-10, CP-MOT-11, CP-ADP-01, CP-ADP-02, CP-ADP-03, CP-ADP-04, CP-ADP-05, CP-ADP-06, CP-ADP-07, CP-ADP-08, CP-ADP-09, CP-UI-10, CP-UI-11, CP-UI-12, CP-SEL-01, CP-SEL-02, CP-SEL-03, CP-SEL-04, CP-ESC-01, CP-ESC-02, CP-ESC-03, CP-DIF-01, CP-DIF-03, CP-UI-21 |
 | RF-08 | Dashboard y progreso del estudiante | 4 | 0 | 0 | CP-CRUD-08, CP-UI-09, CP-UI-13, CP-UI-20 |
 | RF-09 | Persistencia de datos en PostgreSQL | 5 | 0 | 0 | CP-PER-01, CP-PER-02, CP-PER-03, CP-PER-04, CP-BD-16 |
-| RNF-01 | Seguridad (tokens, contraseñas, límites, datos sensibles) | 6 | 0 | 4 | CP-SEG-01, CP-SEG-02, CP-BE-03, CP-BE-05, CP-BD-18, CP-DIF-05, CP-USR-05, CP-USR-09, CP-USR-10, CP-USR-11 |
-| RNF-02 | Validación de datos y manejo de errores | 42 | 0 | 1 | CP-CRUD-03, CP-MOTD-07, CP-MOTD-08, CP-MOTD-09, CP-MOTD-10, CP-MOTD-11, CP-MOTD-12, CP-MOTD-13, CP-MOTD-14, CP-MOTD-15, CP-MOTD-18, CP-MOTD-19, CP-MOTD-20, CP-VAL-01, CP-VAL-02, CP-VAL-03, CP-VAL-04, CP-VAL-05, CP-VAL-06, CP-VAL-07, CP-VAL-08, CP-VAL-09, CP-VAL-10, CP-VAL-11, CP-VAL-12, CP-VAL-13, CP-VAL-14, CP-VAL-15, CP-BE-01, CP-BE-02, CP-BE-04, CP-BE-07, CP-BE-09, CP-BE-10, CP-FE-01, CP-FE-02, CP-FE-03, CP-UI-04, CP-UI-14, CP-UI-15, CP-SEL-05, CP-DIF-04, CP-USR-03 |
+| RNF-01 | Seguridad (tokens, contraseñas, límites, datos sensibles) | 10 | 0 | 0 | CP-SEG-01, CP-SEG-02, CP-BE-03, CP-BE-05, CP-BD-18, CP-DIF-05, CP-USR-05, CP-USR-09, CP-USR-10, CP-USR-11 |
+| RNF-02 | Validación de datos y manejo de errores | 43 | 0 | 0 | CP-CRUD-03, CP-MOTD-07, CP-MOTD-08, CP-MOTD-09, CP-MOTD-10, CP-MOTD-11, CP-MOTD-12, CP-MOTD-13, CP-MOTD-14, CP-MOTD-15, CP-MOTD-18, CP-MOTD-19, CP-MOTD-20, CP-VAL-01, CP-VAL-02, CP-VAL-03, CP-VAL-04, CP-VAL-05, CP-VAL-06, CP-VAL-07, CP-VAL-08, CP-VAL-09, CP-VAL-10, CP-VAL-11, CP-VAL-12, CP-VAL-13, CP-VAL-14, CP-VAL-15, CP-BE-01, CP-BE-02, CP-BE-04, CP-BE-07, CP-BE-09, CP-BE-10, CP-FE-01, CP-FE-02, CP-FE-03, CP-UI-04, CP-UI-14, CP-UI-15, CP-SEL-05, CP-DIF-04, CP-USR-03 |
 | RNF-03 | Usabilidad y navegación del frontend | 1 | 0 | 0 | CP-UI-07 |
-| RNF-04 | Integridad y reglas de la base de datos | 16 | 0 | 1 | CP-BD-01, CP-BD-02, CP-BD-03, CP-BD-04, CP-BD-05, CP-BD-06, CP-BD-07, CP-BD-08, CP-BD-09, CP-BD-10, CP-BD-11, CP-BD-12, CP-SEL-06, CP-BD-14, CP-BD-15, CP-BD-17, CP-USR-06 |
+| RNF-04 | Integridad y reglas de la base de datos | 17 | 0 | 0 | CP-BD-01, CP-BD-02, CP-BD-03, CP-BD-04, CP-BD-05, CP-BD-06, CP-BD-07, CP-BD-08, CP-BD-09, CP-BD-10, CP-BD-11, CP-BD-12, CP-SEL-06, CP-BD-14, CP-BD-15, CP-BD-17, CP-USR-06 |
 | RNF-05 | Documentación de la API (OpenAPI) | 1 | 0 | 0 | CP-BE-08 |
 | RNF-06 | Concurrencia: varias conexiones simultáneas sin errores ni datos inconsistentes | 9 | 0 | 0 | CP-BD-19, CP-BD-20, CP-CON-01, CP-CON-02, CP-CON-03, CP-CON-04, CP-CON-05, CP-CON-06, CP-CON-07 |
-| RNF-07 | Tolerancia a fallos: pérdida de conexión con la base de datos o de la red del usuario | 2 | 3 | 0 | CP-RED-01, CP-RED-02, CP-RED-03, CP-RED-04, CP-UI-22 |
+| RNF-07 | Tolerancia a fallos: pérdida de conexión con la base de datos o de la red del usuario | 5 | 0 | 0 | CP-RED-01, CP-RED-02, CP-RED-03, CP-RED-04, CP-UI-22 |
 | RNF-08 | Instalación reproducible desde cero | 3 | 0 | 0 | CP-INS-02, CP-INS-01, CP-INS-03 |
 
 ## Por módulo y responsable
 
 | Módulo | Responsable | ✅ | ❌ | ⛔ | Total |
 |---|---|---:|---:|---:|---:|
-| Backend / API | Porfirio Ramírez | 73 | 3 | 14 | 90 |
+| Backend / API | Porfirio Ramírez | 90 | 0 | 0 | 90 |
 | Base de datos | Jeison Rosario | 22 | 0 | 0 | 22 |
 | Motor adaptativo | Daniel Beltre | 58 | 0 | 0 | 58 |
 | Frontend | Yuleidy De Los Santos | 21 | 3 | 0 | 24 |
@@ -59,6 +59,7 @@
 | INC-06 | Motor: acepta true/false como números (true = 1 %) | Verificada | CP-VAL-10: APROBADO |
 | INC-07 | Motor: los conteos con decimales se truncan en silencio | Verificada | CP-VAL-11: APROBADO |
 | INC-08 | Dashboard y Progreso en modo real usan endpoints que no existen | Verificada | CP-CRUD-08: APROBADO |
+| INC-09 | Administración de usuarios y roles por la API (listar, editar, estado, roles) | Verificada | CP-CRUD-06: APROBADO, CP-CRUD-07: APROBADO, CP-USR-01: APROBADO, CP-USR-02: APROBADO, CP-USR-03: APROBADO, CP-USR-04: APROBADO, CP-USR-05: APROBADO, CP-USR-06: APROBADO, CP-USR-07: APROBADO, CP-USR-08: APROBADO, CP-USR-09: APROBADO, CP-USR-10: APROBADO, CP-USR-11: APROBADO, CP-USR-12: APROBADO |
 | INC-10 | Las operaciones académicas de la base de datos no están expuestas por HTTP | Verificada | CP-CRUD-09: APROBADO |
 | INC-11 | El backend todavía no llama al motor adaptativo (POST /api/adaptive/analyze) | Verificada | CP-MOT-11: APROBADO, CP-ADP-01: APROBADO, CP-ADP-02: APROBADO, CP-ADP-03: APROBADO |
 | INC-12 | Los ejercicios no envían tiempo, intentos ni errores al backend | Verificada | CP-UI-11: APROBADO |
@@ -67,6 +68,8 @@
 | INC-15 | El Dashboard se rompe cuando no hay recomendación (estudiante sin intentos o motor caído) | Verificada | CP-UI-13: APROBADO, CP-UI-20: APROBADO |
 | INC-16 | El Dashboard real se marca como 'Datos de ejemplo' y la actividad reciente es simulada | Verificada | CP-UI-09: APROBADO |
 | INC-17 | El docente debe escribir el ID numérico del curso para gestionar contenido | Verificada | CP-UI-19: FALLIDO → ATENCIÓN: marcada como Verificada pero sus pruebas no pasan (posible regresión). |
+| INC-19 | El backend se cae (termina el proceso) si PostgreSQL corta las conexiones abiertas | Verificada | CP-RED-01: APROBADO, CP-RED-04: APROBADO |
+| INC-20 | Sin tiempo límite de conexión a la base: con la red colgada las peticiones quedan sin respuesta | Verificada | CP-RED-03: APROBADO |
 
 ## Casos fallidos
 
@@ -75,28 +78,10 @@
 | [CP-UI-17](#cp-ui-17) | RF-05 | El docente crea un módulo desde la pantalla | INC-18 | Yuleidy De Los Santos | Menú del estudiante: Dashboard, Contenido, Resultados y Progreso; «Contenido» abre /contenido. (ver INC-18) |
 | [CP-UI-18](#cp-ui-18) | RF-02 | El menú muestra solo las secciones de cada rol | INC-18 | Yuleidy De Los Santos | Menú del estudiante: Dashboard, Contenido, Resultados y Progreso; «Contenido» abre /contenido. (ver INC-18) |
 | [CP-UI-19](#cp-ui-19) | RF-05 | El docente elige su curso de una lista | INC-17, INC-18 | Yuleidy De Los Santos | Campo numérico; hay que saber el ID interno (3). (ver INC-17) |
-| [CP-RED-01](#cp-red-01) | RNF-07 | Se corta la conexión con PostgreSQL: el backend no se cae | INC-19 | Porfirio Ramírez | El proceso termina: «Error: Connection terminated unexpectedly» seguido de la salida de Node. (ver INC-19) |
-| [CP-RED-03](#cp-red-03) | RNF-07 | Red colgada: la API no se queda esperando | INC-20 | Porfirio Ramírez | La petición no responde en 15 s. (ver INC-20) |
-| [CP-RED-04](#cp-red-04) | RNF-07 | Al volver la conexión el backend se recupera solo | INC-19 | Porfirio Ramírez | El proceso termina: «Error: Connection terminated unexpectedly» seguido de la salida de Node. (ver INC-19) |
 
 ## Casos bloqueados
 
-| Caso | Título | Motivo del bloqueo | Incidencia |
-|---|---|---|---|
-| [CP-CRUD-06](#cp-crud-06) | Actualizar usuario / cambiar rol | BLOQUEADO: POST /api/admin/usuarios/:id/roles no está implementado en el backend (404). | INC-09 |
-| [CP-CRUD-07](#cp-crud-07) | Eliminar / desactivar usuario | BLOQUEADO: PATCH /api/admin/usuarios/:id/estado no está implementado en el backend (404). | INC-09 |
-| [CP-USR-01](#cp-usr-01) | El administrador lista y consulta usuarios | BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama) | INC-09 |
-| [CP-USR-02](#cp-usr-02) | Acceso de no administrador | BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama) | INC-09 |
-| [CP-USR-03](#cp-usr-03) | Crear usuario: validaciones y campos prohibidos | BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama) | INC-09 |
-| [CP-USR-04](#cp-usr-04) | Editar datos básicos del usuario | BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama) | INC-09 |
-| [CP-USR-05](#cp-usr-05) | Cuenta inactiva: su JWT deja de servir | BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama) | INC-09 |
-| [CP-USR-06](#cp-usr-06) | Último administrador | BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama) | INC-09 |
-| [CP-USR-07](#cp-usr-07) | Roles compatibles | BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama) | INC-09 |
-| [CP-USR-08](#cp-usr-08) | Cambio académico con intento abierto | BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama) | INC-09 |
-| [CP-USR-09](#cp-usr-09) | Revocación docente | BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama) | INC-09 |
-| [CP-USR-10](#cp-usr-10) | JWT emitido antes de retirar ADMINISTRADOR | BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama) | INC-09 |
-| [CP-USR-11](#cp-usr-11) | Cuenta sin roles activos | BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama) | INC-09 |
-| [CP-USR-12](#cp-usr-12) | Registro con registrar_estudiante, también con el cierre 002 | BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama) | INC-09 |
+Ninguno.
 
 ## Incidencias
 
@@ -112,7 +97,7 @@ Detalle completo con pasos de reproducción en [`tests/INCIDENCIAS.md`](../INCID
 | INC-06 | Motor: acepta true/false como números (true = 1 %) | Defecto | Baja | Daniel Beltre | Verificada |
 | INC-07 | Motor: los conteos con decimales se truncan en silencio | Defecto | Baja | Daniel Beltre | Verificada |
 | INC-08 | Dashboard y Progreso en modo real usan endpoints que no existen | Integración pendiente | Alta | Porfirio Ramírez (endpoints) y Yuleidy De Los Santos (pantalla) | Verificada |
-| INC-09 | Administración de usuarios y roles por la API (listar, editar, estado, roles) | Integración pendiente | Media | Porfirio Ramírez | Corregida en rama (pendiente de merge) |
+| INC-09 | Administración de usuarios y roles por la API (listar, editar, estado, roles) | Integración pendiente | Media | Porfirio Ramírez | Verificada |
 | INC-10 | Las operaciones académicas de la base de datos no están expuestas por HTTP | Integración pendiente | Media | Porfirio Ramírez y Jeison Rosario | Verificada |
 | INC-11 | El backend todavía no llama al motor adaptativo (POST /api/adaptive/analyze) | Integración pendiente | Alta | Porfirio Ramírez y Daniel Beltre | Verificada |
 | INC-12 | Los ejercicios no envían tiempo, intentos ni errores al backend | Integración pendiente | Media | Yuleidy De Los Santos y Porfirio Ramírez | Verificada |
@@ -122,8 +107,8 @@ Detalle completo con pasos de reproducción en [`tests/INCIDENCIAS.md`](../INCID
 | INC-16 | El Dashboard real se marca como 'Datos de ejemplo' y la actividad reciente es simulada | Defecto | Media | Yuleidy De Los Santos | Verificada |
 | INC-17 | El docente debe escribir el ID numérico del curso para gestionar contenido | Integración pendiente | Media | Yuleidy De Los Santos | Verificada |
 | INC-18 | Regresión: el docente ve el menú del estudiante y ya no llega a la gestión de contenido | Defecto | Alta | Yuleidy De Los Santos | Abierta |
-| INC-19 | El backend se cae (termina el proceso) si PostgreSQL corta las conexiones abiertas | Defecto | Alta | Porfirio Ramírez | Corregida en rama (pendiente de merge) |
-| INC-20 | Sin tiempo límite de conexión a la base: con la red colgada las peticiones quedan sin respuesta | Defecto | Media | Porfirio Ramírez | Corregida en rama (pendiente de merge) |
+| INC-19 | El backend se cae (termina el proceso) si PostgreSQL corta las conexiones abiertas | Defecto | Alta | Porfirio Ramírez | Verificada |
+| INC-20 | Sin tiempo límite de conexión a la base: con la red colgada las peticiones quedan sin respuesta | Defecto | Media | Porfirio Ramírez | Verificada |
 | INC-21 | El aviso de conexión culpa al backend aunque el problema sea el internet del estudiante | Mejora | Baja | Yuleidy De Los Santos | Abierta |
 
 ## Detalle de todos los casos
@@ -443,7 +428,7 @@ Detalle completo con pasos de reproducción en [`tests/INCIDENCIAS.md`](../INCID
 
 ### CP-CRUD-06
 
-**⛔ BLOQUEADO** — Actualizar usuario / cambiar rol
+**✅ APROBADO** — Actualizar usuario / cambiar rol
 
 - **Requisito:** RF-03 — Gestión de usuarios
 - **Módulo / área:** Backend / API · CRUD usuarios · Integración · prioridad Media
@@ -451,13 +436,13 @@ Detalle completo con pasos de reproducción en [`tests/INCIDENCIAS.md`](../INCID
 - **Pasos:** POST /api/admin/usuarios/:id/roles con el token del estudiante demo (ruta del contrato de INC-09).
 - **Datos:** {rol:'DOCENTE'} con token de administrador
 - **Resultado esperado:** 403: un estudiante no puede cambiar roles (o BLOQUEADO si la ruta no existe).
-- **Resultado real:** BLOQUEADO: POST /api/admin/usuarios/:id/roles no está implementado en el backend (404).
+- **Resultado real:** Coincide con el esperado.
 - **Incidencias:** INC-09
 - **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
 
 ### CP-CRUD-07
 
-**⛔ BLOQUEADO** — Eliminar / desactivar usuario
+**✅ APROBADO** — Eliminar / desactivar usuario
 
 - **Requisito:** RF-03 — Gestión de usuarios
 - **Módulo / área:** Backend / API · CRUD usuarios · Integración · prioridad Baja
@@ -465,7 +450,7 @@ Detalle completo con pasos de reproducción en [`tests/INCIDENCIAS.md`](../INCID
 - **Pasos:** PATCH /api/admin/usuarios/:id/estado {activo:false} con el token del estudiante demo (baja lógica).
 - **Datos:** Usuario QA
 - **Resultado esperado:** 403: un estudiante no puede desactivar usuarios (o BLOQUEADO si la ruta no existe).
-- **Resultado real:** BLOQUEADO: PATCH /api/admin/usuarios/:id/estado no está implementado en el backend (404).
+- **Resultado real:** Coincide con el esperado.
 - **Incidencias:** INC-09
 - **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
 
@@ -1770,9 +1755,9 @@ Detalle completo con pasos de reproducción en [`tests/INCIDENCIAS.md`](../INCID
 - **Pasos:** Sin cabecera, esquema Basic, token inválido, expirado y válido.
 - **Datos:** —
 - **Resultado esperado:** 401 en los inválidos; con el válido, req.user = {id, rol}.
-- **Resultado real:** Coincide con el esperado. 7 verificaciones aprobadas.
+- **Resultado real:** Coincide con el esperado. 8 verificaciones aprobadas.
 - **Evidencia:** [01_unitarias_node.log](../evidencias/logs/01_unitarias_node.log)
-- **Verificaciones (7):**
+- **Verificaciones (8):**
   - ✅ `CP-BE-05 rechaza sin cabecera con 401`
   - ✅ `CP-BE-05 rechaza esquema Basic con 401`
   - ✅ `CP-BE-05 rechaza Bearer sin token con 401`
@@ -1780,6 +1765,7 @@ Detalle completo con pasos de reproducción en [`tests/INCIDENCIAS.md`](../INCID
   - ✅ `CP-BE-05 rechaza firmado con otro secreto con 401`
   - ✅ `CP-BE-05 rechaza expirado con 401`
   - ✅ `CP-BE-05 token válido → req.user con id y rol`
+  - ✅ `CP-BE-05 token válido de una cuenta sin acceso actual → 401`
 
 ### CP-BE-06
 
@@ -2561,7 +2547,7 @@ Detalle completo con pasos de reproducción en [`tests/INCIDENCIAS.md`](../INCID
 
 ### CP-RED-01
 
-**❌ FALLIDO** — Se corta la conexión con PostgreSQL: el backend no se cae
+**✅ APROBADO** — Se corta la conexión con PostgreSQL: el backend no se cae
 
 - **Requisito:** RNF-07 — Tolerancia a fallos: pérdida de conexión con la base de datos o de la red del usuario
 - **Módulo / área:** Backend / API · Pérdida de conexión · Integración · prioridad Alta
@@ -2569,8 +2555,7 @@ Detalle completo con pasos de reproducción en [`tests/INCIDENCIAS.md`](../INCID
 - **Pasos:** Backend como proceso aparte detrás de un proxy TCP; cortar las conexiones abiertas.
 - **Datos:** Proxy de la prueba
 - **Resultado esperado:** El proceso del backend sigue vivo.
-- **Resultado real:** El proceso termina: «Error: Connection terminated unexpectedly» seguido de la salida de Node. (ver INC-19)
-- **Detalle técnico:** 1 de 1 verificaciones fallaron. El proceso del backend terminó al perder la conexión: hasExecuted: true, _poolUseCount: 3, [Symbol(shapeMode)]: false, [Symbol(kCapture)]: false }}Node.js v22.23.4[el proceso del backend terminó: código 1, señal null]
+- **Resultado real:** Coincide con el esperado.
 - **Incidencias:** INC-19
 - **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
 
@@ -2589,7 +2574,7 @@ Detalle completo con pasos de reproducción en [`tests/INCIDENCIAS.md`](../INCID
 
 ### CP-RED-03
 
-**❌ FALLIDO** — Red colgada: la API no se queda esperando
+**✅ APROBADO** — Red colgada: la API no se queda esperando
 
 - **Requisito:** RNF-07 — Tolerancia a fallos: pérdida de conexión con la base de datos o de la red del usuario
 - **Módulo / área:** Backend / API · Pérdida de conexión · Integración · prioridad Alta
@@ -2597,14 +2582,13 @@ Detalle completo con pasos de reproducción en [`tests/INCIDENCIAS.md`](../INCID
 - **Pasos:** La red no contesta; POST /api/auth/login.
 - **Datos:** Proxy en modo colgado
 - **Resultado esperado:** Error 5xx en un tiempo razonable (no queda sin respuesta).
-- **Resultado real:** La petición no responde en 15 s. (ver INC-20)
-- **Detalle técnico:** 1 de 1 verificaciones fallaron. la petición quedó colgada 15001 ms sin respuesta
+- **Resultado real:** Coincide con el esperado.
 - **Incidencias:** INC-20
 - **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
 
 ### CP-RED-04
 
-**❌ FALLIDO** — Al volver la conexión el backend se recupera solo
+**✅ APROBADO** — Al volver la conexión el backend se recupera solo
 
 - **Requisito:** RNF-07 — Tolerancia a fallos: pérdida de conexión con la base de datos o de la red del usuario
 - **Módulo / área:** Backend / API · Pérdida de conexión · Integración · prioridad Alta
@@ -2612,14 +2596,13 @@ Detalle completo con pasos de reproducción en [`tests/INCIDENCIAS.md`](../INCID
 - **Pasos:** Corte breve y nuevas peticiones.
 - **Datos:** Proxy
 - **Resultado esperado:** 200 sin reiniciar el proceso.
-- **Resultado real:** El proceso termina: «Error: Connection terminated unexpectedly» seguido de la salida de Node. (ver INC-19)
-- **Detalle técnico:** 1 de 1 verificaciones fallaron. hubo que reiniciar el backend: hasExecuted: true, _poolUseCount: 1, [Symbol(shapeMode)]: false, [Symbol(kCapture)]: false }}Node.js v22.23.4[el proceso del backend terminó: código 1, señal null]
+- **Resultado real:** Coincide con el esperado.
 - **Incidencias:** INC-19
 - **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
 
 ### CP-USR-01
 
-**⛔ BLOQUEADO** — El administrador lista y consulta usuarios
+**✅ APROBADO** — El administrador lista y consulta usuarios
 
 - **Requisito:** RF-03 — Gestión de usuarios
 - **Módulo / área:** Backend / API · Gestión de usuarios (INC-09) · Integración · prioridad Alta
@@ -2627,13 +2610,13 @@ Detalle completo con pasos de reproducción en [`tests/INCIDENCIAS.md`](../INCID
 - **Pasos:** GET /api/admin/usuarios, filtros y GET /:id.
 - **Datos:** Administrador demo
 - **Resultado esperado:** 200 con rolesActivos y sin password_hash.
-- **Resultado real:** BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)
+- **Resultado real:** Coincide con el esperado.
 - **Incidencias:** INC-09
 - **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
 
 ### CP-USR-02
 
-**⛔ BLOQUEADO** — Acceso de no administrador
+**✅ APROBADO** — Acceso de no administrador
 
 - **Requisito:** RF-02 — Roles y permisos (estudiante, docente, administrador)
 - **Módulo / área:** Backend / API · Gestión de usuarios (INC-09) · Integración · prioridad Alta
@@ -2641,13 +2624,13 @@ Detalle completo con pasos de reproducción en [`tests/INCIDENCIAS.md`](../INCID
 - **Pasos:** Estudiante y docente llaman a listar, crear y cambiar estado; sin token.
 - **Datos:** Cuentas demo
 - **Resultado esperado:** 403 para estudiante y docente; 401 sin token.
-- **Resultado real:** BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)
+- **Resultado real:** Coincide con el esperado.
 - **Incidencias:** INC-09
 - **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
 
 ### CP-USR-03
 
-**⛔ BLOQUEADO** — Crear usuario: validaciones y campos prohibidos
+**✅ APROBADO** — Crear usuario: validaciones y campos prohibidos
 
 - **Requisito:** RNF-02 — Validación de datos y manejo de errores
 - **Módulo / área:** Backend / API · Gestión de usuarios (INC-09) · Integración · prioridad Alta
@@ -2655,13 +2638,13 @@ Detalle completo con pasos de reproducción en [`tests/INCIDENCIAS.md`](../INCID
 - **Pasos:** POST /api/admin/usuarios válido, duplicado y con datos inválidos o campos extra.
 - **Datos:** password_hash, asignado_por, rol inexistente
 - **Resultado esperado:** 201 y login posible; duplicado 409; inválidos 400.
-- **Resultado real:** BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)
+- **Resultado real:** Coincide con el esperado.
 - **Incidencias:** INC-09
 - **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
 
 ### CP-USR-04
 
-**⛔ BLOQUEADO** — Editar datos básicos del usuario
+**✅ APROBADO** — Editar datos básicos del usuario
 
 - **Requisito:** RF-03 — Gestión de usuarios
 - **Módulo / área:** Backend / API · Gestión de usuarios (INC-09) · Integración · prioridad Media
@@ -2669,13 +2652,13 @@ Detalle completo con pasos de reproducción en [`tests/INCIDENCIAS.md`](../INCID
 - **Pasos:** PATCH /api/admin/usuarios/:id.
 - **Datos:** Usuario nuevo
 - **Resultado esperado:** 200 y cambio guardado; campos de estado 400; usuario inexistente 404.
-- **Resultado real:** BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)
+- **Resultado real:** Coincide con el esperado.
 - **Incidencias:** INC-09
 - **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
 
 ### CP-USR-05
 
-**⛔ BLOQUEADO** — Cuenta inactiva: su JWT deja de servir
+**✅ APROBADO** — Cuenta inactiva: su JWT deja de servir
 
 - **Requisito:** RNF-01 — Seguridad (tokens, contraseñas, límites, datos sensibles)
 - **Módulo / área:** Backend / API · Gestión de usuarios (INC-09) · Integración · prioridad Alta
@@ -2683,13 +2666,13 @@ Detalle completo con pasos de reproducción en [`tests/INCIDENCIAS.md`](../INCID
 - **Pasos:** Login, baja lógica (PATCH estado false) y uso del token anterior; reactivar.
 - **Datos:** Estudiante nuevo
 - **Resultado esperado:** Token anterior 401, login rechazado, roles conservados; al reactivar entra.
-- **Resultado real:** BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)
+- **Resultado real:** Coincide con el esperado.
 - **Incidencias:** INC-09
 - **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
 
 ### CP-USR-06
 
-**⛔ BLOQUEADO** — Último administrador
+**✅ APROBADO** — Último administrador
 
 - **Requisito:** RNF-04 — Integridad y reglas de la base de datos
 - **Módulo / área:** Backend / API · Gestión de usuarios (INC-09) · Integración · prioridad Alta
@@ -2697,13 +2680,13 @@ Detalle completo con pasos de reproducción en [`tests/INCIDENCIAS.md`](../INCID
 - **Pasos:** El administrador intenta desactivarse; dos administradores se desactivan mutuamente a la vez.
 - **Datos:** Administrador demo y uno nuevo
 - **Resultado esperado:** 403 a sí mismo; nunca ganan las dos bajas; queda al menos un administrador.
-- **Resultado real:** BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)
+- **Resultado real:** Coincide con el esperado.
 - **Incidencias:** INC-09
 - **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
 
 ### CP-USR-07
 
-**⛔ BLOQUEADO** — Roles compatibles
+**✅ APROBADO** — Roles compatibles
 
 - **Requisito:** RF-02 — Roles y permisos (estudiante, docente, administrador)
 - **Módulo / área:** Backend / API · Gestión de usuarios (INC-09) · Integración · prioridad Alta
@@ -2711,13 +2694,13 @@ Detalle completo con pasos de reproducción en [`tests/INCIDENCIAS.md`](../INCID
 - **Pasos:** Asignar ADMINISTRADOR y luego DOCENTE a un estudiante.
 - **Datos:** Estudiante nuevo
 - **Resultado esperado:** ADMINISTRADOR+ESTUDIANTE permitido; DOCENTE 409; rol repetido idempotente; rol inexistente 400.
-- **Resultado real:** BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)
+- **Resultado real:** Coincide con el esperado.
 - **Incidencias:** INC-09
 - **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
 
 ### CP-USR-08
 
-**⛔ BLOQUEADO** — Cambio académico con intento abierto
+**✅ APROBADO** — Cambio académico con intento abierto
 
 - **Requisito:** RF-03 — Gestión de usuarios
 - **Módulo / área:** Backend / API · Gestión de usuarios (INC-09) · Integración · prioridad Alta
@@ -2725,13 +2708,13 @@ Detalle completo con pasos de reproducción en [`tests/INCIDENCIAS.md`](../INCID
 - **Pasos:** Estudiante con intento EN_CURSO; PUT /rol-academico DOCENTE; entregar y repetir.
 - **Datos:** Estudiante nuevo en DEMO-SQL-007
 - **Resultado esperado:** 409 con intento abierto; 200 después; su JWT anterior ya no abre rutas de estudiante; la nota se conserva.
-- **Resultado real:** BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)
+- **Resultado real:** Coincide con el esperado.
 - **Incidencias:** INC-09
 - **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
 
 ### CP-USR-09
 
-**⛔ BLOQUEADO** — Revocación docente
+**✅ APROBADO** — Revocación docente
 
 - **Requisito:** RNF-01 — Seguridad (tokens, contraseñas, límites, datos sensibles)
 - **Módulo / área:** Backend / API · Gestión de usuarios (INC-09) · Integración · prioridad Alta
@@ -2739,13 +2722,13 @@ Detalle completo con pasos de reproducción en [`tests/INCIDENCIAS.md`](../INCID
 - **Pasos:** Docente editor de un curso; DELETE /roles/DOCENTE; usar su token anterior.
 - **Datos:** Docente nuevo
 - **Resultado esperado:** curso_editores inactivo; el token anterior no lista ni edita contenido (401/403).
-- **Resultado real:** BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)
+- **Resultado real:** Coincide con el esperado.
 - **Incidencias:** INC-09
 - **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
 
 ### CP-USR-10
 
-**⛔ BLOQUEADO** — JWT emitido antes de retirar ADMINISTRADOR
+**✅ APROBADO** — JWT emitido antes de retirar ADMINISTRADOR
 
 - **Requisito:** RNF-01 — Seguridad (tokens, contraseñas, límites, datos sensibles)
 - **Módulo / área:** Backend / API · Gestión de usuarios (INC-09) · Integración · prioridad Alta
@@ -2753,13 +2736,13 @@ Detalle completo con pasos de reproducción en [`tests/INCIDENCIAS.md`](../INCID
 - **Pasos:** Login con rol ADMINISTRADOR; otro administrador le retira el rol; reutilizar el token.
 - **Datos:** Usuario ADMINISTRADOR+ESTUDIANTE
 - **Resultado esperado:** 403 en usuarios y cursos; conserva el acceso de estudiante.
-- **Resultado real:** BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)
+- **Resultado real:** Coincide con el esperado.
 - **Incidencias:** INC-09
 - **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
 
 ### CP-USR-11
 
-**⛔ BLOQUEADO** — Cuenta sin roles activos
+**✅ APROBADO** — Cuenta sin roles activos
 
 - **Requisito:** RNF-01 — Seguridad (tokens, contraseñas, límites, datos sensibles)
 - **Módulo / área:** Backend / API · Gestión de usuarios (INC-09) · Integración · prioridad Media
@@ -2767,13 +2750,13 @@ Detalle completo con pasos de reproducción en [`tests/INCIDENCIAS.md`](../INCID
 - **Pasos:** Quitar el único rol y usar el token anterior.
 - **Datos:** Estudiante nuevo
 - **Resultado esperado:** 401 y no puede iniciar sesión.
-- **Resultado real:** BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)
+- **Resultado real:** Coincide con el esperado.
 - **Incidencias:** INC-09
 - **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
 
 ### CP-USR-12
 
-**⛔ BLOQUEADO** — Registro con registrar_estudiante, también con el cierre 002
+**✅ APROBADO** — Registro con registrar_estudiante, también con el cierre 002
 
 - **Requisito:** RF-01 — Autenticación: registro, inicio y cierre de sesión
 - **Módulo / área:** Backend / API · Gestión de usuarios (INC-09) · Integración · prioridad Alta
@@ -2781,7 +2764,7 @@ Detalle completo con pasos de reproducción en [`tests/INCIDENCIAS.md`](../INCID
 - **Pasos:** Registro público; aplicar security/002 con confirmación y pruebas_cierre_registro_011.sql; registrar de nuevo; restaurar fase A.
 - **Datos:** Correos nuevos
 - **Resultado esperado:** Rol ESTUDIANTE siempre; con el cierre aplicado el registro y el login siguen funcionando.
-- **Resultado real:** BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)
+- **Resultado real:** Coincide con el esperado.
 - **Incidencias:** INC-09
 - **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
 

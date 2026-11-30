@@ -1,6 +1,6 @@
 ============================= test session starts ==============================
 platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
-rootdir: /home/claude/v5/proyecto-grupo4/tests
+rootdir: /home/claude/v6/proyecto-grupo4/tests
 plugins: platformdirs-4.13.5, anyio-4.15.1
 collecting ... collected 53 items
 
@@ -58,5 +58,5 @@ unit/motor/test_motor_adaptativo.py::test_CP_VAL_11_conteos_con_decimales_se_rec
 unit/motor/test_motor_adaptativo.py::test_CP_VAL_11_conteos_con_decimales_se_rechazan[repetitions] PASSED [ 98%]
 unit/motor/test_motor_adaptativo.py::test_CP_VAL_11_conteos_con_decimales_se_rechazan[navigation_count] PASSED [100%]
 
-- generated xml file: /home/claude/v5/proyecto-grupo4/tests/reportes/junit/unit_motor.xml -
-============================== 53 passed in 0.41s ==============================
+- generated xml file: /home/claude/v6/proyecto-grupo4/tests/reportes/junit/unit_motor.xml -
+============================== 53 passed in 0.26s ==============================

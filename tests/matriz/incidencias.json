@@ -195,17 +195,17 @@
         "CP-USR-11",
         "CP-USR-12"
       ],
-      "estado": "Corregida en rama (pendiente de merge)",
-      "historial": "Registrada el 10/11/2026. Re-prueba del 16/11/2026: siguen sin existir PATCH /api/users/:id/role, DELETE /api/users/:id ni GET /api/students. Re-prueba del 17/11/2026: sigue igual (backend y motor sin cambios en main). Re-prueba del 24/11/2026: sigue pendiente. 27/11/2026: Jeison entrega la migración 011 (funciones SQL de usuarios y roles; 49 comprobaciones y 5 carreras de concurrencia). Re-prueba del 30/11/2026: en main (24f092b) siguen sin existir las rutas: CP-USR-01..12, CP-CRUD-06 y CP-CRUD-07 quedan BLOQUEADOS. Validación previa al merge de la rama feature/backend-revalidacion-usuarios-011 (commit 32e4b72 de Porfirio, combinada con main sin conflictos): los 12 casos CP-USR (último administrador, cuenta inactiva, no administrador, roles compatibles, cambio académico con intento abierto, revocación docente y JWT anteriores) y CP-CRUD-06/07 APROBADOS. Se marcará Verificada cuando la rama llegue a main y npm test lo confirme.",
+      "estado": "Verificada",
+      "historial": "Registrada el 10/11/2026. Re-prueba del 16/11/2026: siguen sin existir PATCH /api/users/:id/role, DELETE /api/users/:id ni GET /api/students. Re-prueba del 17/11/2026: sigue igual (backend y motor sin cambios en main). Re-prueba del 24/11/2026: sigue pendiente. 27/11/2026: Jeison entrega la migración 011 (funciones SQL de usuarios y roles; 49 comprobaciones y 5 carreras de concurrencia). Re-prueba del 30/11/2026: en main (24f092b) siguen sin existir las rutas: CP-USR-01..12, CP-CRUD-06 y CP-CRUD-07 quedan BLOQUEADOS. Validación previa al merge de la rama feature/backend-revalidacion-usuarios-011 (commit 32e4b72 de Porfirio, combinada con main sin conflictos): los 12 casos CP-USR (último administrador, cuenta inactiva, no administrador, roles compatibles, cambio académico con intento abierto, revocación docente y JWT anteriores) y CP-CRUD-06/07 APROBADOS. Re-prueba del 30/11/2026 tras el merge del PR #29 (87591e3) en main: CP-USR-01..12, CP-CRUD-06 y CP-CRUD-07 APROBADOS en main.",
       "descripcion": "Faltaban rutas HTTP para administrar usuarios. La migración 011 ya ofrece las funciones SQL y la rama de Porfirio agrega /api/admin/usuarios (listar, crear, editar, estado, roles y rol académico) y revalida la cuenta y los roles en cada petición (verifyToken consulta la base).",
       "pasos": "GET/POST/PATCH /api/admin/usuarios, PATCH /:id/estado, POST /:id/roles, DELETE /:id/roles/:rol, PUT /:id/rol-academico.",
       "esperado": "Rutas protegidas por ADMINISTRADOR, sin password_hash, con las reglas de 011 y con JWT anteriores revalidados.",
-      "obtenido": "En main: 404 Ruta no encontrada. En la rama de Porfirio: todo según lo esperado.",
+      "obtenido": "Antes del PR #29: 404 Ruta no encontrada. Después del merge: todo según lo esperado.",
       "evidencia": [
         "reportes/REPORTE_DE_PRUEBAS.md#cp-usr-01",
         "reportes/validacion_rama_inc09.md"
       ],
-      "sugerencia": "Revisar y hacer merge del PR de feature/backend-revalidacion-usuarios-011. Después, aplicar security/002 en cada base (CP-USR-12 ya comprobó que el registro funciona con el cierre)."
+      "sugerencia": "Corregida. Pendiente operativo: aplicar security/002_cerrar_registro_directo.sql en cada base (CP-USR-12 ya comprobó que el registro funciona con el cierre)."
     },
     {
       "id": "INC-10",
@@ -416,8 +416,8 @@
         "CP-RED-01",
         "CP-RED-04"
       ],
-      "estado": "Corregida en rama (pendiente de merge)",
-      "historial": "Registrada el 30/11/2026. Reproducida en main (24f092b). La rama feature/backend-revalidacion-usuarios-011 agrega pool.on(\"error\") en config/db.js: con ella CP-RED-01 y CP-RED-04 pasan.",
+      "estado": "Verificada",
+      "historial": "Registrada el 30/11/2026. Reproducida en main (24f092b). La rama feature/backend-revalidacion-usuarios-011 agrega pool.on(\"error\") en config/db.js: con ella CP-RED-01 y CP-RED-04 pasan. Re-prueba del 30/11/2026 tras el merge del PR #29 (87591e3) en main: CP-RED-01 y CP-RED-04 APROBADOS en main: el backend sigue vivo y se recupera solo tras el corte.",
       "descripcion": "backend/src/config/db.js crea el Pool de pg sin manejador del evento \"error\". Cuando una conexión inactiva se corta (reinicio de PostgreSQL, caída de red, base remota), Node lanza el error sin capturar y el servidor termina con código 1. Todos los usuarios pierden el servicio hasta que alguien lo reinicie.",
       "pasos": "Con el backend en marcha y alguna petición hecha, cortar las conexiones a PostgreSQL (la prueba usa un proxy TCP; también pasa con pg_terminate_backend o reiniciando el servicio).",
       "esperado": "El backend sigue vivo, responde un error controlado mientras no hay base y se recupera solo.",
@@ -425,7 +425,7 @@
       "evidencia": [
         "evidencias/logs/backend_perdida_conexion.log"
       ],
-      "sugerencia": "Hacer merge de la rama de Porfirio (pool.on(\"error\", ...))."
+      "sugerencia": "Corregida con el PR #29 (pool.on(\"error\") y connectionTimeoutMillis en config/db.js)."
     },
     {
       "id": "INC-20",
@@ -437,8 +437,8 @@
       "casos": [
         "CP-RED-03"
       ],
-      "estado": "Corregida en rama (pendiente de merge)",
-      "historial": "Registrada el 30/11/2026. En main el login queda más de 15 s sin respuesta. La rama de Porfirio agrega connectionTimeoutMillis (DB_CONNECT_TIMEOUT_MS, 5 s por defecto): con ella responde 500 a los 5 s.",
+      "estado": "Verificada",
+      "historial": "Registrada el 30/11/2026. En main el login queda más de 15 s sin respuesta. La rama de Porfirio agrega connectionTimeoutMillis (DB_CONNECT_TIMEOUT_MS, 5 s por defecto): con ella responde 500 a los 5 s. Re-prueba del 30/11/2026 tras el merge del PR #29 (87591e3) en main: CP-RED-03 APROBADO en main: con la red colgada responde 500 a los 5 s.",
       "descripcion": "El Pool de pg no define connectionTimeoutMillis (valor por defecto: esperar para siempre). Si la base remota deja de contestar, cada petición se queda esperando y el usuario ve la pantalla cargando sin fin.",
       "pasos": "Dejar la red hacia PostgreSQL sin respuesta (proxy en modo colgado) e intentar iniciar sesión.",
       "esperado": "Error controlado en pocos segundos.",
@@ -446,7 +446,7 @@
       "evidencia": [
         "evidencias/logs/backend_perdida_conexion.log"
       ],
-      "sugerencia": "Hacer merge de la rama de Porfirio (connectionTimeoutMillis configurable)."
+      "sugerencia": "Corregida con el PR #29 (pool.on(\"error\") y connectionTimeoutMillis en config/db.js)."
     },
     {
       "id": "INC-21",

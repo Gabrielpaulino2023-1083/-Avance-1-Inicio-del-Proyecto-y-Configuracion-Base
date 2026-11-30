@@ -1,38 +1,38 @@
-### git clone (copia limpia del commit actual) (0.1 s, código 0)
-$ git clone --quiet --no-hardlinks /home/claude/v5/proyecto-grupo4 /tmp/instalacion-limpia-Dd8TEY/proyecto
+### git clone (copia limpia del commit actual) (0.2 s, código 0)
+$ git clone --quiet --no-hardlinks /home/claude/v6/proyecto-grupo4 /tmp/instalacion-limpia-bBV55a/proyecto
 
 
-### npm ci (backend) (1.1 s, código 0)
+### npm ci (backend) (1.4 s, código 0)
 $ npm ci --no-audit --no-fund
 
 added 109 packages in 1s
 
 
-### npm ci (frontend) (1.6 s, código 0)
+### npm ci (frontend) (1.7 s, código 0)
 $ npm ci --no-audit --no-fund
 
 added 38 packages in 2s
 
 
-### python -m venv (1.9 s, código 0)
-$ python3 -m venv /tmp/instalacion-limpia-Dd8TEY/venv
+### python -m venv (1.8 s, código 0)
+$ python3 -m venv /tmp/instalacion-limpia-bBV55a/venv
 
 
 ### pip install -r adaptive-engine/requirements.txt (2.2 s, código 0)
-$ /tmp/instalacion-limpia-Dd8TEY/venv/bin/python -m pip install -q -r /tmp/instalacion-limpia-Dd8TEY/proyecto/adaptive-engine/requirements.txt
+$ /tmp/instalacion-limpia-bBV55a/venv/bin/python -m pip install -q -r /tmp/instalacion-limpia-bBV55a/proyecto/adaptive-engine/requirements.txt
 
 
-### pruebas del motor en el entorno nuevo (2.7 s, código 0)
-$ /tmp/instalacion-limpia-Dd8TEY/venv/bin/python -m unittest discover -s tests
+### pruebas del motor en el entorno nuevo (2.9 s, código 0)
+$ /tmp/instalacion-limpia-bBV55a/venv/bin/python -m unittest discover -s tests
 ....................
 ----------------------------------------------------------------------
-Ran 20 tests in 1.558s
+Ran 20 tests in 1.505s
 
 OK
 
 
-### preparar_bd con la carpeta database/ de la copia (1.5 s, código 0)
-$ /opt/node22/bin/node /home/claude/v5/proyecto-grupo4/tests/scripts/preparar_bd.mjs
+### preparar_bd con la carpeta database/ de la copia (1.7 s, código 0)
+$ /opt/node22/bin/node /home/claude/v6/proyecto-grupo4/tests/scripts/preparar_bd.mjs
 Preparando la base de QA "motor_adaptativo_instalacion_qa" en localhost:5432
   • Recreando la base de datos de QA
   • Aplicando database/migrations/001_estructura_academica_inicial.sql
@@ -64,7 +64,7 @@ Cuentas demo: estudiante.demo@example.com, administrador.demo@example.com, docen
 ### prueba de humo
 salud 200 · login 200 · 4 cursos · recomendación increase_difficulty
 
-### npm run build (frontend) (4.2 s, código 0)
+### npm run build (frontend) (4.3 s, código 0)
 $ npm run build
 
 > frontend@0.0.0 build
@@ -79,9 +79,9 @@ dist/index.html                   0.76 kB │ gzip:   0.43 kB
 dist/assets/index-6SzIVZCz.css   49.81 kB │ gzip:  10.27 kB
 dist/assets/index-D6_Z4XDF.js   452.21 kB │ gzip: 136.25 kB
 
-[32m✓ built in 376ms[39m
+[32m✓ built in 290ms[39m
 
 
 ### backend de la copia
 ◇ injected env (0) from .env
-Servidor corriendo en http://localhost:43337
+Servidor corriendo en http://localhost:45601

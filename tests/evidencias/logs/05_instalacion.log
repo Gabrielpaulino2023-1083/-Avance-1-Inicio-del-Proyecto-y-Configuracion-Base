@@ -1,7 +1,7 @@
 ▶ Instalación completa desde cero
-  ✔ CP-INS-01 copia limpia → dependencias → base de datos → backend → login y recomendación (11887.244664ms)
-  ✔ CP-INS-03 el frontend de la copia limpia compila para producción (4164.314609ms)
-✔ Instalación completa desde cero (16052.285813ms)
+  ✔ CP-INS-01 copia limpia → dependencias → base de datos → backend → login y recomendación (12805.496725ms)
+  ✔ CP-INS-03 el frontend de la copia limpia compila para producción (4262.348599ms)
+✔ Instalación completa desde cero (17068.509101ms)
 ℹ tests 2
 ℹ suites 1
 ℹ pass 2
@@ -9,4 +9,4 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 16657.844461
+ℹ duration_ms 17757.379903

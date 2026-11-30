@@ -1,6 +1,6 @@
 # Listado de incidencias — Motor de Aprendizaje Adaptativo — Grupo 4
 
-Generado el 30 de noviembre de 2026 a las 11:33 a. m. a partir de `tests/matriz/incidencias.json`. Para cambiar el estado de una incidencia, editar ese JSON y volver a ejecutar `npm test`: la columna "Última verificación" se actualiza sola con el resultado de la re-prueba.
+Generado el 30 de noviembre de 2026 a las 1:33 p. m. a partir de `tests/matriz/incidencias.json`. Para cambiar el estado de una incidencia, editar ese JSON y volver a ejecutar `npm test`: la columna "Última verificación" se actualiza sola con el resultado de la re-prueba.
 
 | ID | Título | Tipo | Severidad | Responsable | Estado | Casos |
 |---|---|---|---|---|---|---|
@@ -12,7 +12,7 @@ Generado el 30 de noviembre de 2026 a las 11:33 a. m. a partir de `tests/matriz/
 | [INC-06](#inc-06) | Motor: acepta true/false como números (true = 1 %) | Defecto | Baja | Daniel Beltre | Verificada | CP-VAL-10 |
 | [INC-07](#inc-07) | Motor: los conteos con decimales se truncan en silencio | Defecto | Baja | Daniel Beltre | Verificada | CP-VAL-11 |
 | [INC-08](#inc-08) | Dashboard y Progreso en modo real usan endpoints que no existen | Integración pendiente | Alta | Porfirio Ramírez (endpoints) y Yuleidy De Los Santos (pantalla) | Verificada | CP-CRUD-08 |
-| [INC-09](#inc-09) | Administración de usuarios y roles por la API (listar, editar, estado, roles) | Integración pendiente | Media | Porfirio Ramírez | Corregida en rama (pendiente de merge) | CP-CRUD-06, CP-CRUD-07, CP-USR-01, CP-USR-02, CP-USR-03, CP-USR-04, CP-USR-05, CP-USR-06, CP-USR-07, CP-USR-08, CP-USR-09, CP-USR-10, CP-USR-11, CP-USR-12 |
+| [INC-09](#inc-09) | Administración de usuarios y roles por la API (listar, editar, estado, roles) | Integración pendiente | Media | Porfirio Ramírez | Verificada | CP-CRUD-06, CP-CRUD-07, CP-USR-01, CP-USR-02, CP-USR-03, CP-USR-04, CP-USR-05, CP-USR-06, CP-USR-07, CP-USR-08, CP-USR-09, CP-USR-10, CP-USR-11, CP-USR-12 |
 | [INC-10](#inc-10) | Las operaciones académicas de la base de datos no están expuestas por HTTP | Integración pendiente | Media | Porfirio Ramírez y Jeison Rosario | Verificada | CP-CRUD-09 |
 | [INC-11](#inc-11) | El backend todavía no llama al motor adaptativo (POST /api/adaptive/analyze) | Integración pendiente | Alta | Porfirio Ramírez y Daniel Beltre | Verificada | CP-MOT-11, CP-ADP-01, CP-ADP-02, CP-ADP-03 |
 | [INC-12](#inc-12) | Los ejercicios no envían tiempo, intentos ni errores al backend | Integración pendiente | Media | Yuleidy De Los Santos y Porfirio Ramírez | Verificada | CP-UI-11 |
@@ -22,8 +22,8 @@ Generado el 30 de noviembre de 2026 a las 11:33 a. m. a partir de `tests/matriz/
 | [INC-16](#inc-16) | El Dashboard real se marca como 'Datos de ejemplo' y la actividad reciente es simulada | Defecto | Media | Yuleidy De Los Santos | Verificada | CP-UI-09 |
 | [INC-17](#inc-17) | El docente debe escribir el ID numérico del curso para gestionar contenido | Integración pendiente | Media | Yuleidy De Los Santos | Verificada | CP-UI-19 |
 | [INC-18](#inc-18) | Regresión: el docente ve el menú del estudiante y ya no llega a la gestión de contenido | Defecto | Alta | Yuleidy De Los Santos | Abierta | CP-UI-17, CP-UI-18, CP-UI-19 |
-| [INC-19](#inc-19) | El backend se cae (termina el proceso) si PostgreSQL corta las conexiones abiertas | Defecto | Alta | Porfirio Ramírez | Corregida en rama (pendiente de merge) | CP-RED-01, CP-RED-04 |
-| [INC-20](#inc-20) | Sin tiempo límite de conexión a la base: con la red colgada las peticiones quedan sin respuesta | Defecto | Media | Porfirio Ramírez | Corregida en rama (pendiente de merge) | CP-RED-03 |
+| [INC-19](#inc-19) | El backend se cae (termina el proceso) si PostgreSQL corta las conexiones abiertas | Defecto | Alta | Porfirio Ramírez | Verificada | CP-RED-01, CP-RED-04 |
+| [INC-20](#inc-20) | Sin tiempo límite de conexión a la base: con la red colgada las peticiones quedan sin respuesta | Defecto | Media | Porfirio Ramírez | Verificada | CP-RED-03 |
 | [INC-21](#inc-21) | El aviso de conexión culpa al backend aunque el problema sea el internet del estudiante | Mejora | Baja | Yuleidy De Los Santos | Abierta | CP-UI-22 |
 
 **Tipos:** *Defecto* = el código hace algo distinto de lo esperado. *Integración pendiente* = falta una pieza; sus casos quedan BLOQUEADOS, no fallidos.
@@ -264,11 +264,11 @@ Generado el 30 de noviembre de 2026 a las 11:33 a. m. a partir de `tests/matriz/
 | Severidad | Media |
 | Módulo | Backend / API |
 | Responsable | Porfirio Ramírez |
-| Estado de resolución | **Corregida en rama (pendiente de merge)** |
+| Estado de resolución | **Verificada** |
 | Casos asociados | CP-CRUD-06, CP-CRUD-07, CP-USR-01, CP-USR-02, CP-USR-03, CP-USR-04, CP-USR-05, CP-USR-06, CP-USR-07, CP-USR-08, CP-USR-09, CP-USR-10, CP-USR-11, CP-USR-12 |
-| Última verificación | CP-CRUD-06: BLOQUEADO, CP-CRUD-07: BLOQUEADO, CP-USR-01: BLOQUEADO, CP-USR-02: BLOQUEADO, CP-USR-03: BLOQUEADO, CP-USR-04: BLOQUEADO, CP-USR-05: BLOQUEADO, CP-USR-06: BLOQUEADO, CP-USR-07: BLOQUEADO, CP-USR-08: BLOQUEADO, CP-USR-09: BLOQUEADO, CP-USR-10: BLOQUEADO, CP-USR-11: BLOQUEADO, CP-USR-12: BLOQUEADO |
+| Última verificación | CP-CRUD-06: APROBADO, CP-CRUD-07: APROBADO, CP-USR-01: APROBADO, CP-USR-02: APROBADO, CP-USR-03: APROBADO, CP-USR-04: APROBADO, CP-USR-05: APROBADO, CP-USR-06: APROBADO, CP-USR-07: APROBADO, CP-USR-08: APROBADO, CP-USR-09: APROBADO, CP-USR-10: APROBADO, CP-USR-11: APROBADO, CP-USR-12: APROBADO |
 
-**Historial.** Registrada el 10/11/2026. Re-prueba del 16/11/2026: siguen sin existir PATCH /api/users/:id/role, DELETE /api/users/:id ni GET /api/students. Re-prueba del 17/11/2026: sigue igual (backend y motor sin cambios en main). Re-prueba del 24/11/2026: sigue pendiente. 27/11/2026: Jeison entrega la migración 011 (funciones SQL de usuarios y roles; 49 comprobaciones y 5 carreras de concurrencia). Re-prueba del 30/11/2026: en main (24f092b) siguen sin existir las rutas: CP-USR-01..12, CP-CRUD-06 y CP-CRUD-07 quedan BLOQUEADOS. Validación previa al merge de la rama feature/backend-revalidacion-usuarios-011 (commit 32e4b72 de Porfirio, combinada con main sin conflictos): los 12 casos CP-USR (último administrador, cuenta inactiva, no administrador, roles compatibles, cambio académico con intento abierto, revocación docente y JWT anteriores) y CP-CRUD-06/07 APROBADOS. Se marcará Verificada cuando la rama llegue a main y npm test lo confirme.
+**Historial.** Registrada el 10/11/2026. Re-prueba del 16/11/2026: siguen sin existir PATCH /api/users/:id/role, DELETE /api/users/:id ni GET /api/students. Re-prueba del 17/11/2026: sigue igual (backend y motor sin cambios en main). Re-prueba del 24/11/2026: sigue pendiente. 27/11/2026: Jeison entrega la migración 011 (funciones SQL de usuarios y roles; 49 comprobaciones y 5 carreras de concurrencia). Re-prueba del 30/11/2026: en main (24f092b) siguen sin existir las rutas: CP-USR-01..12, CP-CRUD-06 y CP-CRUD-07 quedan BLOQUEADOS. Validación previa al merge de la rama feature/backend-revalidacion-usuarios-011 (commit 32e4b72 de Porfirio, combinada con main sin conflictos): los 12 casos CP-USR (último administrador, cuenta inactiva, no administrador, roles compatibles, cambio académico con intento abierto, revocación docente y JWT anteriores) y CP-CRUD-06/07 APROBADOS. Re-prueba del 30/11/2026 tras el merge del PR #29 (87591e3) en main: CP-USR-01..12, CP-CRUD-06 y CP-CRUD-07 APROBADOS en main.
 
 **Descripción.** Faltaban rutas HTTP para administrar usuarios. La migración 011 ya ofrece las funciones SQL y la rama de Porfirio agrega /api/admin/usuarios (listar, crear, editar, estado, roles y rol académico) y revalida la cuenta y los roles en cada petición (verifyToken consulta la base).
 
@@ -276,11 +276,11 @@ Generado el 30 de noviembre de 2026 a las 11:33 a. m. a partir de `tests/matriz/
 
 **Resultado esperado.** Rutas protegidas por ADMINISTRADOR, sin password_hash, con las reglas de 011 y con JWT anteriores revalidados.
 
-**Resultado obtenido.** En main: 404 Ruta no encontrada. En la rama de Porfirio: todo según lo esperado.
+**Resultado obtenido.** Antes del PR #29: 404 Ruta no encontrada. Después del merge: todo según lo esperado.
 
 **Evidencia.** [reportes/REPORTE_DE_PRUEBAS.md#cp-usr-01](reportes/REPORTE_DE_PRUEBAS.md#cp-usr-01) · [reportes/validacion_rama_inc09.md](reportes/validacion_rama_inc09.md)
 
-**Corrección sugerida.** Revisar y hacer merge del PR de feature/backend-revalidacion-usuarios-011. Después, aplicar security/002 en cada base (CP-USR-12 ya comprobó que el registro funciona con el cierre).
+**Corrección sugerida.** Corregida. Pendiente operativo: aplicar security/002_cerrar_registro_directo.sql en cada base (CP-USR-12 ya comprobó que el registro funciona con el cierre).
 
 ## INC-10
 
@@ -544,11 +544,11 @@ Generado el 30 de noviembre de 2026 a las 11:33 a. m. a partir de `tests/matriz/
 | Severidad | Alta |
 | Módulo | Backend / API |
 | Responsable | Porfirio Ramírez |
-| Estado de resolución | **Corregida en rama (pendiente de merge)** |
+| Estado de resolución | **Verificada** |
 | Casos asociados | CP-RED-01, CP-RED-04 |
-| Última verificación | CP-RED-01: FALLIDO, CP-RED-04: FALLIDO |
+| Última verificación | CP-RED-01: APROBADO, CP-RED-04: APROBADO |
 
-**Historial.** Registrada el 30/11/2026. Reproducida en main (24f092b). La rama feature/backend-revalidacion-usuarios-011 agrega pool.on("error") en config/db.js: con ella CP-RED-01 y CP-RED-04 pasan.
+**Historial.** Registrada el 30/11/2026. Reproducida en main (24f092b). La rama feature/backend-revalidacion-usuarios-011 agrega pool.on("error") en config/db.js: con ella CP-RED-01 y CP-RED-04 pasan. Re-prueba del 30/11/2026 tras el merge del PR #29 (87591e3) en main: CP-RED-01 y CP-RED-04 APROBADOS en main: el backend sigue vivo y se recupera solo tras el corte.
 
 **Descripción.** backend/src/config/db.js crea el Pool de pg sin manejador del evento "error". Cuando una conexión inactiva se corta (reinicio de PostgreSQL, caída de red, base remota), Node lanza el error sin capturar y el servidor termina con código 1. Todos los usuarios pierden el servicio hasta que alguien lo reinicie.
 
@@ -560,7 +560,7 @@ Generado el 30 de noviembre de 2026 a las 11:33 a. m. a partir de `tests/matriz/
 
 **Evidencia.** [evidencias/logs/backend_perdida_conexion.log](evidencias/logs/backend_perdida_conexion.log)
 
-**Corrección sugerida.** Hacer merge de la rama de Porfirio (pool.on("error", ...)).
+**Corrección sugerida.** Corregida con el PR #29 (pool.on("error") y connectionTimeoutMillis en config/db.js).
 
 ## INC-20
 
@@ -572,11 +572,11 @@ Generado el 30 de noviembre de 2026 a las 11:33 a. m. a partir de `tests/matriz/
 | Severidad | Media |
 | Módulo | Backend / API |
 | Responsable | Porfirio Ramírez |
-| Estado de resolución | **Corregida en rama (pendiente de merge)** |
+| Estado de resolución | **Verificada** |
 | Casos asociados | CP-RED-03 |
-| Última verificación | CP-RED-03: FALLIDO |
+| Última verificación | CP-RED-03: APROBADO |
 
-**Historial.** Registrada el 30/11/2026. En main el login queda más de 15 s sin respuesta. La rama de Porfirio agrega connectionTimeoutMillis (DB_CONNECT_TIMEOUT_MS, 5 s por defecto): con ella responde 500 a los 5 s.
+**Historial.** Registrada el 30/11/2026. En main el login queda más de 15 s sin respuesta. La rama de Porfirio agrega connectionTimeoutMillis (DB_CONNECT_TIMEOUT_MS, 5 s por defecto): con ella responde 500 a los 5 s. Re-prueba del 30/11/2026 tras el merge del PR #29 (87591e3) en main: CP-RED-03 APROBADO en main: con la red colgada responde 500 a los 5 s.
 
 **Descripción.** El Pool de pg no define connectionTimeoutMillis (valor por defecto: esperar para siempre). Si la base remota deja de contestar, cada petición se queda esperando y el usuario ve la pantalla cargando sin fin.
 
@@ -588,7 +588,7 @@ Generado el 30 de noviembre de 2026 a las 11:33 a. m. a partir de `tests/matriz/
 
 **Evidencia.** [evidencias/logs/backend_perdida_conexion.log](evidencias/logs/backend_perdida_conexion.log)
 
-**Corrección sugerida.** Hacer merge de la rama de Porfirio (connectionTimeoutMillis configurable).
+**Corrección sugerida.** Corregida con el PR #29 (pool.on("error") y connectionTimeoutMillis en config/db.js).
 
 ## INC-21
 

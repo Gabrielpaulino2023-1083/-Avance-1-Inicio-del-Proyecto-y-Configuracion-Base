@@ -2,7 +2,11 @@
 
 **Fecha:** 30 de noviembre de 2026 · **Responsable QA:** Pablo Gutiérrez
 
-## Qué se probó
+## Confirmación después del merge
+
+El PR #29 se integró en main (`87591e3`) con el mismo commit validado (`32e4b72`). Re-prueba completa del 30/11/2026 en la rama `test/pruebas-sistema` (`c65b893`): **196 casos, 193 aprobados, 3 fallidos (INC-18) y 0 bloqueados**. INC-09, INC-19 e INC-20 quedan **Verificadas**.
+
+## Qué se probó (antes del merge)
 
 - **main** en `24f092b` (incluye 010/011 de Jeison, la actividad sugerida y la pantalla de usuarios de Yuleidy).
 - **main + `feature/backend-revalidacion-usuarios-011`** (commit `32e4b72` de Porfirio, 28/11/2026): rutas `/api/admin/usuarios`, revalidación de cuenta y roles en cada petición, registro con `registrar_estudiante`, `pool.on("error")` y tiempo límite de conexión a la base. La combinación se hizo con `git merge --no-commit` en una copia aparte: **sin conflictos**.

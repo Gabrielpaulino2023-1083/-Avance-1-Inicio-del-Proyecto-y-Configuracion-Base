@@ -2,91 +2,91 @@ TAP version 13
 # Subtest: reduced desde MEDIA
 ok 1 - reduced desde MEDIA
   ---
-  duration_ms: 0.75467
+  duration_ms: 1.047572
   type: 'test'
   ...
 # Subtest: current desde MEDIA
 ok 2 - current desde MEDIA
   ---
-  duration_ms: 0.114845
+  duration_ms: 0.200106
   type: 'test'
   ...
 # Subtest: increased desde MEDIA
 ok 3 - increased desde MEDIA
   ---
-  duration_ms: 0.062927
+  duration_ms: 0.095985
   type: 'test'
   ...
 # Subtest: limite inferior
 ok 4 - limite inferior
   ---
-  duration_ms: 0.09692
+  duration_ms: 0.157998
   type: 'test'
   ...
 # Subtest: limite superior
 ok 5 - limite superior
   ---
-  duration_ms: 0.899388
+  duration_ms: 1.095976
   type: 'test'
   ...
 # Subtest: empate favorece nivel inferior
 ok 6 - empate favorece nivel inferior
   ---
-  duration_ms: 0.160414
+  duration_ms: 0.275671
   type: 'test'
   ...
 # Subtest: nivel cercano sin exacto
 ok 7 - nivel cercano sin exacto
   ---
-  duration_ms: 0.158924
+  duration_ms: 0.196211
   type: 'test'
   ...
 # Subtest: otra actividad antes de repetir referencia
 ok 8 - otra actividad antes de repetir referencia
   ---
-  duration_ms: 0.068948
+  duration_ms: 0.114595
   type: 'test'
   ...
 # Subtest: solo referencia permite repetir
 ok 9 - solo referencia permite repetir
   ---
-  duration_ms: 0.161847
+  duration_ms: 0.244289
   type: 'test'
   ...
 # Subtest: desempate por ID
 ok 10 - desempate por ID
   ---
-  duration_ms: 0.192742
+  duration_ms: 0.353846
   type: 'test'
   ...
 # Subtest: vacio conserva recomendacion del tema
 ok 11 - vacio conserva recomendacion del tema
   ---
-  duration_ms: 0.080305
+  duration_ms: 0.134141
   type: 'test'
   ...
 # Subtest: ajuste desconocido no se interpreta como current
 ok 12 - ajuste desconocido no se interpreta como current
   ---
-  duration_ms: 0.289323
+  duration_ms: 0.349002
   type: 'test'
   ...
 # Subtest: mezcla de referencias rechazada
 ok 13 - mezcla de referencias rechazada
   ---
-  duration_ms: 0.076958
+  duration_ms: 0.169861
   type: 'test'
   ...
 # Subtest: referencia sin clasificar rechazada
 ok 14 - referencia sin clasificar rechazada
   ---
-  duration_ms: 0.053867
+  duration_ms: 0.106659
   type: 'test'
   ...
 # Subtest: entrada no se ordena ni muta
 ok 15 - entrada no se ordena ni muta
   ---
-  duration_ms: 0.075775
+  duration_ms: 0.088671
   type: 'test'
   ...
 1..15
@@ -97,5 +97,5 @@ ok 15 - entrada no se ordena ni muta
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 68.492039
+# duration_ms 82.598049
 

@@ -1,16 +1,16 @@
 {
-  "generado": "2026-11-30T15:33:43.150Z",
+  "generado": "2026-11-30T17:33:11.660Z",
   "resumen": {
     "total": 196,
-    "APROBADO": 176,
-    "FALLIDO": 6,
-    "BLOQUEADO": 14
+    "APROBADO": 193,
+    "FALLIDO": 3,
+    "BLOQUEADO": 0
   },
   "porModulo": {
     "Backend / API": {
-      "APROBADO": 73,
-      "FALLIDO": 3,
-      "BLOQUEADO": 14,
+      "APROBADO": 90,
+      "FALLIDO": 0,
+      "BLOQUEADO": 0,
       "total": 90
     },
     "Base de datos": {
@@ -40,9 +40,9 @@
   },
   "porRequisito": {
     "RF-01": {
-      "APROBADO": 17,
+      "APROBADO": 18,
       "FALLIDO": 0,
-      "BLOQUEADO": 1,
+      "BLOQUEADO": 0,
       "total": 18,
       "casos": [
         "CP-LOG-01",
@@ -66,9 +66,9 @@
       ]
     },
     "RF-02": {
-      "APROBADO": 8,
+      "APROBADO": 10,
       "FALLIDO": 1,
-      "BLOQUEADO": 2,
+      "BLOQUEADO": 0,
       "total": 11,
       "casos": [
         "CP-ROL-01",
@@ -85,9 +85,9 @@
       ]
     },
     "RNF-01": {
-      "APROBADO": 6,
+      "APROBADO": 10,
       "FALLIDO": 0,
-      "BLOQUEADO": 4,
+      "BLOQUEADO": 0,
       "total": 10,
       "casos": [
         "CP-SEG-01",
@@ -103,9 +103,9 @@
       ]
     },
     "RF-03": {
-      "APROBADO": 3,
+      "APROBADO": 8,
       "FALLIDO": 0,
-      "BLOQUEADO": 5,
+      "BLOQUEADO": 0,
       "total": 8,
       "casos": [
         "CP-CRUD-01",
@@ -119,9 +119,9 @@
       ]
     },
     "RNF-02": {
-      "APROBADO": 42,
+      "APROBADO": 43,
       "FALLIDO": 0,
-      "BLOQUEADO": 1,
+      "BLOQUEADO": 0,
       "total": 43,
       "casos": [
         "CP-CRUD-03",
@@ -238,9 +238,9 @@
       ]
     },
     "RNF-04": {
-      "APROBADO": 16,
+      "APROBADO": 17,
       "FALLIDO": 0,
-      "BLOQUEADO": 1,
+      "BLOQUEADO": 0,
       "total": 17,
       "casos": [
         "CP-BD-01",
@@ -359,8 +359,8 @@
       ]
     },
     "RNF-07": {
-      "APROBADO": 2,
-      "FALLIDO": 3,
+      "APROBADO": 5,
+      "FALLIDO": 0,
       "BLOQUEADO": 0,
       "total": 5,
       "casos": [
@@ -372,7 +372,7 @@
       ]
     }
   },
-  "totalPruebasAutomatizadas": 268,
+  "totalPruebasAutomatizadas": 269,
   "casos": [
     {
       "id": "CP-LOG-01",
@@ -1060,8 +1060,8 @@
       "datos": "{rol:'DOCENTE'} con token de administrador",
       "esperado": "403: un estudiante no puede cambiar roles (o BLOQUEADO si la ruta no existe).",
       "responsable": "Porfirio Ramírez",
-      "estado": "BLOQUEADO",
-      "motivo": "BLOQUEADO: POST /api/admin/usuarios/:id/roles no está implementado en el backend (404).",
+      "estado": "APROBADO",
+      "motivo": "",
       "incidencias": [
         "INC-09"
       ],
@@ -1072,8 +1072,8 @@
       "pruebas": [
         {
           "prueba": "CP-CRUD-06 actualizar usuario / cambiar rol",
-          "status": "skip",
-          "mensaje": "BLOQUEADO: POST /api/admin/usuarios/:id/roles no está implementado en el backend (404).",
+          "status": "pass",
+          "mensaje": "",
           "archivo": "integration.xml"
         }
       ]
@@ -1090,8 +1090,8 @@
       "datos": "Usuario QA",
       "esperado": "403: un estudiante no puede desactivar usuarios (o BLOQUEADO si la ruta no existe).",
       "responsable": "Porfirio Ramírez",
-      "estado": "BLOQUEADO",
-      "motivo": "BLOQUEADO: PATCH /api/admin/usuarios/:id/estado no está implementado en el backend (404).",
+      "estado": "APROBADO",
+      "motivo": "",
       "incidencias": [
         "INC-09"
       ],
@@ -1102,8 +1102,8 @@
       "pruebas": [
         {
           "prueba": "CP-CRUD-07 eliminar / desactivar usuario",
-          "status": "skip",
-          "mensaje": "BLOQUEADO: PATCH /api/admin/usuarios/:id/estado no está implementado en el backend (404).",
+          "status": "pass",
+          "mensaje": "",
           "archivo": "integration.xml"
         }
       ]
@@ -4047,7 +4047,7 @@
       "esperado": "401 en los inválidos; con el válido, req.user = {id, rol}.",
       "responsable": "Porfirio Ramírez",
       "estado": "APROBADO",
-      "motivo": "7 verificaciones aprobadas.",
+      "motivo": "8 verificaciones aprobadas.",
       "incidencias": [],
       "capturas": [],
       "evidencia": [
@@ -4092,6 +4092,12 @@
         },
         {
           "prueba": "CP-BE-05 token válido → req.user con id y rol",
+          "status": "pass",
+          "mensaje": "",
+          "archivo": "unit_node.xml"
+        },
+        {
+          "prueba": "CP-BE-05 token válido de una cuenta sin acceso actual → 401",
           "status": "pass",
           "mensaje": "",
           "archivo": "unit_node.xml"
@@ -5891,8 +5897,8 @@
       "datos": "Proxy de la prueba",
       "esperado": "El proceso del backend sigue vivo.",
       "responsable": "Porfirio Ramírez",
-      "estado": "FALLIDO",
-      "motivo": "1 de 1 verificaciones fallaron. El proceso del backend terminó al perder la conexión: hasExecuted: true, _poolUseCount: 3, [Symbol(shapeMode)]: false, [Symbol(kCapture)]: false }}Node.js v22.23.4[el proceso del backend terminó: código 1, señal null]",
+      "estado": "APROBADO",
+      "motivo": "",
       "incidencias": [
         "INC-19"
       ],
@@ -5903,8 +5909,8 @@
       "pruebas": [
         {
           "prueba": "CP-RED-01 se corta la conexión con PostgreSQL: el backend no se cae",
-          "status": "fail",
-          "mensaje": "El proceso del backend terminó al perder la conexión: hasExecuted: true, _poolUseCount: 3, [Symbol(shapeMode)]: false, [Symbol(kCapture)]: false }}Node.js v22.23.4[el proceso del backend terminó: código 1, señal null]",
+          "status": "pass",
+          "mensaje": "",
           "archivo": "integration.xml"
         }
       ]
@@ -5949,8 +5955,8 @@
       "datos": "Proxy en modo colgado",
       "esperado": "Error 5xx en un tiempo razonable (no queda sin respuesta).",
       "responsable": "Porfirio Ramírez",
-      "estado": "FALLIDO",
-      "motivo": "1 de 1 verificaciones fallaron. la petición quedó colgada 15001 ms sin respuesta",
+      "estado": "APROBADO",
+      "motivo": "",
       "incidencias": [
         "INC-20"
       ],
@@ -5961,8 +5967,8 @@
       "pruebas": [
         {
           "prueba": "CP-RED-03 red colgada (sin respuesta de la base): la API no se queda esperando",
-          "status": "fail",
-          "mensaje": "la petición quedó colgada 15001 ms sin respuesta",
+          "status": "pass",
+          "mensaje": "",
           "archivo": "integration.xml"
         }
       ]
@@ -5979,8 +5985,8 @@
       "datos": "Proxy",
       "esperado": "200 sin reiniciar el proceso.",
       "responsable": "Porfirio Ramírez",
-      "estado": "FALLIDO",
-      "motivo": "1 de 1 verificaciones fallaron. hubo que reiniciar el backend: hasExecuted: true, _poolUseCount: 1, [Symbol(shapeMode)]: false, [Symbol(kCapture)]: false }}Node.js v22.23.4[el proceso del backend terminó: código 1, señal null]",
+      "estado": "APROBADO",
+      "motivo": "",
       "incidencias": [
         "INC-19"
       ],
@@ -5991,8 +5997,8 @@
       "pruebas": [
         {
           "prueba": "CP-RED-04 al volver la conexión el backend se recupera sin reiniciarlo",
-          "status": "fail",
-          "mensaje": "hubo que reiniciar el backend: hasExecuted: true, _poolUseCount: 1, [Symbol(shapeMode)]: false, [Symbol(kCapture)]: false }}Node.js v22.23.4[el proceso del backend terminó: código 1, señal null]",
+          "status": "pass",
+          "mensaje": "",
           "archivo": "integration.xml"
         }
       ]
@@ -6009,8 +6015,8 @@
       "datos": "Administrador demo",
       "esperado": "200 con rolesActivos y sin password_hash.",
       "responsable": "Porfirio Ramírez",
-      "estado": "BLOQUEADO",
-      "motivo": "BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)",
+      "estado": "APROBADO",
+      "motivo": "",
       "incidencias": [
         "INC-09"
       ],
@@ -6021,8 +6027,8 @@
       "pruebas": [
         {
           "prueba": "CP-USR-01 el administrador lista y consulta usuarios sin exponer contraseñas",
-          "status": "skip",
-          "mensaje": "BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)",
+          "status": "pass",
+          "mensaje": "",
           "archivo": "integration.xml"
         }
       ]
@@ -6039,8 +6045,8 @@
       "datos": "Cuentas demo",
       "esperado": "403 para estudiante y docente; 401 sin token.",
       "responsable": "Porfirio Ramírez",
-      "estado": "BLOQUEADO",
-      "motivo": "BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)",
+      "estado": "APROBADO",
+      "motivo": "",
       "incidencias": [
         "INC-09"
       ],
@@ -6051,8 +6057,8 @@
       "pruebas": [
         {
           "prueba": "CP-USR-02 acceso de no administrador: estudiante y docente reciben 403, sin token 401",
-          "status": "skip",
-          "mensaje": "BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)",
+          "status": "pass",
+          "mensaje": "",
           "archivo": "integration.xml"
         }
       ]
@@ -6069,8 +6075,8 @@
       "datos": "password_hash, asignado_por, rol inexistente",
       "esperado": "201 y login posible; duplicado 409; inválidos 400.",
       "responsable": "Porfirio Ramírez",
-      "estado": "BLOQUEADO",
-      "motivo": "BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)",
+      "estado": "APROBADO",
+      "motivo": "",
       "incidencias": [
         "INC-09"
       ],
@@ -6081,8 +6087,8 @@
       "pruebas": [
         {
           "prueba": "CP-USR-03 crear usuario: validaciones, correo duplicado y campos prohibidos",
-          "status": "skip",
-          "mensaje": "BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)",
+          "status": "pass",
+          "mensaje": "",
           "archivo": "integration.xml"
         }
       ]
@@ -6099,8 +6105,8 @@
       "datos": "Usuario nuevo",
       "esperado": "200 y cambio guardado; campos de estado 400; usuario inexistente 404.",
       "responsable": "Porfirio Ramírez",
-      "estado": "BLOQUEADO",
-      "motivo": "BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)",
+      "estado": "APROBADO",
+      "motivo": "",
       "incidencias": [
         "INC-09"
       ],
@@ -6111,8 +6117,8 @@
       "pruebas": [
         {
           "prueba": "CP-USR-04 editar datos básicos del usuario",
-          "status": "skip",
-          "mensaje": "BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)",
+          "status": "pass",
+          "mensaje": "",
           "archivo": "integration.xml"
         }
       ]
@@ -6129,8 +6135,8 @@
       "datos": "Estudiante nuevo",
       "esperado": "Token anterior 401, login rechazado, roles conservados; al reactivar entra.",
       "responsable": "Porfirio Ramírez",
-      "estado": "BLOQUEADO",
-      "motivo": "BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)",
+      "estado": "APROBADO",
+      "motivo": "",
       "incidencias": [
         "INC-09"
       ],
@@ -6141,8 +6147,8 @@
       "pruebas": [
         {
           "prueba": "CP-USR-05 cuenta inactiva: su JWT deja de servir al instante y no puede iniciar sesión",
-          "status": "skip",
-          "mensaje": "BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)",
+          "status": "pass",
+          "mensaje": "",
           "archivo": "integration.xml"
         }
       ]
@@ -6159,8 +6165,8 @@
       "datos": "Administrador demo y uno nuevo",
       "esperado": "403 a sí mismo; nunca ganan las dos bajas; queda al menos un administrador.",
       "responsable": "Porfirio Ramírez",
-      "estado": "BLOQUEADO",
-      "motivo": "BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)",
+      "estado": "APROBADO",
+      "motivo": "",
       "incidencias": [
         "INC-09"
       ],
@@ -6171,8 +6177,8 @@
       "pruebas": [
         {
           "prueba": "CP-USR-06 último administrador: no se puede dejar el sistema sin administrador",
-          "status": "skip",
-          "mensaje": "BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)",
+          "status": "pass",
+          "mensaje": "",
           "archivo": "integration.xml"
         }
       ]
@@ -6189,8 +6195,8 @@
       "datos": "Estudiante nuevo",
       "esperado": "ADMINISTRADOR+ESTUDIANTE permitido; DOCENTE 409; rol repetido idempotente; rol inexistente 400.",
       "responsable": "Porfirio Ramírez",
-      "estado": "BLOQUEADO",
-      "motivo": "BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)",
+      "estado": "APROBADO",
+      "motivo": "",
       "incidencias": [
         "INC-09"
       ],
@@ -6201,8 +6207,8 @@
       "pruebas": [
         {
           "prueba": "CP-USR-07 roles compatibles: ADMINISTRADOR + académico sí, ESTUDIANTE + DOCENTE no",
-          "status": "skip",
-          "mensaje": "BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)",
+          "status": "pass",
+          "mensaje": "",
           "archivo": "integration.xml"
         }
       ]
@@ -6219,8 +6225,8 @@
       "datos": "Estudiante nuevo en DEMO-SQL-007",
       "esperado": "409 con intento abierto; 200 después; su JWT anterior ya no abre rutas de estudiante; la nota se conserva.",
       "responsable": "Porfirio Ramírez",
-      "estado": "BLOQUEADO",
-      "motivo": "BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)",
+      "estado": "APROBADO",
+      "motivo": "",
       "incidencias": [
         "INC-09"
       ],
@@ -6231,8 +6237,8 @@
       "pruebas": [
         {
           "prueba": "CP-USR-08 cambio académico con intento abierto: se rechaza hasta entregar el intento",
-          "status": "skip",
-          "mensaje": "BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)",
+          "status": "pass",
+          "mensaje": "",
           "archivo": "integration.xml"
         }
       ]
@@ -6249,8 +6255,8 @@
       "datos": "Docente nuevo",
       "esperado": "curso_editores inactivo; el token anterior no lista ni edita contenido (401/403).",
       "responsable": "Porfirio Ramírez",
-      "estado": "BLOQUEADO",
-      "motivo": "BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)",
+      "estado": "APROBADO",
+      "motivo": "",
       "incidencias": [
         "INC-09"
       ],
@@ -6261,8 +6267,8 @@
       "pruebas": [
         {
           "prueba": "CP-USR-09 revocación docente: pierde sus cursos y su JWT deja de editar contenido",
-          "status": "skip",
-          "mensaje": "BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)",
+          "status": "pass",
+          "mensaje": "",
           "archivo": "integration.xml"
         }
       ]
@@ -6279,8 +6285,8 @@
       "datos": "Usuario ADMINISTRADOR+ESTUDIANTE",
       "esperado": "403 en usuarios y cursos; conserva el acceso de estudiante.",
       "responsable": "Porfirio Ramírez",
-      "estado": "BLOQUEADO",
-      "motivo": "BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)",
+      "estado": "APROBADO",
+      "motivo": "",
       "incidencias": [
         "INC-09"
       ],
@@ -6291,8 +6297,8 @@
       "pruebas": [
         {
           "prueba": "CP-USR-10 JWT emitido antes de retirar ADMINISTRADOR: pierde el acceso administrativo",
-          "status": "skip",
-          "mensaje": "BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)",
+          "status": "pass",
+          "mensaje": "",
           "archivo": "integration.xml"
         }
       ]
@@ -6309,8 +6315,8 @@
       "datos": "Estudiante nuevo",
       "esperado": "401 y no puede iniciar sesión.",
       "responsable": "Porfirio Ramírez",
-      "estado": "BLOQUEADO",
-      "motivo": "BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)",
+      "estado": "APROBADO",
+      "motivo": "",
       "incidencias": [
         "INC-09"
       ],
@@ -6321,8 +6327,8 @@
       "pruebas": [
         {
           "prueba": "CP-USR-11 cuenta sin ningún rol activo: su JWT ya no da acceso",
-          "status": "skip",
-          "mensaje": "BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)",
+          "status": "pass",
+          "mensaje": "",
           "archivo": "integration.xml"
         }
       ]
@@ -6339,8 +6345,8 @@
       "datos": "Correos nuevos",
       "esperado": "Rol ESTUDIANTE siempre; con el cierre aplicado el registro y el login siguen funcionando.",
       "responsable": "Porfirio Ramírez",
-      "estado": "BLOQUEADO",
-      "motivo": "BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)",
+      "estado": "APROBADO",
+      "motivo": "",
       "incidencias": [
         "INC-09"
       ],
@@ -6351,8 +6357,8 @@
       "pruebas": [
         {
           "prueba": "CP-USR-12 registro público con registrar_estudiante, también con el cierre 002 aplicado",
-          "status": "skip",
-          "mensaje": "BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)",
+          "status": "pass",
+          "mensaje": "",
           "archivo": "integration.xml"
         }
       ]
@@ -6689,19 +6695,19 @@
         "CP-USR-11",
         "CP-USR-12"
       ],
-      "estado": "Corregida en rama (pendiente de merge)",
-      "historial": "Registrada el 10/11/2026. Re-prueba del 16/11/2026: siguen sin existir PATCH /api/users/:id/role, DELETE /api/users/:id ni GET /api/students. Re-prueba del 17/11/2026: sigue igual (backend y motor sin cambios en main). Re-prueba del 24/11/2026: sigue pendiente. 27/11/2026: Jeison entrega la migración 011 (funciones SQL de usuarios y roles; 49 comprobaciones y 5 carreras de concurrencia). Re-prueba del 30/11/2026: en main (24f092b) siguen sin existir las rutas: CP-USR-01..12, CP-CRUD-06 y CP-CRUD-07 quedan BLOQUEADOS. Validación previa al merge de la rama feature/backend-revalidacion-usuarios-011 (commit 32e4b72 de Porfirio, combinada con main sin conflictos): los 12 casos CP-USR (último administrador, cuenta inactiva, no administrador, roles compatibles, cambio académico con intento abierto, revocación docente y JWT anteriores) y CP-CRUD-06/07 APROBADOS. Se marcará Verificada cuando la rama llegue a main y npm test lo confirme.",
+      "estado": "Verificada",
+      "historial": "Registrada el 10/11/2026. Re-prueba del 16/11/2026: siguen sin existir PATCH /api/users/:id/role, DELETE /api/users/:id ni GET /api/students. Re-prueba del 17/11/2026: sigue igual (backend y motor sin cambios en main). Re-prueba del 24/11/2026: sigue pendiente. 27/11/2026: Jeison entrega la migración 011 (funciones SQL de usuarios y roles; 49 comprobaciones y 5 carreras de concurrencia). Re-prueba del 30/11/2026: en main (24f092b) siguen sin existir las rutas: CP-USR-01..12, CP-CRUD-06 y CP-CRUD-07 quedan BLOQUEADOS. Validación previa al merge de la rama feature/backend-revalidacion-usuarios-011 (commit 32e4b72 de Porfirio, combinada con main sin conflictos): los 12 casos CP-USR (último administrador, cuenta inactiva, no administrador, roles compatibles, cambio académico con intento abierto, revocación docente y JWT anteriores) y CP-CRUD-06/07 APROBADOS. Re-prueba del 30/11/2026 tras el merge del PR #29 (87591e3) en main: CP-USR-01..12, CP-CRUD-06 y CP-CRUD-07 APROBADOS en main.",
       "descripcion": "Faltaban rutas HTTP para administrar usuarios. La migración 011 ya ofrece las funciones SQL y la rama de Porfirio agrega /api/admin/usuarios (listar, crear, editar, estado, roles y rol académico) y revalida la cuenta y los roles en cada petición (verifyToken consulta la base).",
       "pasos": "GET/POST/PATCH /api/admin/usuarios, PATCH /:id/estado, POST /:id/roles, DELETE /:id/roles/:rol, PUT /:id/rol-academico.",
       "esperado": "Rutas protegidas por ADMINISTRADOR, sin password_hash, con las reglas de 011 y con JWT anteriores revalidados.",
-      "obtenido": "En main: 404 Ruta no encontrada. En la rama de Porfirio: todo según lo esperado.",
+      "obtenido": "Antes del PR #29: 404 Ruta no encontrada. Después del merge: todo según lo esperado.",
       "evidencia": [
         "reportes/REPORTE_DE_PRUEBAS.md#cp-usr-01",
         "reportes/validacion_rama_inc09.md"
       ],
-      "sugerencia": "Revisar y hacer merge del PR de feature/backend-revalidacion-usuarios-011. Después, aplicar security/002 en cada base (CP-USR-12 ya comprobó que el registro funciona con el cierre).",
-      "verificacion": "CP-CRUD-06: BLOQUEADO, CP-CRUD-07: BLOQUEADO, CP-USR-01: BLOQUEADO, CP-USR-02: BLOQUEADO, CP-USR-03: BLOQUEADO, CP-USR-04: BLOQUEADO, CP-USR-05: BLOQUEADO, CP-USR-06: BLOQUEADO, CP-USR-07: BLOQUEADO, CP-USR-08: BLOQUEADO, CP-USR-09: BLOQUEADO, CP-USR-10: BLOQUEADO, CP-USR-11: BLOQUEADO, CP-USR-12: BLOQUEADO",
-      "todosAprobados": false
+      "sugerencia": "Corregida. Pendiente operativo: aplicar security/002_cerrar_registro_directo.sql en cada base (CP-USR-12 ya comprobó que el registro funciona con el cierre).",
+      "verificacion": "CP-CRUD-06: APROBADO, CP-CRUD-07: APROBADO, CP-USR-01: APROBADO, CP-USR-02: APROBADO, CP-USR-03: APROBADO, CP-USR-04: APROBADO, CP-USR-05: APROBADO, CP-USR-06: APROBADO, CP-USR-07: APROBADO, CP-USR-08: APROBADO, CP-USR-09: APROBADO, CP-USR-10: APROBADO, CP-USR-11: APROBADO, CP-USR-12: APROBADO",
+      "todosAprobados": true
     },
     {
       "id": "INC-10",
@@ -6930,8 +6936,8 @@
         "CP-RED-01",
         "CP-RED-04"
       ],
-      "estado": "Corregida en rama (pendiente de merge)",
-      "historial": "Registrada el 30/11/2026. Reproducida en main (24f092b). La rama feature/backend-revalidacion-usuarios-011 agrega pool.on(\"error\") en config/db.js: con ella CP-RED-01 y CP-RED-04 pasan.",
+      "estado": "Verificada",
+      "historial": "Registrada el 30/11/2026. Reproducida en main (24f092b). La rama feature/backend-revalidacion-usuarios-011 agrega pool.on(\"error\") en config/db.js: con ella CP-RED-01 y CP-RED-04 pasan. Re-prueba del 30/11/2026 tras el merge del PR #29 (87591e3) en main: CP-RED-01 y CP-RED-04 APROBADOS en main: el backend sigue vivo y se recupera solo tras el corte.",
       "descripcion": "backend/src/config/db.js crea el Pool de pg sin manejador del evento \"error\". Cuando una conexión inactiva se corta (reinicio de PostgreSQL, caída de red, base remota), Node lanza el error sin capturar y el servidor termina con código 1. Todos los usuarios pierden el servicio hasta que alguien lo reinicie.",
       "pasos": "Con el backend en marcha y alguna petición hecha, cortar las conexiones a PostgreSQL (la prueba usa un proxy TCP; también pasa con pg_terminate_backend o reiniciando el servicio).",
       "esperado": "El backend sigue vivo, responde un error controlado mientras no hay base y se recupera solo.",
@@ -6939,9 +6945,9 @@
       "evidencia": [
         "evidencias/logs/backend_perdida_conexion.log"
       ],
-      "sugerencia": "Hacer merge de la rama de Porfirio (pool.on(\"error\", ...)).",
-      "verificacion": "CP-RED-01: FALLIDO, CP-RED-04: FALLIDO",
-      "todosAprobados": false
+      "sugerencia": "Corregida con el PR #29 (pool.on(\"error\") y connectionTimeoutMillis en config/db.js).",
+      "verificacion": "CP-RED-01: APROBADO, CP-RED-04: APROBADO",
+      "todosAprobados": true
     },
     {
       "id": "INC-20",
@@ -6953,8 +6959,8 @@
       "casos": [
         "CP-RED-03"
       ],
-      "estado": "Corregida en rama (pendiente de merge)",
-      "historial": "Registrada el 30/11/2026. En main el login queda más de 15 s sin respuesta. La rama de Porfirio agrega connectionTimeoutMillis (DB_CONNECT_TIMEOUT_MS, 5 s por defecto): con ella responde 500 a los 5 s.",
+      "estado": "Verificada",
+      "historial": "Registrada el 30/11/2026. En main el login queda más de 15 s sin respuesta. La rama de Porfirio agrega connectionTimeoutMillis (DB_CONNECT_TIMEOUT_MS, 5 s por defecto): con ella responde 500 a los 5 s. Re-prueba del 30/11/2026 tras el merge del PR #29 (87591e3) en main: CP-RED-03 APROBADO en main: con la red colgada responde 500 a los 5 s.",
       "descripcion": "El Pool de pg no define connectionTimeoutMillis (valor por defecto: esperar para siempre). Si la base remota deja de contestar, cada petición se queda esperando y el usuario ve la pantalla cargando sin fin.",
       "pasos": "Dejar la red hacia PostgreSQL sin respuesta (proxy en modo colgado) e intentar iniciar sesión.",
       "esperado": "Error controlado en pocos segundos.",
@@ -6962,9 +6968,9 @@
       "evidencia": [
         "evidencias/logs/backend_perdida_conexion.log"
       ],
-      "sugerencia": "Hacer merge de la rama de Porfirio (connectionTimeoutMillis configurable).",
-      "verificacion": "CP-RED-03: FALLIDO",
-      "todosAprobados": false
+      "sugerencia": "Corregida con el PR #29 (pool.on(\"error\") y connectionTimeoutMillis en config/db.js).",
+      "verificacion": "CP-RED-03: APROBADO",
+      "todosAprobados": true
     },
     {
       "id": "INC-21",
