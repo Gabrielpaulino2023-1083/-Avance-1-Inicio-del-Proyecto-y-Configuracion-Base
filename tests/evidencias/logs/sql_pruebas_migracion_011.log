@@ -1,0 +1,170 @@
+BEGIN
+SET
+CREATE TABLE
+GRANT
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+INSERT 0 0
+DO
+SET
+DO
+RESET
+DO
+SET
+                                                desactivar_rol_usuario                                                 
+-----------------------------------------------------------------------------------------------------------------------
+ (32,Docente,Fixture,qa011-doc-8180@example.com,t,"2026-11-30 15:27:31.508915+00","2026-11-30 15:27:31.508915+00",{},)
+(1 row)
+
+ ok011 
+-------
+ 
+(1 row)
+
+                                                         asignar_rol_usuario                                                         
+-------------------------------------------------------------------------------------------------------------------------------------
+ (32,Docente,Fixture,qa011-doc-8180@example.com,t,"2026-11-30 15:27:31.508915+00","2026-11-30 15:27:31.508915+00",{DOCENTE},DOCENTE)
+(1 row)
+
+ ok011 
+-------
+ 
+(1 row)
+
+RESET
+DO
+SET
+ error011 
+----------
+ 
+(1 row)
+
+ ok011 
+-------
+ 
+(1 row)
+
+                                                                cambiar_estado_usuario_admin                                                                
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+ (30,"Nombre admin","Apellido admin",qa011-edit-8180@example.com,f,"2026-11-30 15:27:31.508915+00","2026-11-30 15:27:31.545171+00",{ESTUDIANTE},ESTUDIANTE)
+(1 row)
+
+ ok011 
+-------
+ 
+(1 row)
+
+                                                                cambiar_estado_usuario_admin                                                                
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+ (30,"Nombre admin","Apellido admin",qa011-edit-8180@example.com,t,"2026-11-30 15:27:31.508915+00","2026-11-30 15:27:31.545815+00",{ESTUDIANTE},ESTUDIANTE)
+(1 row)
+
+                                                           entregar_intento                                                            
+---------------------------------------------------------------------------------------------------------------------------------------
+ (25,43,15,1,ENTREGADO,"2026-11-30 15:27:31.542797+00","2026-11-30 15:57:31.542797+00","2026-11-30 15:27:31.546649+00",MANUAL,,,10.00)
+(1 row)
+
+                                                                             calificar_intento                                                                             
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ (25,43,15,1,CALIFICADO,"2026-11-30 15:27:31.542797+00","2026-11-30 15:57:31.542797+00","2026-11-30 15:27:31.546649+00",MANUAL,"2026-11-30 15:27:31.547502+00",0.00,10.00)
+(1 row)
+
+                                                                cambiar_rol_academico                                                                 
+------------------------------------------------------------------------------------------------------------------------------------------------------
+ (30,"Nombre admin","Apellido admin",qa011-edit-8180@example.com,t,"2026-11-30 15:27:31.508915+00","2026-11-30 15:27:31.545815+00",{DOCENTE},DOCENTE)
+(1 row)
+
+ ok011 
+-------
+ 
+(1 row)
+
+RESET
+UPDATE 2
+DO
+SET
+ error011 
+----------
+ 
+(1 row)
+
+ error011 
+----------
+ 
+(1 row)
+
+RESET
+ error011 
+----------
+ 
+(1 row)
+
+ error011 
+----------
+ 
+(1 row)
+
+ error011 
+----------
+ 
+(1 row)
+
+DO
+ROLLBACK
+BEGIN
+SET
+DO
+ROLLBACK
+
+psql:/home/claude/v5/proyecto-grupo4/database/test/pruebas_migracion_011.sql:70: NOTICE:  OK 011: rol limitado
+psql:/home/claude/v5/proyecto-grupo4/database/test/pruebas_migracion_011.sql:70: NOTICE:  OK 011: sin UPDATE/DELETE directo
+psql:/home/claude/v5/proyecto-grupo4/database/test/pruebas_migracion_011.sql:70: NOTICE:  OK 011: resumen auxiliar privado
+psql:/home/claude/v5/proyecto-grupo4/database/test/pruebas_migracion_011.sql:70: NOTICE:  OK 011: registro siempre estudiante y normaliza datos
+psql:/home/claude/v5/proyecto-grupo4/database/test/pruebas_migracion_011.sql:70: NOTICE:  OK 011: no devuelve hash
+psql:/home/claude/v5/proyecto-grupo4/database/test/pruebas_migracion_011.sql:70: NOTICE:  OK 011: email unico sin distinguir mayusculas esperado 23505, recibido 23505
+psql:/home/claude/v5/proyecto-grupo4/database/test/pruebas_migracion_011.sql:70: NOTICE:  OK 011: correo invalido esperado 22023, recibido 22023
+psql:/home/claude/v5/proyecto-grupo4/database/test/pruebas_migracion_011.sql:70: NOTICE:  OK 011: password plano rechazado esperado 22023, recibido 22023
+psql:/home/claude/v5/proyecto-grupo4/database/test/pruebas_migracion_011.sql:70: NOTICE:  OK 011: nombre largo esperado 22023, recibido 22023
+psql:/home/claude/v5/proyecto-grupo4/database/test/pruebas_migracion_011.sql:70: NOTICE:  OK 011: consulta propia
+psql:/home/claude/v5/proyecto-grupo4/database/test/pruebas_migracion_011.sql:70: NOTICE:  OK 011: no consulta usuario ajeno esperado 42501, recibido 42501
+psql:/home/claude/v5/proyecto-grupo4/database/test/pruebas_migracion_011.sql:70: NOTICE:  OK 011: no lista sin admin esperado 42501, recibido 42501
+psql:/home/claude/v5/proyecto-grupo4/database/test/pruebas_migracion_011.sql:70: NOTICE:  OK 011: filtro de rol y busqueda
+psql:/home/claude/v5/proyecto-grupo4/database/test/pruebas_migracion_011.sql:70: NOTICE:  OK 011: busqueda vacia
+psql:/home/claude/v5/proyecto-grupo4/database/test/pruebas_migracion_011.sql:70: NOTICE:  OK 011: limite de paginacion esperado 22023, recibido 22023
+psql:/home/claude/v5/proyecto-grupo4/database/test/pruebas_migracion_011.sql:70: NOTICE:  OK 011: no crear docente sin admin esperado 42501, recibido 42501
+psql:/home/claude/v5/proyecto-grupo4/database/test/pruebas_migracion_011.sql:70: NOTICE:  OK 011: crear docente administrativo
+psql:/home/claude/v5/proyecto-grupo4/database/test/pruebas_migracion_011.sql:70: NOTICE:  OK 011: asignar opuesto sin desactivar rechazado esperado 55000, recibido 55000
+psql:/home/claude/v5/proyecto-grupo4/database/test/pruebas_migracion_011.sql:70: NOTICE:  OK 011: transicion academica atomica
+psql:/home/claude/v5/proyecto-grupo4/database/test/pruebas_migracion_011.sql:70: NOTICE:  OK 011: multiples roles y prioridad
+psql:/home/claude/v5/proyecto-grupo4/database/test/pruebas_migracion_011.sql:70: NOTICE:  OK 011: asignacion activa idempotente
+psql:/home/claude/v5/proyecto-grupo4/database/test/pruebas_migracion_011.sql:70: NOTICE:  OK 011: cambio academico conserva ADMINISTRADOR
+psql:/home/claude/v5/proyecto-grupo4/database/test/pruebas_migracion_011.sql:70: NOTICE:  OK 011: desactivar admin conserva otro administrador
+psql:/home/claude/v5/proyecto-grupo4/database/test/pruebas_migracion_011.sql:70: NOTICE:  OK 011: perfil propio sin cambiar email ni rol
+psql:/home/claude/v5/proyecto-grupo4/database/test/pruebas_migracion_011.sql:70: NOTICE:  OK 011: edicion administrativa
+psql:/home/claude/v5/proyecto-grupo4/database/test/pruebas_migracion_011.sql:70: NOTICE:  OK 011: no cambiar password ajeno esperado 42501, recibido 42501
+psql:/home/claude/v5/proyecto-grupo4/database/test/pruebas_migracion_011.sql:70: NOTICE:  OK 011: baja logica conserva roles e historial
+psql:/home/claude/v5/proyecto-grupo4/database/test/pruebas_migracion_011.sql:70: NOTICE:  OK 011: inactivo sin acceso propio esperado 42501, recibido 42501
+psql:/home/claude/v5/proyecto-grupo4/database/test/pruebas_migracion_011.sql:70: NOTICE:  OK 011: no asignar rol a cuenta inactiva esperado 55000, recibido 55000
+psql:/home/claude/v5/proyecto-grupo4/database/test/pruebas_migracion_011.sql:70: NOTICE:  OK 011: admin consulta inactivo
+psql:/home/claude/v5/proyecto-grupo4/database/test/pruebas_migracion_011.sql:70: NOTICE:  OK 011: reactivar sin cambiar historial
+psql:/home/claude/v5/proyecto-grupo4/database/test/pruebas_migracion_011.sql:70: NOTICE:  OK 011: admin no es rol academico esperado 22023, recibido 22023
+psql:/home/claude/v5/proyecto-grupo4/database/test/pruebas_migracion_011.sql:70: NOTICE:  OK 011: usuario inexistente esperado P0002, recibido P0002
+psql:/home/claude/v5/proyecto-grupo4/database/test/pruebas_migracion_011.sql:70: NOTICE:  OK 011: activo obligatorio esperado 22023, recibido 22023
+psql:/home/claude/v5/proyecto-grupo4/database/test/pruebas_migracion_011.sql:84: NOTICE:  OK 011: revocacion de asignaciones docentes
+psql:/home/claude/v5/proyecto-grupo4/database/test/pruebas_migracion_011.sql:86: NOTICE:  OK 011: reactivar rol no restaura asignaciones
+psql:/home/claude/v5/proyecto-grupo4/database/test/pruebas_migracion_011.sql:100: NOTICE:  OK 011: cambio con intento abierto rechazado esperado 55000, recibido 55000
+psql:/home/claude/v5/proyecto-grupo4/database/test/pruebas_migracion_011.sql:101: NOTICE:  OK 011: transicion fallida conserva rol
+psql:/home/claude/v5/proyecto-grupo4/database/test/pruebas_migracion_011.sql:103: NOTICE:  OK 011: se puede bloquear una cuenta con intento abierto
+psql:/home/claude/v5/proyecto-grupo4/database/test/pruebas_migracion_011.sql:108: NOTICE:  OK 011: cambio conserva inscripcion e intento calificado
+psql:/home/claude/v5/proyecto-grupo4/database/test/pruebas_migracion_011.sql:119: NOTICE:  OK 011: UPDATE masivo conserva administrador esperado 55000, recibido 55000
+psql:/home/claude/v5/proyecto-grupo4/database/test/pruebas_migracion_011.sql:119: NOTICE:  OK 011: UPDATE masivo revertido completo
+psql:/home/claude/v5/proyecto-grupo4/database/test/pruebas_migracion_011.sql:119: NOTICE:  OK 011: DELETE masivo conserva administrador esperado 55000, recibido 55000
+psql:/home/claude/v5/proyecto-grupo4/database/test/pruebas_migracion_011.sql:121: NOTICE:  OK 011: ultimo administrador no se desactiva esperado 55000, recibido 55000
+psql:/home/claude/v5/proyecto-grupo4/database/test/pruebas_migracion_011.sql:122: NOTICE:  OK 011: ultimo rol administrador no se desactiva esperado 55000, recibido 55000
+psql:/home/claude/v5/proyecto-grupo4/database/test/pruebas_migracion_011.sql:124: NOTICE:  OK 011: trigger protege administrador ante SQL directo esperado 55000, recibido 55000
+psql:/home/claude/v5/proyecto-grupo4/database/test/pruebas_migracion_011.sql:125: NOTICE:  OK 011: trigger protege DELETE del ultimo rol esperado 55000, recibido 55000
+psql:/home/claude/v5/proyecto-grupo4/database/test/pruebas_migracion_011.sql:126: NOTICE:  OK 011: trigger impide rol academico opuesto por INSERT directo esperado 55000, recibido 55000
+psql:/home/claude/v5/proyecto-grupo4/database/test/pruebas_migracion_011.sql:127: NOTICE:  PRUEBAS 011 COMPLETADAS.
+psql:/home/claude/v5/proyecto-grupo4/database/test/pruebas_migracion_011.sql:131: NOTICE:  OK 011: aislamiento REPEATABLE READ rechazado

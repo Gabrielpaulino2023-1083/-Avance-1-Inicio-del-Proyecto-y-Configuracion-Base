@@ -59,7 +59,9 @@ describe("Autenticación, roles y permisos", { skip: BLOCKED }, () => {
     const ruta = `/api/students/${E.user.id}`;
     assert.equal((await srv.api("GET", ruta, { token: E.token })).status, 200, "el estudiante ve su propio resumen");
     assert.equal((await srv.api("GET", ruta, { token: otro.token })).status, 403, "otro estudiante no puede");
-    assert.equal((await srv.api("GET", ruta, { token: D.token })).status, 403, "un docente que no le da clase no puede");
+    // Desde el seed 010, el docente demo da clase al estudiante demo (sección de DEMO-CUESTIONARIOS-010).
+    assert.equal((await srv.api("GET", ruta, { token: D.token })).status, 200, "su docente sí puede");
+    assert.equal((await srv.api("GET", `/api/students/${otro.id}`, { token: D.token })).status, 403, "un docente que no le da clase no puede");
     assert.equal((await srv.api("GET", ruta, { token: A.token })).status, 200, "el administrador puede");
     assert.equal((await srv.api("GET", `/api/students/${A.user.id}`, { token: A.token })).status, 404, "un id que no es estudiante → 404");
   });
@@ -67,7 +69,12 @@ describe("Autenticación, roles y permisos", { skip: BLOCKED }, () => {
   test("CP-ROL-04 el docente solo edita el contenido de sus cursos", async () => {
     const D = await srv.sesion("DOCENTE");
     const propios = await srv.api("GET", "/api/cursos-administrables", { token: D.token });
-    assert.deepEqual(propios.data.data.map((c) => c.codigo), ["DEMO-006"]);
+    // Cursos que edita según PostgreSQL (DEMO-006 y, desde el seed 010, DEMO-CUESTIONARIOS-010).
+    const { rows: edita } = await srv.admin.query(
+      `SELECT c.codigo FROM curso_editores ce JOIN cursos c ON c.id = ce.curso_id
+       WHERE ce.usuario_id = $1 AND ce.activo ORDER BY c.codigo`, [D.user.id]);
+    assert.deepEqual(propios.data.data.map((c) => c.codigo).sort(), edita.map((r) => r.codigo));
+    assert.ok(!propios.data.data.some((c) => c.codigo === "CALC-PRUEBA"), "no incluye cursos ajenos");
     const ajeno = await srv.admin.query("SELECT id FROM cursos WHERE codigo = 'CALC-PRUEBA'");
     const r = await srv.api("POST", "/api/modulos", {
       token: D.token,
@@ -79,13 +86,19 @@ describe("Autenticación, roles y permisos", { skip: BLOCKED }, () => {
   });
 
   test("CP-ROL-05 usuario con varios roles recibe el de mayor jerarquía", async () => {
+    // Regla de 011: ADMINISTRADOR puede combinarse con un rol académico; ESTUDIANTE y DOCENTE no.
     const u = await srv.nuevoEstudiante();
     await srv.admin.query(
       `INSERT INTO usuario_roles (usuario_id, rol_id, asignado_por)
-       SELECT $1, id, $1 FROM roles WHERE codigo = 'DOCENTE'`, [u.id]);
+       SELECT $1, id, $1 FROM roles WHERE codigo = 'ADMINISTRADOR'`, [u.id]);
     const r = await srv.api("POST", "/api/auth/login", { body: { email: u.email, password: u.password } });
     assert.equal(r.status, 200);
-    assert.equal(r.data.user.rol, "DOCENTE");
+    assert.equal(r.data.user.rol, "ADMINISTRADOR");
+    const v = await srv.nuevoEstudiante();
+    await assert.rejects(
+      srv.admin.query(`INSERT INTO usuario_roles (usuario_id, rol_id, asignado_por)
+                       SELECT $1, id, $1 FROM roles WHERE codigo = 'DOCENTE'`, [v.id]),
+      (e) => e.code === "55000", "ESTUDIANTE + DOCENTE activos se rechaza en la base");
   });
 
   test("CP-SEG-01 límite de 10 intentos de login por IP cada 15 minutos", async () => {

@@ -1,43 +1,49 @@
 {
-  "generado": "2026-11-24T17:23:46.212Z",
+  "generado": "2026-11-30T15:33:43.150Z",
   "resumen": {
-    "total": 147,
-    "APROBADO": 145,
-    "FALLIDO": 0,
-    "BLOQUEADO": 2
+    "total": 196,
+    "APROBADO": 176,
+    "FALLIDO": 6,
+    "BLOQUEADO": 14
   },
   "porModulo": {
     "Backend / API": {
-      "APROBADO": 55,
-      "FALLIDO": 0,
-      "BLOQUEADO": 2,
-      "total": 57
+      "APROBADO": 73,
+      "FALLIDO": 3,
+      "BLOQUEADO": 14,
+      "total": 90
     },
     "Base de datos": {
-      "APROBADO": 14,
-      "FALLIDO": 0,
-      "BLOQUEADO": 0,
-      "total": 14
-    },
-    "Motor adaptativo": {
-      "APROBADO": 54,
-      "FALLIDO": 0,
-      "BLOQUEADO": 0,
-      "total": 54
-    },
-    "Frontend": {
       "APROBADO": 22,
       "FALLIDO": 0,
       "BLOQUEADO": 0,
       "total": 22
+    },
+    "Motor adaptativo": {
+      "APROBADO": 58,
+      "FALLIDO": 0,
+      "BLOQUEADO": 0,
+      "total": 58
+    },
+    "Frontend": {
+      "APROBADO": 21,
+      "FALLIDO": 3,
+      "BLOQUEADO": 0,
+      "total": 24
+    },
+    "Instalación": {
+      "APROBADO": 2,
+      "FALLIDO": 0,
+      "BLOQUEADO": 0,
+      "total": 2
     }
   },
   "porRequisito": {
     "RF-01": {
       "APROBADO": 17,
       "FALLIDO": 0,
-      "BLOQUEADO": 0,
-      "total": 17,
+      "BLOQUEADO": 1,
+      "total": 18,
       "casos": [
         "CP-LOG-01",
         "CP-LOG-02",
@@ -55,14 +61,15 @@
         "CP-UI-02",
         "CP-UI-03",
         "CP-UI-06",
-        "CP-UI-08"
+        "CP-UI-08",
+        "CP-USR-12"
       ]
     },
     "RF-02": {
-      "APROBADO": 9,
-      "FALLIDO": 0,
-      "BLOQUEADO": 0,
-      "total": 9,
+      "APROBADO": 8,
+      "FALLIDO": 1,
+      "BLOQUEADO": 2,
+      "total": 11,
       "casos": [
         "CP-ROL-01",
         "CP-ROL-02",
@@ -72,39 +79,50 @@
         "CP-CRUD-04",
         "CP-BE-06",
         "CP-UI-05",
-        "CP-UI-18"
+        "CP-UI-18",
+        "CP-USR-02",
+        "CP-USR-07"
       ]
     },
     "RNF-01": {
-      "APROBADO": 4,
+      "APROBADO": 6,
       "FALLIDO": 0,
-      "BLOQUEADO": 0,
-      "total": 4,
+      "BLOQUEADO": 4,
+      "total": 10,
       "casos": [
         "CP-SEG-01",
         "CP-SEG-02",
         "CP-BE-03",
-        "CP-BE-05"
+        "CP-BE-05",
+        "CP-BD-18",
+        "CP-DIF-05",
+        "CP-USR-05",
+        "CP-USR-09",
+        "CP-USR-10",
+        "CP-USR-11"
       ]
     },
     "RF-03": {
       "APROBADO": 3,
       "FALLIDO": 0,
-      "BLOQUEADO": 2,
-      "total": 5,
+      "BLOQUEADO": 5,
+      "total": 8,
       "casos": [
         "CP-CRUD-01",
         "CP-CRUD-02",
         "CP-CRUD-05",
         "CP-CRUD-06",
-        "CP-CRUD-07"
+        "CP-CRUD-07",
+        "CP-USR-01",
+        "CP-USR-04",
+        "CP-USR-08"
       ]
     },
     "RNF-02": {
-      "APROBADO": 40,
+      "APROBADO": 42,
       "FALLIDO": 0,
-      "BLOQUEADO": 0,
-      "total": 40,
+      "BLOQUEADO": 1,
+      "total": 43,
       "casos": [
         "CP-CRUD-03",
         "CP-MOTD-07",
@@ -145,7 +163,10 @@
         "CP-FE-03",
         "CP-UI-04",
         "CP-UI-14",
-        "CP-UI-15"
+        "CP-UI-15",
+        "CP-SEL-05",
+        "CP-DIF-04",
+        "CP-USR-03"
       ]
     },
     "RF-08": {
@@ -161,12 +182,13 @@
       ]
     },
     "RF-06": {
-      "APROBADO": 1,
+      "APROBADO": 2,
       "FALLIDO": 0,
       "BLOQUEADO": 0,
-      "total": 1,
+      "total": 2,
       "casos": [
-        "CP-CRUD-09"
+        "CP-CRUD-09",
+        "CP-DIF-02"
       ]
     },
     "RF-04": {
@@ -185,8 +207,8 @@
       ]
     },
     "RF-05": {
-      "APROBADO": 10,
-      "FALLIDO": 0,
+      "APROBADO": 8,
+      "FALLIDO": 2,
       "BLOQUEADO": 0,
       "total": 10,
       "casos": [
@@ -203,22 +225,23 @@
       ]
     },
     "RF-09": {
-      "APROBADO": 4,
+      "APROBADO": 5,
       "FALLIDO": 0,
       "BLOQUEADO": 0,
-      "total": 4,
+      "total": 5,
       "casos": [
         "CP-PER-01",
         "CP-PER-02",
         "CP-PER-03",
-        "CP-PER-04"
+        "CP-PER-04",
+        "CP-BD-16"
       ]
     },
     "RNF-04": {
-      "APROBADO": 12,
+      "APROBADO": 16,
       "FALLIDO": 0,
-      "BLOQUEADO": 0,
-      "total": 12,
+      "BLOQUEADO": 1,
+      "total": 17,
       "casos": [
         "CP-BD-01",
         "CP-BD-02",
@@ -231,14 +254,19 @@
         "CP-BD-09",
         "CP-BD-10",
         "CP-BD-11",
-        "CP-BD-12"
+        "CP-BD-12",
+        "CP-SEL-06",
+        "CP-BD-14",
+        "CP-BD-15",
+        "CP-BD-17",
+        "CP-USR-06"
       ]
     },
     "RF-07": {
-      "APROBADO": 32,
+      "APROBADO": 42,
       "FALLIDO": 0,
       "BLOQUEADO": 0,
-      "total": 32,
+      "total": 42,
       "casos": [
         "CP-BD-13",
         "CP-MOTD-01",
@@ -271,7 +299,17 @@
         "CP-ADP-09",
         "CP-UI-10",
         "CP-UI-11",
-        "CP-UI-12"
+        "CP-UI-12",
+        "CP-SEL-01",
+        "CP-SEL-02",
+        "CP-SEL-03",
+        "CP-SEL-04",
+        "CP-ESC-01",
+        "CP-ESC-02",
+        "CP-ESC-03",
+        "CP-DIF-01",
+        "CP-DIF-03",
+        "CP-UI-21"
       ]
     },
     "RNF-05": {
@@ -291,9 +329,50 @@
       "casos": [
         "CP-UI-07"
       ]
+    },
+    "RNF-06": {
+      "APROBADO": 9,
+      "FALLIDO": 0,
+      "BLOQUEADO": 0,
+      "total": 9,
+      "casos": [
+        "CP-BD-19",
+        "CP-BD-20",
+        "CP-CON-01",
+        "CP-CON-02",
+        "CP-CON-03",
+        "CP-CON-04",
+        "CP-CON-05",
+        "CP-CON-06",
+        "CP-CON-07"
+      ]
+    },
+    "RNF-08": {
+      "APROBADO": 3,
+      "FALLIDO": 0,
+      "BLOQUEADO": 0,
+      "total": 3,
+      "casos": [
+        "CP-INS-02",
+        "CP-INS-01",
+        "CP-INS-03"
+      ]
+    },
+    "RNF-07": {
+      "APROBADO": 2,
+      "FALLIDO": 3,
+      "BLOQUEADO": 0,
+      "total": 5,
+      "casos": [
+        "CP-RED-01",
+        "CP-RED-02",
+        "CP-RED-03",
+        "CP-RED-04",
+        "CP-UI-22"
+      ]
     }
   },
-  "totalPruebasAutomatizadas": 219,
+  "totalPruebasAutomatizadas": 268,
   "casos": [
     {
       "id": "CP-LOG-01",
@@ -699,7 +778,7 @@
       "titulo": "Acceso a los datos de un estudiante según el rol",
       "pasos": "GET /api/students/:id con el propio estudiante, otro estudiante, un docente ajeno y el administrador.",
       "datos": "Cuenta demo y estudiante QA",
-      "esperado": "200 propio, 403 otro estudiante, 403 docente sin relación, 200 administrador, 404 si el id no es estudiante.",
+      "esperado": "El estudiante ve lo suyo; otro estudiante 403; su docente (seed 010) 200 y un docente que no le da clase 403; el administrador 200; un id que no es estudiante 404.",
       "responsable": "Porfirio Ramírez",
       "estado": "APROBADO",
       "motivo": "",
@@ -727,7 +806,7 @@
       "titulo": "El docente solo edita el contenido de sus cursos",
       "pasos": "Docente demo crea un módulo en CALC-PRUEBA (no es editor).",
       "datos": "docente.demo@example.com",
-      "esperado": "Solo ve DEMO-006 como administrable; 403 y nada guardado en la base.",
+      "esperado": "Solo recibe los cursos que edita según curso_editores (DEMO-006 y DEMO-CUESTIONARIOS-010); crear un módulo en un curso ajeno da 403 y no se guarda.",
       "responsable": "Porfirio Ramírez",
       "estado": "APROBADO",
       "motivo": "",
@@ -753,9 +832,9 @@
       "tipo": "Integración",
       "prioridad": "Media",
       "titulo": "Usuario con varios roles recibe el de mayor jerarquía",
-      "pasos": "Asignar DOCENTE a un estudiante QA e iniciar sesión.",
-      "datos": "Estudiante QA + rol DOCENTE",
-      "esperado": "El token y la respuesta tienen rol DOCENTE (ADMINISTRADOR > DOCENTE > ESTUDIANTE).",
+      "pasos": "Agregar ADMINISTRADOR a un estudiante y hacer login; intentar agregar DOCENTE a otro estudiante.",
+      "datos": "Estudiantes nuevos",
+      "esperado": "Login con rol ADMINISTRADOR (mayor jerarquía); ESTUDIANTE + DOCENTE rechazado por la base (55000, regla de 011).",
       "responsable": "Porfirio Ramírez",
       "estado": "APROBADO",
       "motivo": "",
@@ -977,12 +1056,12 @@
       "tipo": "Integración",
       "prioridad": "Media",
       "titulo": "Actualizar usuario / cambiar rol",
-      "pasos": "PATCH /api/users/:id/role (existe changeRoleDto y el permiso users:change-role, pero no la ruta).",
+      "pasos": "POST /api/admin/usuarios/:id/roles con el token del estudiante demo (ruta del contrato de INC-09).",
       "datos": "{rol:'DOCENTE'} con token de administrador",
-      "esperado": "Endpoint disponible. Si devuelve 404 → BLOQUEADO (no implementado).",
+      "esperado": "403: un estudiante no puede cambiar roles (o BLOQUEADO si la ruta no existe).",
       "responsable": "Porfirio Ramírez",
       "estado": "BLOQUEADO",
-      "motivo": "BLOQUEADO: PATCH /api/users/:id/role no está implementado en el backend (404).",
+      "motivo": "BLOQUEADO: POST /api/admin/usuarios/:id/roles no está implementado en el backend (404).",
       "incidencias": [
         "INC-09"
       ],
@@ -994,7 +1073,7 @@
         {
           "prueba": "CP-CRUD-06 actualizar usuario / cambiar rol",
           "status": "skip",
-          "mensaje": "BLOQUEADO: PATCH /api/users/:id/role no está implementado en el backend (404).",
+          "mensaje": "BLOQUEADO: POST /api/admin/usuarios/:id/roles no está implementado en el backend (404).",
           "archivo": "integration.xml"
         }
       ]
@@ -1007,12 +1086,12 @@
       "tipo": "Integración",
       "prioridad": "Baja",
       "titulo": "Eliminar / desactivar usuario",
-      "pasos": "DELETE /api/users/:id.",
+      "pasos": "PATCH /api/admin/usuarios/:id/estado {activo:false} con el token del estudiante demo (baja lógica).",
       "datos": "Usuario QA",
-      "esperado": "Endpoint disponible. Si devuelve 404 → BLOQUEADO (no implementado).",
+      "esperado": "403: un estudiante no puede desactivar usuarios (o BLOQUEADO si la ruta no existe).",
       "responsable": "Porfirio Ramírez",
       "estado": "BLOQUEADO",
-      "motivo": "BLOQUEADO: DELETE /api/users/:id no está implementado en el backend (404).",
+      "motivo": "BLOQUEADO: PATCH /api/admin/usuarios/:id/estado no está implementado en el backend (404).",
       "incidencias": [
         "INC-09"
       ],
@@ -1024,7 +1103,7 @@
         {
           "prueba": "CP-CRUD-07 eliminar / desactivar usuario",
           "status": "skip",
-          "mensaje": "BLOQUEADO: DELETE /api/users/:id no está implementado en el backend (404).",
+          "mensaje": "BLOQUEADO: PATCH /api/admin/usuarios/:id/estado no está implementado en el backend (404).",
           "archivo": "integration.xml"
         }
       ]
@@ -4871,23 +4950,20 @@
       "datos": "Módulo UI-xxxx",
       "esperado": "Aparece en la lista y queda guardado en DEMO-006.",
       "responsable": "Yuleidy De Los Santos",
-      "estado": "APROBADO",
-      "motivo": "",
-      "incidencias": [],
-      "capturas": [
-        "CP-UI-17a_nuevo_modulo_formulario.png",
-        "CP-UI-17b_modulo_creado.png"
+      "estado": "FALLIDO",
+      "motivo": "1 de 1 verificaciones fallaron. page.waitForURL: Timeout 30000ms exceeded.=========================== logs ===========================waiting for navigation to \"http://localhost:5181/gestion\" until \"load\"============================================================",
+      "incidencias": [
+        "INC-18"
       ],
+      "capturas": [],
       "evidencia": [
-        "evidencias/capturas/CP-UI-17a_nuevo_modulo_formulario.png",
-        "evidencias/capturas/CP-UI-17b_modulo_creado.png",
         "evidencias/logs/04_e2e.log"
       ],
       "pruebas": [
         {
           "prueba": "CP-UI-17 el docente crea un módulo de su curso desde la pantalla",
-          "status": "pass",
-          "mensaje": "",
+          "status": "fail",
+          "mensaje": "page.waitForURL: Timeout 30000ms exceeded.=========================== logs ===========================waiting for navigation to \"http://localhost:5181/gestion\" until \"load\"============================================================",
           "archivo": "e2e.xml"
         }
       ]
@@ -4904,16 +4980,16 @@
       "datos": "3 cuentas demo",
       "esperado": "Estudiante: Dashboard/Contenido/Resultados/Progreso. Docente: Inicio/Contenido. Administrador: Inicio/Cursos/Contenido.",
       "responsable": "Yuleidy De Los Santos",
-      "estado": "APROBADO",
-      "motivo": "",
-      "incidencias": [],
+      "estado": "FALLIDO",
+      "motivo": "1 de 1 verificaciones fallaron. DOCENTE+ actual - expected [+ 'Dashboard',- 'Inicio', 'Contenido',+ 'Resultados',+ 'Progreso' ]",
+      "incidencias": [
+        "INC-18"
+      ],
       "capturas": [
-        "CP-UI-18_inicio_administrador.png",
         "CP-UI-18_inicio_docente.png",
         "CP-UI-18_inicio_estudiante.png"
       ],
       "evidencia": [
-        "evidencias/capturas/CP-UI-18_inicio_administrador.png",
         "evidencias/capturas/CP-UI-18_inicio_docente.png",
         "evidencias/capturas/CP-UI-18_inicio_estudiante.png",
         "evidencias/logs/04_e2e.log"
@@ -4921,8 +4997,8 @@
       "pruebas": [
         {
           "prueba": "CP-UI-18 el menú muestra solo las secciones de cada rol",
-          "status": "pass",
-          "mensaje": "",
+          "status": "fail",
+          "mensaje": "DOCENTE+ actual - expected [+ 'Dashboard',- 'Inicio', 'Contenido',+ 'Resultados',+ 'Progreso' ]",
           "archivo": "e2e.xml"
         }
       ]
@@ -4939,23 +5015,21 @@
       "datos": "docente.demo@example.com",
       "esperado": "Selector con sus cursos (GET /api/cursos-administrables), sin escribir IDs. Si pide escribir el ID → BLOQUEADO.",
       "responsable": "Yuleidy De Los Santos",
-      "estado": "APROBADO",
-      "motivo": "",
+      "estado": "FALLIDO",
+      "motivo": "1 de 1 verificaciones fallaron. page.waitForURL: Timeout 30000ms exceeded.=========================== logs ===========================waiting for navigation to \"http://localhost:5181/gestion\" until \"load\"============================================================",
       "incidencias": [
-        "INC-17"
+        "INC-17",
+        "INC-18"
       ],
-      "capturas": [
-        "CP-UI-19_docente_selector_curso.png"
-      ],
+      "capturas": [],
       "evidencia": [
-        "evidencias/capturas/CP-UI-19_docente_selector_curso.png",
         "evidencias/logs/04_e2e.log"
       ],
       "pruebas": [
         {
           "prueba": "CP-UI-19 el docente elige su curso de una lista (cursos administrables)",
-          "status": "pass",
-          "mensaje": "",
+          "status": "fail",
+          "mensaje": "page.waitForURL: Timeout 30000ms exceeded.=========================== logs ===========================waiting for navigation to \"http://localhost:5181/gestion\" until \"load\"============================================================",
           "archivo": "e2e.xml"
         }
       ]
@@ -4990,6 +5064,1416 @@
           "status": "pass",
           "mensaje": "",
           "archivo": "e2e.xml"
+        }
+      ]
+    },
+    {
+      "id": "CP-SEL-01",
+      "requisito": "RF-07",
+      "modulo": "Backend / API",
+      "area": "Actividad sugerida",
+      "tipo": "Unitaria",
+      "prioridad": "Alta",
+      "titulo": "El ajuste del motor apunta al nivel correcto",
+      "pasos": "seleccionarActividad(candidatas, reduced|current|increased) con referencia MEDIA.",
+      "datos": "4 candidatas BAJA/MEDIA/MEDIA/ALTA",
+      "esperado": "reduced→BAJA, current→MEDIA, increased→ALTA; coincideNivel=true.",
+      "responsable": "Porfirio Ramírez",
+      "estado": "APROBADO",
+      "motivo": "",
+      "incidencias": [],
+      "capturas": [],
+      "evidencia": [
+        "evidencias/logs/01_unitarias_node.log"
+      ],
+      "pruebas": [
+        {
+          "prueba": "CP-SEL-01 cada ajuste del motor apunta al nivel correcto",
+          "status": "pass",
+          "mensaje": "",
+          "archivo": "unit_node.xml"
+        }
+      ]
+    },
+    {
+      "id": "CP-SEL-02",
+      "requisito": "RF-07",
+      "modulo": "Backend / API",
+      "area": "Actividad sugerida",
+      "tipo": "Unitaria",
+      "prioridad": "Media",
+      "titulo": "Prefiere otra actividad antes que repetir la referencia",
+      "pasos": "Ajuste current con la referencia y otra actividad MEDIA; luego solo la referencia.",
+      "datos": "Referencia id 10",
+      "esperado": "Elige la otra MEDIA; si solo existe la referencia la repite con esRepeticion=true.",
+      "responsable": "Porfirio Ramírez",
+      "estado": "APROBADO",
+      "motivo": "",
+      "incidencias": [],
+      "capturas": [],
+      "evidencia": [
+        "evidencias/logs/01_unitarias_node.log"
+      ],
+      "pruebas": [
+        {
+          "prueba": "CP-SEL-02 prefiere otra actividad antes que repetir la de referencia",
+          "status": "pass",
+          "mensaje": "",
+          "archivo": "unit_node.xml"
+        }
+      ]
+    },
+    {
+      "id": "CP-SEL-03",
+      "requisito": "RF-07",
+      "modulo": "Backend / API",
+      "area": "Actividad sugerida",
+      "tipo": "Unitaria",
+      "prioridad": "Media",
+      "titulo": "Sin el nivel exacto elige el más cercano",
+      "pasos": "Objetivo ALTA sin actividades ALTA; empate BAJA/ALTA con objetivo MEDIA.",
+      "datos": "Candidatas sin el nivel objetivo",
+      "esperado": "Nivel más cercano (coincideNivel=false); en empate el inferior.",
+      "responsable": "Porfirio Ramírez",
+      "estado": "APROBADO",
+      "motivo": "",
+      "incidencias": [],
+      "capturas": [],
+      "evidencia": [
+        "evidencias/logs/01_unitarias_node.log"
+      ],
+      "pruebas": [
+        {
+          "prueba": "CP-SEL-03 sin el nivel exacto elige el más cercano (y el inferior en empate)",
+          "status": "pass",
+          "mensaje": "",
+          "archivo": "unit_node.xml"
+        }
+      ]
+    },
+    {
+      "id": "CP-SEL-04",
+      "requisito": "RF-07",
+      "modulo": "Backend / API",
+      "area": "Actividad sugerida",
+      "tipo": "Unitaria",
+      "prioridad": "Baja",
+      "titulo": "Los niveles no se salen del rango",
+      "pasos": "reduced con referencia BAJA; increased con referencia ALTA.",
+      "datos": "Referencias en los extremos",
+      "esperado": "Objetivo BAJA y ALTA respectivamente.",
+      "responsable": "Porfirio Ramírez",
+      "estado": "APROBADO",
+      "motivo": "",
+      "incidencias": [],
+      "capturas": [],
+      "evidencia": [
+        "evidencias/logs/01_unitarias_node.log"
+      ],
+      "pruebas": [
+        {
+          "prueba": "CP-SEL-04 los niveles no se salen del rango (BAJA no baja, ALTA no sube)",
+          "status": "pass",
+          "mensaje": "",
+          "archivo": "unit_node.xml"
+        }
+      ]
+    },
+    {
+      "id": "CP-SEL-05",
+      "requisito": "RNF-02",
+      "modulo": "Backend / API",
+      "area": "Actividad sugerida",
+      "tipo": "Unitaria",
+      "prioridad": "Media",
+      "titulo": "Entradas inválidas del selector",
+      "pasos": "Lista vacía, ajuste desconocido, no-arreglo, contextos mezclados, nivel inexistente.",
+      "datos": "Datos inválidos",
+      "esperado": "Lista vacía → null; el resto lanza TypeError (no elige en silencio).",
+      "responsable": "Porfirio Ramírez",
+      "estado": "APROBADO",
+      "motivo": "",
+      "incidencias": [],
+      "capturas": [],
+      "evidencia": [
+        "evidencias/logs/01_unitarias_node.log"
+      ],
+      "pruebas": [
+        {
+          "prueba": "CP-SEL-05 entradas inválidas: lista vacía da null y lo desconocido se rechaza",
+          "status": "pass",
+          "mensaje": "",
+          "archivo": "unit_node.xml"
+        }
+      ]
+    },
+    {
+      "id": "CP-SEL-06",
+      "requisito": "RNF-04",
+      "modulo": "Backend / API",
+      "area": "Actividad sugerida",
+      "tipo": "Unitaria",
+      "prioridad": "Baja",
+      "titulo": "El selector no modifica las candidatas recibidas",
+      "pasos": "Comparar el arreglo antes y después de seleccionar.",
+      "datos": "4 candidatas",
+      "esperado": "Arreglo idéntico.",
+      "responsable": "Porfirio Ramírez",
+      "estado": "APROBADO",
+      "motivo": "",
+      "incidencias": [],
+      "capturas": [],
+      "evidencia": [
+        "evidencias/logs/01_unitarias_node.log"
+      ],
+      "pruebas": [
+        {
+          "prueba": "CP-SEL-06 no modifica el arreglo recibido",
+          "status": "pass",
+          "mensaje": "",
+          "archivo": "unit_node.xml"
+        }
+      ]
+    },
+    {
+      "id": "CP-BD-14",
+      "requisito": "RNF-04",
+      "modulo": "Base de datos",
+      "area": "Migración 010",
+      "tipo": "SQL",
+      "prioridad": "Alta",
+      "titulo": "Pruebas de la migración 010 (gestión de cuestionarios)",
+      "pasos": "psql -f database/test/pruebas_migracion_010.sql sobre la base de QA con 001–011.",
+      "datos": "Fixtures propios con ROLLBACK",
+      "esperado": "PRUEBAS 010 COMPLETADAS con 67 comprobaciones OK.",
+      "responsable": "Jeison Rosario",
+      "estado": "APROBADO",
+      "motivo": "",
+      "incidencias": [],
+      "capturas": [],
+      "evidencia": [
+        "evidencias/logs/03_integracion.log"
+      ],
+      "pruebas": [
+        {
+          "prueba": "CP-BD-14 gestión de actividades y cuestionarios (010)",
+          "status": "pass",
+          "mensaje": "",
+          "archivo": "integration.xml"
+        }
+      ]
+    },
+    {
+      "id": "CP-BD-15",
+      "requisito": "RNF-04",
+      "modulo": "Base de datos",
+      "area": "Migración 011",
+      "tipo": "SQL",
+      "prioridad": "Alta",
+      "titulo": "Pruebas de la migración 011 (usuarios y roles)",
+      "pasos": "psql -f database/test/pruebas_migracion_011.sql.",
+      "datos": "Fixtures propios con ROLLBACK",
+      "esperado": "PRUEBAS 011 COMPLETADAS con 49 comprobaciones OK.",
+      "responsable": "Jeison Rosario",
+      "estado": "APROBADO",
+      "motivo": "",
+      "incidencias": [],
+      "capturas": [],
+      "evidencia": [
+        "evidencias/logs/03_integracion.log"
+      ],
+      "pruebas": [
+        {
+          "prueba": "CP-BD-15 usuarios y roles (011)",
+          "status": "pass",
+          "mensaje": "",
+          "archivo": "integration.xml"
+        }
+      ]
+    },
+    {
+      "id": "CP-BD-16",
+      "requisito": "RF-09",
+      "modulo": "Base de datos",
+      "area": "Seed 010",
+      "tipo": "SQL",
+      "prioridad": "Media",
+      "titulo": "Seed DEMO-CUESTIONARIOS-010",
+      "pasos": "Cargar datos_prueba_gestion_cuestionarios_010.sql y ejecutar pruebas_seed_010.sql.",
+      "datos": "Docente y estudiante demo",
+      "esperado": "PRUEBAS SEED 010 COMPLETADAS.",
+      "responsable": "Jeison Rosario",
+      "estado": "APROBADO",
+      "motivo": "",
+      "incidencias": [],
+      "capturas": [],
+      "evidencia": [
+        "evidencias/logs/03_integracion.log"
+      ],
+      "pruebas": [
+        {
+          "prueba": "CP-BD-16 seed DEMO-CUESTIONARIOS-010 (docente autorizado y lectura del estudiante)",
+          "status": "pass",
+          "mensaje": "",
+          "archivo": "integration.xml"
+        }
+      ]
+    },
+    {
+      "id": "CP-BD-17",
+      "requisito": "RNF-04",
+      "modulo": "Base de datos",
+      "area": "Inventario",
+      "tipo": "SQL",
+      "prioridad": "Media",
+      "titulo": "Inventario de objetos después de 001–011",
+      "pasos": "Contar tablas, funciones, triggers, vistas y el tipo de 011.",
+      "datos": "Base de QA",
+      "esperado": "17 tablas, 94 funciones, 15 triggers, 1 vista y usuario_resumen_011 (database/README.md).",
+      "responsable": "Jeison Rosario",
+      "estado": "APROBADO",
+      "motivo": "",
+      "incidencias": [],
+      "capturas": [],
+      "evidencia": [
+        "evidencias/logs/03_integracion.log"
+      ],
+      "pruebas": [
+        {
+          "prueba": "CP-BD-17 inventario después de 001–011: tablas, funciones, triggers, vista y tipo",
+          "status": "pass",
+          "mensaje": "",
+          "archivo": "integration.xml"
+        }
+      ]
+    },
+    {
+      "id": "CP-BD-18",
+      "requisito": "RNF-01",
+      "modulo": "Base de datos",
+      "area": "Cierre de registro",
+      "tipo": "SQL",
+      "prioridad": "Alta",
+      "titulo": "El cierre del registro directo (security/002) no se aplica sin confirmación",
+      "pasos": "Ejecutar security/002 sin registro_backend_migrado=true.",
+      "datos": "Base de QA en fase A",
+      "esperado": "El script se detiene y los permisos de INSERT del backend no cambian.",
+      "responsable": "Jeison Rosario",
+      "estado": "APROBADO",
+      "motivo": "",
+      "incidencias": [],
+      "capturas": [],
+      "evidencia": [
+        "evidencias/logs/03_integracion.log"
+      ],
+      "pruebas": [
+        {
+          "prueba": "CP-BD-18 el cierre del registro directo (security/002) no se aplica sin confirmación",
+          "status": "pass",
+          "mensaje": "",
+          "archivo": "integration.xml"
+        }
+      ]
+    },
+    {
+      "id": "CP-BD-19",
+      "requisito": "RNF-06",
+      "modulo": "Base de datos",
+      "area": "Concurrencia 010",
+      "tipo": "SQL",
+      "prioridad": "Alta",
+      "titulo": "Concurrencia 010 en una base aislada",
+      "pasos": "Base nueva con instalar_revision_010.sql y pruebas_concurrencia_010.cjs.",
+      "datos": "Base motor_adaptativo_revision010_concurrencia",
+      "esperado": "Cuatro carreras y dos verificaciones aprobadas; fixtures eliminados.",
+      "responsable": "Jeison Rosario",
+      "estado": "APROBADO",
+      "motivo": "",
+      "incidencias": [],
+      "capturas": [],
+      "evidencia": [
+        "evidencias/logs/03_integracion.log"
+      ],
+      "pruebas": [
+        {
+          "prueba": "CP-BD-19 concurrencia 010: edición simultánea de cuestionarios",
+          "status": "pass",
+          "mensaje": "",
+          "archivo": "integration.xml"
+        }
+      ]
+    },
+    {
+      "id": "CP-BD-20",
+      "requisito": "RNF-06",
+      "modulo": "Base de datos",
+      "area": "Concurrencia 011",
+      "tipo": "SQL",
+      "prioridad": "Alta",
+      "titulo": "Concurrencia 011 en una base aislada (último administrador)",
+      "pasos": "Base nueva con instalar_revision_011.sql y pruebas_concurrencia_011.cjs.",
+      "datos": "Base motor_adaptativo_revision011_concurrencia",
+      "esperado": "Cinco carreras y cuatro comprobaciones aprobadas.",
+      "responsable": "Jeison Rosario",
+      "estado": "APROBADO",
+      "motivo": "",
+      "incidencias": [],
+      "capturas": [],
+      "evidencia": [
+        "evidencias/logs/03_integracion.log"
+      ],
+      "pruebas": [
+        {
+          "prueba": "CP-BD-20 concurrencia 011: último administrador y roles simultáneos",
+          "status": "pass",
+          "mensaje": "",
+          "archivo": "integration.xml"
+        }
+      ]
+    },
+    {
+      "id": "CP-INS-02",
+      "requisito": "RNF-08",
+      "modulo": "Base de datos",
+      "area": "Instalación",
+      "tipo": "SQL",
+      "prioridad": "Alta",
+      "titulo": "Instalador oficial 001–011 en una base vacía",
+      "pasos": "psql -f database/test/instalar_revision_011.sql en una base nueva; repetirlo sobre la misma base.",
+      "datos": "Base motor_adaptativo_revision_instalacion",
+      "esperado": "Inventario 17/94/15/1, sin cuentas; la segunda ejecución se niega y la base queda intacta.",
+      "responsable": "Jeison Rosario",
+      "estado": "APROBADO",
+      "motivo": "",
+      "incidencias": [],
+      "capturas": [],
+      "evidencia": [
+        "evidencias/logs/03_integracion.log"
+      ],
+      "pruebas": [
+        {
+          "prueba": "CP-INS-02 instalador oficial 001–011 en una base vacía y rechazo de una base con datos",
+          "status": "pass",
+          "mensaje": "",
+          "archivo": "integration.xml"
+        }
+      ]
+    },
+    {
+      "id": "CP-ESC-01",
+      "requisito": "RF-07",
+      "modulo": "Motor adaptativo",
+      "area": "Escenarios de rendimiento",
+      "tipo": "Integración",
+      "prioridad": "Alta",
+      "titulo": "Rendimiento bajo: 0 % → reforzar y actividad BAJA",
+      "pasos": "Estudiante nuevo inscrito en DEMO-DIFICULTAD-009; intento de la Referencia con todas las respuestas mal; pedir recomendación.",
+      "datos": "Referencia MEDIA, 2 preguntas",
+      "esperado": "reinforce_topic / reduced; actividadSugerida BAJA (Básico), sin repetición.",
+      "responsable": "Daniel Beltre",
+      "estado": "APROBADO",
+      "motivo": "",
+      "incidencias": [],
+      "capturas": [],
+      "evidencia": [
+        "evidencias/logs/03_integracion.log"
+      ],
+      "pruebas": [
+        {
+          "prueba": "CP-ESC-01 rendimiento bajo: 0 % → reforzar y sugerir una actividad BAJA",
+          "status": "pass",
+          "mensaje": "",
+          "archivo": "integration.xml"
+        }
+      ]
+    },
+    {
+      "id": "CP-ESC-02",
+      "requisito": "RF-07",
+      "modulo": "Motor adaptativo",
+      "area": "Escenarios de rendimiento",
+      "tipo": "Integración",
+      "prioridad": "Alta",
+      "titulo": "Rendimiento medio: promedio 75 % → mantener y otra actividad MEDIA",
+      "pasos": "Dos intentos de la Referencia: 50 % y 100 %.",
+      "datos": "Referencia MEDIA",
+      "esperado": "mastery 75; maintain_difficulty / current; sugiere Intermedio (MEDIA), no la referencia.",
+      "responsable": "Daniel Beltre",
+      "estado": "APROBADO",
+      "motivo": "",
+      "incidencias": [],
+      "capturas": [],
+      "evidencia": [
+        "evidencias/logs/03_integracion.log"
+      ],
+      "pruebas": [
+        {
+          "prueba": "CP-ESC-02 rendimiento medio: 50 % y 100 % (promedio 75) → mantener y sugerir otra MEDIA",
+          "status": "pass",
+          "mensaje": "",
+          "archivo": "integration.xml"
+        }
+      ]
+    },
+    {
+      "id": "CP-ESC-03",
+      "requisito": "RF-07",
+      "modulo": "Motor adaptativo",
+      "area": "Escenarios de rendimiento",
+      "tipo": "Integración",
+      "prioridad": "Alta",
+      "titulo": "Rendimiento alto: 100 % → subir y actividad ALTA",
+      "pasos": "Un intento de la Referencia con todo correcto.",
+      "datos": "Referencia MEDIA",
+      "esperado": "increase_difficulty / increased; sugiere Avanzado (ALTA).",
+      "responsable": "Daniel Beltre",
+      "estado": "APROBADO",
+      "motivo": "",
+      "incidencias": [],
+      "capturas": [],
+      "evidencia": [
+        "evidencias/logs/03_integracion.log"
+      ],
+      "pruebas": [
+        {
+          "prueba": "CP-ESC-03 rendimiento alto: 100 % al primer intento → subir y sugerir una actividad ALTA",
+          "status": "pass",
+          "mensaje": "",
+          "archivo": "integration.xml"
+        }
+      ]
+    },
+    {
+      "id": "CP-DIF-01",
+      "requisito": "RF-07",
+      "modulo": "Backend / API",
+      "area": "Actividad sugerida",
+      "tipo": "Integración",
+      "prioridad": "Alta",
+      "titulo": "Seed 009: el estudiante demo recibe la actividad BAJA",
+      "pasos": "POST /api/mis-inscripciones/:insc/temas/:tema/recomendacion con el estudiante demo.",
+      "datos": "DEMO-DIFICULTAD-009 (0 % en la referencia)",
+      "esperado": "reinforce_topic y actividadSugerida «Básico» de dificultad BAJA.",
+      "responsable": "Porfirio Ramírez",
+      "estado": "APROBADO",
+      "motivo": "",
+      "incidencias": [],
+      "capturas": [],
+      "evidencia": [
+        "evidencias/logs/03_integracion.log"
+      ],
+      "pruebas": [
+        {
+          "prueba": "CP-DIF-01 datos del seed 009: el estudiante demo (0 % en la referencia) recibe la actividad BAJA",
+          "status": "pass",
+          "mensaje": "",
+          "archivo": "integration.xml"
+        }
+      ]
+    },
+    {
+      "id": "CP-DIF-02",
+      "requisito": "RF-06",
+      "modulo": "Backend / API",
+      "area": "Actividad sugerida",
+      "tipo": "Integración",
+      "prioridad": "Alta",
+      "titulo": "La actividad sugerida se inicia con la ruta normal",
+      "pasos": "Pedir la sugerencia y POST .../actividades/:id/intentos con su actividadId.",
+      "datos": "Estudiante nuevo",
+      "esperado": "201 con preguntas; la sugerencia no crea intentos por su cuenta.",
+      "responsable": "Porfirio Ramírez",
+      "estado": "APROBADO",
+      "motivo": "",
+      "incidencias": [],
+      "capturas": [],
+      "evidencia": [
+        "evidencias/logs/03_integracion.log"
+      ],
+      "pruebas": [
+        {
+          "prueba": "CP-DIF-02 la actividad sugerida se puede iniciar con la ruta normal de intentos",
+          "status": "pass",
+          "mensaje": "",
+          "archivo": "integration.xml"
+        }
+      ]
+    },
+    {
+      "id": "CP-DIF-03",
+      "requisito": "RF-07",
+      "modulo": "Backend / API",
+      "area": "Actividad sugerida",
+      "tipo": "Integración",
+      "prioridad": "Media",
+      "titulo": "La sugerencia se recalcula con cada intento nuevo",
+      "pasos": "0 % en la referencia, luego dos 100 % en la actividad BAJA.",
+      "datos": "Estudiante nuevo",
+      "esperado": "Primero BAJA; después maintain_difficulty con objetivo BAJA y otra actividad distinta de la practicada.",
+      "responsable": "Porfirio Ramírez",
+      "estado": "APROBADO",
+      "motivo": "",
+      "incidencias": [],
+      "capturas": [],
+      "evidencia": [
+        "evidencias/logs/03_integracion.log"
+      ],
+      "pruebas": [
+        {
+          "prueba": "CP-DIF-03 la sugerencia se recalcula con cada intento nuevo",
+          "status": "pass",
+          "mensaje": "",
+          "archivo": "integration.xml"
+        }
+      ]
+    },
+    {
+      "id": "CP-DIF-04",
+      "requisito": "RNF-02",
+      "modulo": "Backend / API",
+      "area": "Actividad sugerida",
+      "tipo": "Integración",
+      "prioridad": "Media",
+      "titulo": "Sin actividades clasificadas la recomendación sigue funcionando",
+      "pasos": "Recomendación de SQL SELECT en DEMO-SQL-007.",
+      "datos": "Seed DEMO-SQL-007",
+      "esperado": "200 con la acción del motor; actividadSugerida presente (null u objeto válido).",
+      "responsable": "Porfirio Ramírez",
+      "estado": "APROBADO",
+      "motivo": "",
+      "incidencias": [],
+      "capturas": [],
+      "evidencia": [
+        "evidencias/logs/03_integracion.log"
+      ],
+      "pruebas": [
+        {
+          "prueba": "CP-DIF-04 sin actividades clasificadas la recomendación sigue funcionando (actividadSugerida null)",
+          "status": "pass",
+          "mensaje": "",
+          "archivo": "integration.xml"
+        }
+      ]
+    },
+    {
+      "id": "CP-DIF-05",
+      "requisito": "RNF-01",
+      "modulo": "Backend / API",
+      "area": "Actividad sugerida",
+      "tipo": "Integración",
+      "prioridad": "Alta",
+      "titulo": "No se obtienen sugerencias de la inscripción de otro estudiante",
+      "pasos": "Pedir la recomendación de la inscripción de A con el token de B.",
+      "datos": "Dos estudiantes",
+      "esperado": "403 sin datos de la sugerencia.",
+      "responsable": "Porfirio Ramírez",
+      "estado": "APROBADO",
+      "motivo": "",
+      "incidencias": [],
+      "capturas": [],
+      "evidencia": [
+        "evidencias/logs/03_integracion.log"
+      ],
+      "pruebas": [
+        {
+          "prueba": "CP-DIF-05 un estudiante no recibe sugerencias de la inscripción de otro",
+          "status": "pass",
+          "mensaje": "",
+          "archivo": "integration.xml"
+        }
+      ]
+    },
+    {
+      "id": "CP-CON-01",
+      "requisito": "RNF-06",
+      "modulo": "Backend / API",
+      "area": "Conexiones simultáneas",
+      "tipo": "Integración",
+      "prioridad": "Alta",
+      "titulo": "60 lecturas simultáneas de los tres roles",
+      "pasos": "60 GET a la vez (mis-cursos, progreso, /me, cursos administrables, cursos).",
+      "datos": "Cuentas demo",
+      "esperado": "Todas 200; cada /me corresponde a su token (no se mezclan sesiones).",
+      "responsable": "Porfirio Ramírez",
+      "estado": "APROBADO",
+      "motivo": "",
+      "incidencias": [],
+      "capturas": [],
+      "evidencia": [
+        "evidencias/logs/03_integracion.log"
+      ],
+      "pruebas": [
+        {
+          "prueba": "CP-CON-01 60 lecturas simultáneas de los tres roles responden bien",
+          "status": "pass",
+          "mensaje": "",
+          "archivo": "integration.xml"
+        }
+      ]
+    },
+    {
+      "id": "CP-CON-02",
+      "requisito": "RNF-06",
+      "modulo": "Motor adaptativo",
+      "area": "Conexiones simultáneas",
+      "tipo": "Integración",
+      "prioridad": "Alta",
+      "titulo": "15 recomendaciones simultáneas (15 procesos del motor)",
+      "pasos": "15 POST de recomendación a la vez del mismo tema.",
+      "datos": "Estudiante demo, SQL JOIN",
+      "esperado": "Todas 200 con la misma acción y el mismo promedio.",
+      "responsable": "Daniel Beltre",
+      "estado": "APROBADO",
+      "motivo": "",
+      "incidencias": [],
+      "capturas": [],
+      "evidencia": [
+        "evidencias/logs/03_integracion.log"
+      ],
+      "pruebas": [
+        {
+          "prueba": "CP-CON-02 15 recomendaciones simultáneas (15 procesos del motor) dan el mismo resultado",
+          "status": "pass",
+          "mensaje": "",
+          "archivo": "integration.xml"
+        }
+      ]
+    },
+    {
+      "id": "CP-CON-03",
+      "requisito": "RNF-06",
+      "modulo": "Backend / API",
+      "area": "Conexiones simultáneas",
+      "tipo": "Integración",
+      "prioridad": "Alta",
+      "titulo": "Registros simultáneos con el mismo correo",
+      "pasos": "5 registros a la vez con el mismo correo y 5 con correos distintos.",
+      "datos": "Correos nuevos",
+      "esperado": "Mismo correo: un 201 y cuatro 409, una sola fila; distintos: cinco 201.",
+      "responsable": "Porfirio Ramírez",
+      "estado": "APROBADO",
+      "motivo": "",
+      "incidencias": [],
+      "capturas": [],
+      "evidencia": [
+        "evidencias/logs/03_integracion.log"
+      ],
+      "pruebas": [
+        {
+          "prueba": "CP-CON-03 registros simultáneos: con el mismo correo solo uno se crea",
+          "status": "pass",
+          "mensaje": "",
+          "archivo": "integration.xml"
+        }
+      ]
+    },
+    {
+      "id": "CP-CON-04",
+      "requisito": "RNF-06",
+      "modulo": "Backend / API",
+      "area": "Conexiones simultáneas",
+      "tipo": "Integración",
+      "prioridad": "Alta",
+      "titulo": "Iniciar el mismo intento a la vez",
+      "pasos": "6 POST .../intentos simultáneos de la misma actividad.",
+      "datos": "Estudiante nuevo en DEMO-SQL-007",
+      "esperado": "Un 201 y cinco 409; un solo intento EN_CURSO.",
+      "responsable": "Porfirio Ramírez",
+      "estado": "APROBADO",
+      "motivo": "",
+      "incidencias": [],
+      "capturas": [],
+      "evidencia": [
+        "evidencias/logs/03_integracion.log"
+      ],
+      "pruebas": [
+        {
+          "prueba": "CP-CON-04 iniciar el mismo intento a la vez deja un solo intento abierto",
+          "status": "pass",
+          "mensaje": "",
+          "archivo": "integration.xml"
+        }
+      ]
+    },
+    {
+      "id": "CP-CON-05",
+      "requisito": "RNF-06",
+      "modulo": "Backend / API",
+      "area": "Conexiones simultáneas",
+      "tipo": "Integración",
+      "prioridad": "Alta",
+      "titulo": "Entregar el mismo intento 8 veces a la vez",
+      "pasos": "8 POST /api/mis-intentos/:id/entrega simultáneos.",
+      "datos": "Intento EN_CURSO",
+      "esperado": "Todas 200 con el mismo resultado (entrega idempotente); el intento queda CALIFICADO una vez.",
+      "responsable": "Porfirio Ramírez",
+      "estado": "APROBADO",
+      "motivo": "",
+      "incidencias": [],
+      "capturas": [],
+      "evidencia": [
+        "evidencias/logs/03_integracion.log"
+      ],
+      "pruebas": [
+        {
+          "prueba": "CP-CON-05 entregar el mismo intento 8 veces a la vez: se califica una sola vez",
+          "status": "pass",
+          "mensaje": "",
+          "archivo": "integration.xml"
+        }
+      ]
+    },
+    {
+      "id": "CP-CON-06",
+      "requisito": "RNF-06",
+      "modulo": "Backend / API",
+      "area": "Conexiones simultáneas",
+      "tipo": "Integración",
+      "prioridad": "Media",
+      "titulo": "Guardar respuestas de la misma pregunta a la vez",
+      "pasos": "10 PUT /api/mis-respuestas/:id/opciones simultáneos con opciones distintas.",
+      "datos": "Pregunta de selección única",
+      "esperado": "Todas 200; queda exactamente una opción guardada.",
+      "responsable": "Porfirio Ramírez",
+      "estado": "APROBADO",
+      "motivo": "",
+      "incidencias": [],
+      "capturas": [],
+      "evidencia": [
+        "evidencias/logs/03_integracion.log"
+      ],
+      "pruebas": [
+        {
+          "prueba": "CP-CON-06 guardar respuestas a la misma pregunta a la vez deja una selección coherente",
+          "status": "pass",
+          "mensaje": "",
+          "archivo": "integration.xml"
+        }
+      ]
+    },
+    {
+      "id": "CP-CON-07",
+      "requisito": "RNF-06",
+      "modulo": "Backend / API",
+      "area": "Conexiones simultáneas",
+      "tipo": "Integración",
+      "prioridad": "Media",
+      "titulo": "Crear cursos con el mismo código a la vez",
+      "pasos": "6 POST /api/cursos simultáneos con el mismo código.",
+      "datos": "Administrador demo",
+      "esperado": "Un 201 y cinco 409; una sola fila.",
+      "responsable": "Porfirio Ramírez",
+      "estado": "APROBADO",
+      "motivo": "",
+      "incidencias": [],
+      "capturas": [],
+      "evidencia": [
+        "evidencias/logs/03_integracion.log"
+      ],
+      "pruebas": [
+        {
+          "prueba": "CP-CON-07 crear cursos con el mismo código a la vez: solo uno se crea",
+          "status": "pass",
+          "mensaje": "",
+          "archivo": "integration.xml"
+        }
+      ]
+    },
+    {
+      "id": "CP-RED-01",
+      "requisito": "RNF-07",
+      "modulo": "Backend / API",
+      "area": "Pérdida de conexión",
+      "tipo": "Integración",
+      "prioridad": "Alta",
+      "titulo": "Se corta la conexión con PostgreSQL: el backend no se cae",
+      "pasos": "Backend como proceso aparte detrás de un proxy TCP; cortar las conexiones abiertas.",
+      "datos": "Proxy de la prueba",
+      "esperado": "El proceso del backend sigue vivo.",
+      "responsable": "Porfirio Ramírez",
+      "estado": "FALLIDO",
+      "motivo": "1 de 1 verificaciones fallaron. El proceso del backend terminó al perder la conexión: hasExecuted: true, _poolUseCount: 3, [Symbol(shapeMode)]: false, [Symbol(kCapture)]: false }}Node.js v22.23.4[el proceso del backend terminó: código 1, señal null]",
+      "incidencias": [
+        "INC-19"
+      ],
+      "capturas": [],
+      "evidencia": [
+        "evidencias/logs/03_integracion.log"
+      ],
+      "pruebas": [
+        {
+          "prueba": "CP-RED-01 se corta la conexión con PostgreSQL: el backend no se cae",
+          "status": "fail",
+          "mensaje": "El proceso del backend terminó al perder la conexión: hasExecuted: true, _poolUseCount: 3, [Symbol(shapeMode)]: false, [Symbol(kCapture)]: false }}Node.js v22.23.4[el proceso del backend terminó: código 1, señal null]",
+          "archivo": "integration.xml"
+        }
+      ]
+    },
+    {
+      "id": "CP-RED-02",
+      "requisito": "RNF-07",
+      "modulo": "Backend / API",
+      "area": "Pérdida de conexión",
+      "tipo": "Integración",
+      "prioridad": "Alta",
+      "titulo": "Con la base caída la API responde un error controlado",
+      "pasos": "PostgreSQL rechaza conexiones nuevas; GET /api/mis-cursos.",
+      "datos": "Proxy en modo rechazar",
+      "esperado": "5xx con success=false en menos de 10 s, sin detalles internos.",
+      "responsable": "Porfirio Ramírez",
+      "estado": "APROBADO",
+      "motivo": "",
+      "incidencias": [],
+      "capturas": [],
+      "evidencia": [
+        "evidencias/logs/03_integracion.log"
+      ],
+      "pruebas": [
+        {
+          "prueba": "CP-RED-02 con la base caída la API responde un error controlado y rápido",
+          "status": "pass",
+          "mensaje": "",
+          "archivo": "integration.xml"
+        }
+      ]
+    },
+    {
+      "id": "CP-RED-03",
+      "requisito": "RNF-07",
+      "modulo": "Backend / API",
+      "area": "Pérdida de conexión",
+      "tipo": "Integración",
+      "prioridad": "Alta",
+      "titulo": "Red colgada: la API no se queda esperando",
+      "pasos": "La red no contesta; POST /api/auth/login.",
+      "datos": "Proxy en modo colgado",
+      "esperado": "Error 5xx en un tiempo razonable (no queda sin respuesta).",
+      "responsable": "Porfirio Ramírez",
+      "estado": "FALLIDO",
+      "motivo": "1 de 1 verificaciones fallaron. la petición quedó colgada 15001 ms sin respuesta",
+      "incidencias": [
+        "INC-20"
+      ],
+      "capturas": [],
+      "evidencia": [
+        "evidencias/logs/03_integracion.log"
+      ],
+      "pruebas": [
+        {
+          "prueba": "CP-RED-03 red colgada (sin respuesta de la base): la API no se queda esperando",
+          "status": "fail",
+          "mensaje": "la petición quedó colgada 15001 ms sin respuesta",
+          "archivo": "integration.xml"
+        }
+      ]
+    },
+    {
+      "id": "CP-RED-04",
+      "requisito": "RNF-07",
+      "modulo": "Backend / API",
+      "area": "Pérdida de conexión",
+      "tipo": "Integración",
+      "prioridad": "Alta",
+      "titulo": "Al volver la conexión el backend se recupera solo",
+      "pasos": "Corte breve y nuevas peticiones.",
+      "datos": "Proxy",
+      "esperado": "200 sin reiniciar el proceso.",
+      "responsable": "Porfirio Ramírez",
+      "estado": "FALLIDO",
+      "motivo": "1 de 1 verificaciones fallaron. hubo que reiniciar el backend: hasExecuted: true, _poolUseCount: 1, [Symbol(shapeMode)]: false, [Symbol(kCapture)]: false }}Node.js v22.23.4[el proceso del backend terminó: código 1, señal null]",
+      "incidencias": [
+        "INC-19"
+      ],
+      "capturas": [],
+      "evidencia": [
+        "evidencias/logs/03_integracion.log"
+      ],
+      "pruebas": [
+        {
+          "prueba": "CP-RED-04 al volver la conexión el backend se recupera sin reiniciarlo",
+          "status": "fail",
+          "mensaje": "hubo que reiniciar el backend: hasExecuted: true, _poolUseCount: 1, [Symbol(shapeMode)]: false, [Symbol(kCapture)]: false }}Node.js v22.23.4[el proceso del backend terminó: código 1, señal null]",
+          "archivo": "integration.xml"
+        }
+      ]
+    },
+    {
+      "id": "CP-USR-01",
+      "requisito": "RF-03",
+      "modulo": "Backend / API",
+      "area": "Gestión de usuarios (INC-09)",
+      "tipo": "Integración",
+      "prioridad": "Alta",
+      "titulo": "El administrador lista y consulta usuarios",
+      "pasos": "GET /api/admin/usuarios, filtros y GET /:id.",
+      "datos": "Administrador demo",
+      "esperado": "200 con rolesActivos y sin password_hash.",
+      "responsable": "Porfirio Ramírez",
+      "estado": "BLOQUEADO",
+      "motivo": "BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)",
+      "incidencias": [
+        "INC-09"
+      ],
+      "capturas": [],
+      "evidencia": [
+        "evidencias/logs/03_integracion.log"
+      ],
+      "pruebas": [
+        {
+          "prueba": "CP-USR-01 el administrador lista y consulta usuarios sin exponer contraseñas",
+          "status": "skip",
+          "mensaje": "BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)",
+          "archivo": "integration.xml"
+        }
+      ]
+    },
+    {
+      "id": "CP-USR-02",
+      "requisito": "RF-02",
+      "modulo": "Backend / API",
+      "area": "Gestión de usuarios (INC-09)",
+      "tipo": "Integración",
+      "prioridad": "Alta",
+      "titulo": "Acceso de no administrador",
+      "pasos": "Estudiante y docente llaman a listar, crear y cambiar estado; sin token.",
+      "datos": "Cuentas demo",
+      "esperado": "403 para estudiante y docente; 401 sin token.",
+      "responsable": "Porfirio Ramírez",
+      "estado": "BLOQUEADO",
+      "motivo": "BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)",
+      "incidencias": [
+        "INC-09"
+      ],
+      "capturas": [],
+      "evidencia": [
+        "evidencias/logs/03_integracion.log"
+      ],
+      "pruebas": [
+        {
+          "prueba": "CP-USR-02 acceso de no administrador: estudiante y docente reciben 403, sin token 401",
+          "status": "skip",
+          "mensaje": "BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)",
+          "archivo": "integration.xml"
+        }
+      ]
+    },
+    {
+      "id": "CP-USR-03",
+      "requisito": "RNF-02",
+      "modulo": "Backend / API",
+      "area": "Gestión de usuarios (INC-09)",
+      "tipo": "Integración",
+      "prioridad": "Alta",
+      "titulo": "Crear usuario: validaciones y campos prohibidos",
+      "pasos": "POST /api/admin/usuarios válido, duplicado y con datos inválidos o campos extra.",
+      "datos": "password_hash, asignado_por, rol inexistente",
+      "esperado": "201 y login posible; duplicado 409; inválidos 400.",
+      "responsable": "Porfirio Ramírez",
+      "estado": "BLOQUEADO",
+      "motivo": "BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)",
+      "incidencias": [
+        "INC-09"
+      ],
+      "capturas": [],
+      "evidencia": [
+        "evidencias/logs/03_integracion.log"
+      ],
+      "pruebas": [
+        {
+          "prueba": "CP-USR-03 crear usuario: validaciones, correo duplicado y campos prohibidos",
+          "status": "skip",
+          "mensaje": "BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)",
+          "archivo": "integration.xml"
+        }
+      ]
+    },
+    {
+      "id": "CP-USR-04",
+      "requisito": "RF-03",
+      "modulo": "Backend / API",
+      "area": "Gestión de usuarios (INC-09)",
+      "tipo": "Integración",
+      "prioridad": "Media",
+      "titulo": "Editar datos básicos del usuario",
+      "pasos": "PATCH /api/admin/usuarios/:id.",
+      "datos": "Usuario nuevo",
+      "esperado": "200 y cambio guardado; campos de estado 400; usuario inexistente 404.",
+      "responsable": "Porfirio Ramírez",
+      "estado": "BLOQUEADO",
+      "motivo": "BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)",
+      "incidencias": [
+        "INC-09"
+      ],
+      "capturas": [],
+      "evidencia": [
+        "evidencias/logs/03_integracion.log"
+      ],
+      "pruebas": [
+        {
+          "prueba": "CP-USR-04 editar datos básicos del usuario",
+          "status": "skip",
+          "mensaje": "BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)",
+          "archivo": "integration.xml"
+        }
+      ]
+    },
+    {
+      "id": "CP-USR-05",
+      "requisito": "RNF-01",
+      "modulo": "Backend / API",
+      "area": "Gestión de usuarios (INC-09)",
+      "tipo": "Integración",
+      "prioridad": "Alta",
+      "titulo": "Cuenta inactiva: su JWT deja de servir",
+      "pasos": "Login, baja lógica (PATCH estado false) y uso del token anterior; reactivar.",
+      "datos": "Estudiante nuevo",
+      "esperado": "Token anterior 401, login rechazado, roles conservados; al reactivar entra.",
+      "responsable": "Porfirio Ramírez",
+      "estado": "BLOQUEADO",
+      "motivo": "BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)",
+      "incidencias": [
+        "INC-09"
+      ],
+      "capturas": [],
+      "evidencia": [
+        "evidencias/logs/03_integracion.log"
+      ],
+      "pruebas": [
+        {
+          "prueba": "CP-USR-05 cuenta inactiva: su JWT deja de servir al instante y no puede iniciar sesión",
+          "status": "skip",
+          "mensaje": "BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)",
+          "archivo": "integration.xml"
+        }
+      ]
+    },
+    {
+      "id": "CP-USR-06",
+      "requisito": "RNF-04",
+      "modulo": "Backend / API",
+      "area": "Gestión de usuarios (INC-09)",
+      "tipo": "Integración",
+      "prioridad": "Alta",
+      "titulo": "Último administrador",
+      "pasos": "El administrador intenta desactivarse; dos administradores se desactivan mutuamente a la vez.",
+      "datos": "Administrador demo y uno nuevo",
+      "esperado": "403 a sí mismo; nunca ganan las dos bajas; queda al menos un administrador.",
+      "responsable": "Porfirio Ramírez",
+      "estado": "BLOQUEADO",
+      "motivo": "BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)",
+      "incidencias": [
+        "INC-09"
+      ],
+      "capturas": [],
+      "evidencia": [
+        "evidencias/logs/03_integracion.log"
+      ],
+      "pruebas": [
+        {
+          "prueba": "CP-USR-06 último administrador: no se puede dejar el sistema sin administrador",
+          "status": "skip",
+          "mensaje": "BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)",
+          "archivo": "integration.xml"
+        }
+      ]
+    },
+    {
+      "id": "CP-USR-07",
+      "requisito": "RF-02",
+      "modulo": "Backend / API",
+      "area": "Gestión de usuarios (INC-09)",
+      "tipo": "Integración",
+      "prioridad": "Alta",
+      "titulo": "Roles compatibles",
+      "pasos": "Asignar ADMINISTRADOR y luego DOCENTE a un estudiante.",
+      "datos": "Estudiante nuevo",
+      "esperado": "ADMINISTRADOR+ESTUDIANTE permitido; DOCENTE 409; rol repetido idempotente; rol inexistente 400.",
+      "responsable": "Porfirio Ramírez",
+      "estado": "BLOQUEADO",
+      "motivo": "BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)",
+      "incidencias": [
+        "INC-09"
+      ],
+      "capturas": [],
+      "evidencia": [
+        "evidencias/logs/03_integracion.log"
+      ],
+      "pruebas": [
+        {
+          "prueba": "CP-USR-07 roles compatibles: ADMINISTRADOR + académico sí, ESTUDIANTE + DOCENTE no",
+          "status": "skip",
+          "mensaje": "BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)",
+          "archivo": "integration.xml"
+        }
+      ]
+    },
+    {
+      "id": "CP-USR-08",
+      "requisito": "RF-03",
+      "modulo": "Backend / API",
+      "area": "Gestión de usuarios (INC-09)",
+      "tipo": "Integración",
+      "prioridad": "Alta",
+      "titulo": "Cambio académico con intento abierto",
+      "pasos": "Estudiante con intento EN_CURSO; PUT /rol-academico DOCENTE; entregar y repetir.",
+      "datos": "Estudiante nuevo en DEMO-SQL-007",
+      "esperado": "409 con intento abierto; 200 después; su JWT anterior ya no abre rutas de estudiante; la nota se conserva.",
+      "responsable": "Porfirio Ramírez",
+      "estado": "BLOQUEADO",
+      "motivo": "BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)",
+      "incidencias": [
+        "INC-09"
+      ],
+      "capturas": [],
+      "evidencia": [
+        "evidencias/logs/03_integracion.log"
+      ],
+      "pruebas": [
+        {
+          "prueba": "CP-USR-08 cambio académico con intento abierto: se rechaza hasta entregar el intento",
+          "status": "skip",
+          "mensaje": "BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)",
+          "archivo": "integration.xml"
+        }
+      ]
+    },
+    {
+      "id": "CP-USR-09",
+      "requisito": "RNF-01",
+      "modulo": "Backend / API",
+      "area": "Gestión de usuarios (INC-09)",
+      "tipo": "Integración",
+      "prioridad": "Alta",
+      "titulo": "Revocación docente",
+      "pasos": "Docente editor de un curso; DELETE /roles/DOCENTE; usar su token anterior.",
+      "datos": "Docente nuevo",
+      "esperado": "curso_editores inactivo; el token anterior no lista ni edita contenido (401/403).",
+      "responsable": "Porfirio Ramírez",
+      "estado": "BLOQUEADO",
+      "motivo": "BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)",
+      "incidencias": [
+        "INC-09"
+      ],
+      "capturas": [],
+      "evidencia": [
+        "evidencias/logs/03_integracion.log"
+      ],
+      "pruebas": [
+        {
+          "prueba": "CP-USR-09 revocación docente: pierde sus cursos y su JWT deja de editar contenido",
+          "status": "skip",
+          "mensaje": "BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)",
+          "archivo": "integration.xml"
+        }
+      ]
+    },
+    {
+      "id": "CP-USR-10",
+      "requisito": "RNF-01",
+      "modulo": "Backend / API",
+      "area": "Gestión de usuarios (INC-09)",
+      "tipo": "Integración",
+      "prioridad": "Alta",
+      "titulo": "JWT emitido antes de retirar ADMINISTRADOR",
+      "pasos": "Login con rol ADMINISTRADOR; otro administrador le retira el rol; reutilizar el token.",
+      "datos": "Usuario ADMINISTRADOR+ESTUDIANTE",
+      "esperado": "403 en usuarios y cursos; conserva el acceso de estudiante.",
+      "responsable": "Porfirio Ramírez",
+      "estado": "BLOQUEADO",
+      "motivo": "BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)",
+      "incidencias": [
+        "INC-09"
+      ],
+      "capturas": [],
+      "evidencia": [
+        "evidencias/logs/03_integracion.log"
+      ],
+      "pruebas": [
+        {
+          "prueba": "CP-USR-10 JWT emitido antes de retirar ADMINISTRADOR: pierde el acceso administrativo",
+          "status": "skip",
+          "mensaje": "BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)",
+          "archivo": "integration.xml"
+        }
+      ]
+    },
+    {
+      "id": "CP-USR-11",
+      "requisito": "RNF-01",
+      "modulo": "Backend / API",
+      "area": "Gestión de usuarios (INC-09)",
+      "tipo": "Integración",
+      "prioridad": "Media",
+      "titulo": "Cuenta sin roles activos",
+      "pasos": "Quitar el único rol y usar el token anterior.",
+      "datos": "Estudiante nuevo",
+      "esperado": "401 y no puede iniciar sesión.",
+      "responsable": "Porfirio Ramírez",
+      "estado": "BLOQUEADO",
+      "motivo": "BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)",
+      "incidencias": [
+        "INC-09"
+      ],
+      "capturas": [],
+      "evidencia": [
+        "evidencias/logs/03_integracion.log"
+      ],
+      "pruebas": [
+        {
+          "prueba": "CP-USR-11 cuenta sin ningún rol activo: su JWT ya no da acceso",
+          "status": "skip",
+          "mensaje": "BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)",
+          "archivo": "integration.xml"
+        }
+      ]
+    },
+    {
+      "id": "CP-USR-12",
+      "requisito": "RF-01",
+      "modulo": "Backend / API",
+      "area": "Gestión de usuarios (INC-09)",
+      "tipo": "Integración",
+      "prioridad": "Alta",
+      "titulo": "Registro con registrar_estudiante, también con el cierre 002",
+      "pasos": "Registro público; aplicar security/002 con confirmación y pruebas_cierre_registro_011.sql; registrar de nuevo; restaurar fase A.",
+      "datos": "Correos nuevos",
+      "esperado": "Rol ESTUDIANTE siempre; con el cierre aplicado el registro y el login siguen funcionando.",
+      "responsable": "Porfirio Ramírez",
+      "estado": "BLOQUEADO",
+      "motivo": "BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)",
+      "incidencias": [
+        "INC-09"
+      ],
+      "capturas": [],
+      "evidencia": [
+        "evidencias/logs/03_integracion.log"
+      ],
+      "pruebas": [
+        {
+          "prueba": "CP-USR-12 registro público con registrar_estudiante, también con el cierre 002 aplicado",
+          "status": "skip",
+          "mensaje": "BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)",
+          "archivo": "integration.xml"
+        }
+      ]
+    },
+    {
+      "id": "CP-UI-21",
+      "requisito": "RF-07",
+      "modulo": "Frontend",
+      "area": "Actividad sugerida",
+      "tipo": "Funcional (E2E)",
+      "prioridad": "Alta",
+      "titulo": "La pantalla muestra la actividad sugerida y permite practicarla",
+      "pasos": "Contenido → SQL JOIN (demo dificultad) → Referencia → entregar → Ver recomendación → Practicar esta actividad.",
+      "datos": "Estudiante demo, DEMO-DIFICULTAD-009",
+      "esperado": "Caja «Actividad sugerida» con la actividad BAJA; el botón inicia esa actividad (201).",
+      "responsable": "Yuleidy De Los Santos",
+      "estado": "APROBADO",
+      "motivo": "",
+      "incidencias": [],
+      "capturas": [
+        "CP-UI-21a_actividad_sugerida.png",
+        "CP-UI-21b_practicando_sugerida.png"
+      ],
+      "evidencia": [
+        "evidencias/capturas/CP-UI-21a_actividad_sugerida.png",
+        "evidencias/capturas/CP-UI-21b_practicando_sugerida.png",
+        "evidencias/logs/04_e2e.log"
+      ],
+      "pruebas": [
+        {
+          "prueba": "CP-UI-21 la pantalla muestra la actividad sugerida por dificultad y permite practicarla",
+          "status": "pass",
+          "mensaje": "",
+          "archivo": "e2e.xml"
+        }
+      ]
+    },
+    {
+      "id": "CP-UI-22",
+      "requisito": "RNF-07",
+      "modulo": "Frontend",
+      "area": "Pérdida de conexión",
+      "tipo": "Funcional (E2E)",
+      "prioridad": "Alta",
+      "titulo": "Sin internet a mitad del intento",
+      "pasos": "Iniciar actividad, cortar la red del navegador, marcar una opción, restablecer la red, marcar de nuevo y entregar.",
+      "datos": "Estudiante demo",
+      "esperado": "Aviso de conexión, nada guardado sin red; al volver la conexión se guarda y se entrega.",
+      "responsable": "Yuleidy De Los Santos",
+      "estado": "APROBADO",
+      "motivo": "",
+      "incidencias": [
+        "INC-21"
+      ],
+      "capturas": [
+        "CP-UI-22a_sin_conexion.png",
+        "CP-UI-22b_conexion_recuperada.png"
+      ],
+      "evidencia": [
+        "evidencias/capturas/CP-UI-22a_sin_conexion.png",
+        "evidencias/capturas/CP-UI-22b_conexion_recuperada.png",
+        "evidencias/logs/04_e2e.log"
+      ],
+      "pruebas": [
+        {
+          "prueba": "CP-UI-22 sin internet a mitad del intento: avisa, no pierde el control y continúa al volver la conexión",
+          "status": "pass",
+          "mensaje": "",
+          "archivo": "e2e.xml"
+        }
+      ]
+    },
+    {
+      "id": "CP-INS-01",
+      "requisito": "RNF-08",
+      "modulo": "Instalación",
+      "area": "Instalación desde cero",
+      "tipo": "Instalación",
+      "prioridad": "Alta",
+      "titulo": "Instalación completa desde una copia limpia",
+      "pasos": "git clone → npm ci (backend y frontend) → venv + pip → pruebas del motor → base nueva → backend → salud, login, cursos y recomendación.",
+      "datos": "Copia limpia del commit actual",
+      "esperado": "Todo con código 0; login 200 y recomendación increase_difficulty con el Python del entorno nuevo.",
+      "responsable": "Pablo Gutiérrez (QA) con todo el equipo",
+      "estado": "APROBADO",
+      "motivo": "",
+      "incidencias": [],
+      "capturas": [],
+      "evidencia": [],
+      "pruebas": [
+        {
+          "prueba": "CP-INS-01 copia limpia → dependencias → base de datos → backend → login y recomendación",
+          "status": "pass",
+          "mensaje": "",
+          "archivo": "instalacion.xml"
+        }
+      ]
+    },
+    {
+      "id": "CP-INS-03",
+      "requisito": "RNF-08",
+      "modulo": "Instalación",
+      "area": "Instalación desde cero",
+      "tipo": "Instalación",
+      "prioridad": "Media",
+      "titulo": "El frontend de la copia limpia compila para producción",
+      "pasos": "npm run build en frontend.",
+      "datos": "Copia limpia",
+      "esperado": "Compila sin errores y genera dist/index.html.",
+      "responsable": "Pablo Gutiérrez (QA) con todo el equipo",
+      "estado": "APROBADO",
+      "motivo": "",
+      "incidencias": [],
+      "capturas": [],
+      "evidencia": [],
+      "pruebas": [
+        {
+          "prueba": "CP-INS-03 el frontend de la copia limpia compila para producción",
+          "status": "pass",
+          "mensaje": "",
+          "archivo": "instalacion.xml"
         }
       ]
     }
@@ -5184,26 +6668,39 @@
     },
     {
       "id": "INC-09",
-      "titulo": "No hay endpoints para listar, actualizar, cambiar el rol ni eliminar usuarios",
+      "titulo": "Administración de usuarios y roles por la API (listar, editar, estado, roles)",
       "tipo": "Integración pendiente",
       "severidad": "Media",
       "modulo": "Backend / API",
       "responsable": "Porfirio Ramírez",
       "casos": [
         "CP-CRUD-06",
-        "CP-CRUD-07"
+        "CP-CRUD-07",
+        "CP-USR-01",
+        "CP-USR-02",
+        "CP-USR-03",
+        "CP-USR-04",
+        "CP-USR-05",
+        "CP-USR-06",
+        "CP-USR-07",
+        "CP-USR-08",
+        "CP-USR-09",
+        "CP-USR-10",
+        "CP-USR-11",
+        "CP-USR-12"
       ],
-      "estado": "Pendiente de desarrollo",
-      "historial": "Registrada el 10/11/2026. Re-prueba del 16/11/2026: siguen sin existir PATCH /api/users/:id/role, DELETE /api/users/:id ni GET /api/students. Re-prueba del 17/11/2026: sigue igual (backend y motor sin cambios en main). Re-prueba del 24/11/2026: sigue pendiente.",
-      "descripcion": "Existen dtos/user.dto.js (changeRoleDto) y el permiso users:change-role, pero ninguna ruta los usa. El CRUD de usuarios disponible es solo Crear (registro) y Leer (/me).",
-      "pasos": "PATCH /api/users/:id/role y DELETE /api/users/:id",
-      "esperado": "Endpoints protegidos por permiso.",
-      "obtenido": "404 Ruta no encontrada.",
+      "estado": "Corregida en rama (pendiente de merge)",
+      "historial": "Registrada el 10/11/2026. Re-prueba del 16/11/2026: siguen sin existir PATCH /api/users/:id/role, DELETE /api/users/:id ni GET /api/students. Re-prueba del 17/11/2026: sigue igual (backend y motor sin cambios en main). Re-prueba del 24/11/2026: sigue pendiente. 27/11/2026: Jeison entrega la migración 011 (funciones SQL de usuarios y roles; 49 comprobaciones y 5 carreras de concurrencia). Re-prueba del 30/11/2026: en main (24f092b) siguen sin existir las rutas: CP-USR-01..12, CP-CRUD-06 y CP-CRUD-07 quedan BLOQUEADOS. Validación previa al merge de la rama feature/backend-revalidacion-usuarios-011 (commit 32e4b72 de Porfirio, combinada con main sin conflictos): los 12 casos CP-USR (último administrador, cuenta inactiva, no administrador, roles compatibles, cambio académico con intento abierto, revocación docente y JWT anteriores) y CP-CRUD-06/07 APROBADOS. Se marcará Verificada cuando la rama llegue a main y npm test lo confirme.",
+      "descripcion": "Faltaban rutas HTTP para administrar usuarios. La migración 011 ya ofrece las funciones SQL y la rama de Porfirio agrega /api/admin/usuarios (listar, crear, editar, estado, roles y rol académico) y revalida la cuenta y los roles en cada petición (verifyToken consulta la base).",
+      "pasos": "GET/POST/PATCH /api/admin/usuarios, PATCH /:id/estado, POST /:id/roles, DELETE /:id/roles/:rol, PUT /:id/rol-academico.",
+      "esperado": "Rutas protegidas por ADMINISTRADOR, sin password_hash, con las reglas de 011 y con JWT anteriores revalidados.",
+      "obtenido": "En main: 404 Ruta no encontrada. En la rama de Porfirio: todo según lo esperado.",
       "evidencia": [
-        "reportes/REPORTE_DE_PRUEBAS.md#cp-crud-06"
+        "reportes/REPORTE_DE_PRUEBAS.md#cp-usr-01",
+        "reportes/validacion_rama_inc09.md"
       ],
-      "sugerencia": "Crear userRoutes con requirePermission('users:change-role') y validate(changeRoleDto).",
-      "verificacion": "CP-CRUD-06: BLOQUEADO, CP-CRUD-07: BLOQUEADO",
+      "sugerencia": "Revisar y hacer merge del PR de feature/backend-revalidacion-usuarios-011. Después, aplicar security/002 en cada base (CP-USR-12 ya comprobó que el registro funciona con el cierre).",
+      "verificacion": "CP-CRUD-06: BLOQUEADO, CP-CRUD-07: BLOQUEADO, CP-USR-01: BLOQUEADO, CP-USR-02: BLOQUEADO, CP-USR-03: BLOQUEADO, CP-USR-04: BLOQUEADO, CP-USR-05: BLOQUEADO, CP-USR-06: BLOQUEADO, CP-USR-07: BLOQUEADO, CP-USR-08: BLOQUEADO, CP-USR-09: BLOQUEADO, CP-USR-10: BLOQUEADO, CP-USR-11: BLOQUEADO, CP-USR-12: BLOQUEADO",
       "todosAprobados": false
     },
     {
@@ -5384,7 +6881,7 @@
         "CP-UI-19"
       ],
       "estado": "Verificada",
-      "historial": "Registrada el 16/11/2026. El CRUD del docente sí funciona escribiendo el ID (CP-UI-17 aprobado). Corregida en main (PR #17): selector de cursos administrables para el docente. Re-prueba del 17/11/2026: CP-UI-19 y CP-UI-17 aprobados.",
+      "historial": "Registrada el 16/11/2026. El CRUD del docente sí funciona escribiendo el ID (CP-UI-17 aprobado). Corregida en main (PR #17): selector de cursos administrables para el docente. Re-prueba del 17/11/2026: CP-UI-19 y CP-UI-17 aprobados. Re-prueba del 30/11/2026: CP-UI-19 vuelve a fallar, pero por INC-18 (el menú del docente ya no lleva a /gestion), no por el selector de cursos.",
       "descripcion": "En /gestion el administrador elige el curso de una lista, pero el docente tiene un campo 'ID del curso' y un botón 'Cargar'. El backend ya ofrece GET /api/cursos-administrables con los cursos del docente (DEMO-006). El README de database lo declara pendiente.",
       "pasos": "Iniciar sesión como docente.demo@example.com y abrir Contenido.",
       "esperado": "Selector con los cursos que el docente puede editar.",
@@ -5394,7 +6891,102 @@
         "evidencias/capturas/CP-UI-17b_modulo_creado.png"
       ],
       "sugerencia": "Usar el mismo <select> del administrador, cargado con GET /api/cursos-administrables, también para el docente.",
-      "verificacion": "CP-UI-19: APROBADO",
+      "verificacion": "CP-UI-19: FALLIDO → ATENCIÓN: marcada como Verificada pero sus pruebas no pasan (posible regresión).",
+      "todosAprobados": false
+    },
+    {
+      "id": "INC-18",
+      "titulo": "Regresión: el docente ve el menú del estudiante y ya no llega a la gestión de contenido",
+      "tipo": "Defecto",
+      "severidad": "Alta",
+      "modulo": "Frontend",
+      "responsable": "Yuleidy De Los Santos",
+      "casos": [
+        "CP-UI-17",
+        "CP-UI-18",
+        "CP-UI-19"
+      ],
+      "estado": "Abierta",
+      "historial": "Registrada el 30/11/2026. Aparece con el commit 640e357 (27/11, pantalla de administración de usuarios), integrado en main con los PR #26 y #30. El 24/11 los tres casos estaban aprobados.",
+      "descripcion": "En AppLayout.tsx se eliminó la rama del rol DOCENTE al agregar el enlace «Usuarios». El docente recibe ahora los enlaces del estudiante (Dashboard, Contenido, Resultados, Progreso) y su «Contenido» lleva a /contenido (vista de estudiante) en lugar de /gestion. Además, App.tsx repite la ruta /cursos dos veces. Atajo mientras se corrige: la tarjeta «Abrir →» del panel docente sí lleva a /gestion.",
+      "pasos": "Iniciar sesión como docente.demo@example.com y mirar el menú superior; pulsar «Contenido».",
+      "esperado": "Menú del docente: Inicio y Contenido (→ /gestion).",
+      "obtenido": "Menú del estudiante: Dashboard, Contenido, Resultados y Progreso; «Contenido» abre /contenido.",
+      "evidencia": [
+        "evidencias/capturas/CP-UI-18_inicio_docente.png"
+      ],
+      "sugerencia": "Restaurar en AppLayout.tsx el caso user?.rol === \"DOCENTE\" con [{ to: \"/\", label: \"Inicio\" }, { to: \"/gestion\", label: \"Contenido\" }] y quitar la ruta /cursos duplicada.",
+      "verificacion": "CP-UI-17: FALLIDO, CP-UI-18: FALLIDO, CP-UI-19: FALLIDO",
+      "todosAprobados": false
+    },
+    {
+      "id": "INC-19",
+      "titulo": "El backend se cae (termina el proceso) si PostgreSQL corta las conexiones abiertas",
+      "tipo": "Defecto",
+      "severidad": "Alta",
+      "modulo": "Backend / API",
+      "responsable": "Porfirio Ramírez",
+      "casos": [
+        "CP-RED-01",
+        "CP-RED-04"
+      ],
+      "estado": "Corregida en rama (pendiente de merge)",
+      "historial": "Registrada el 30/11/2026. Reproducida en main (24f092b). La rama feature/backend-revalidacion-usuarios-011 agrega pool.on(\"error\") en config/db.js: con ella CP-RED-01 y CP-RED-04 pasan.",
+      "descripcion": "backend/src/config/db.js crea el Pool de pg sin manejador del evento \"error\". Cuando una conexión inactiva se corta (reinicio de PostgreSQL, caída de red, base remota), Node lanza el error sin capturar y el servidor termina con código 1. Todos los usuarios pierden el servicio hasta que alguien lo reinicie.",
+      "pasos": "Con el backend en marcha y alguna petición hecha, cortar las conexiones a PostgreSQL (la prueba usa un proxy TCP; también pasa con pg_terminate_backend o reiniciando el servicio).",
+      "esperado": "El backend sigue vivo, responde un error controlado mientras no hay base y se recupera solo.",
+      "obtenido": "El proceso termina: «Error: Connection terminated unexpectedly» seguido de la salida de Node.",
+      "evidencia": [
+        "evidencias/logs/backend_perdida_conexion.log"
+      ],
+      "sugerencia": "Hacer merge de la rama de Porfirio (pool.on(\"error\", ...)).",
+      "verificacion": "CP-RED-01: FALLIDO, CP-RED-04: FALLIDO",
+      "todosAprobados": false
+    },
+    {
+      "id": "INC-20",
+      "titulo": "Sin tiempo límite de conexión a la base: con la red colgada las peticiones quedan sin respuesta",
+      "tipo": "Defecto",
+      "severidad": "Media",
+      "modulo": "Backend / API",
+      "responsable": "Porfirio Ramírez",
+      "casos": [
+        "CP-RED-03"
+      ],
+      "estado": "Corregida en rama (pendiente de merge)",
+      "historial": "Registrada el 30/11/2026. En main el login queda más de 15 s sin respuesta. La rama de Porfirio agrega connectionTimeoutMillis (DB_CONNECT_TIMEOUT_MS, 5 s por defecto): con ella responde 500 a los 5 s.",
+      "descripcion": "El Pool de pg no define connectionTimeoutMillis (valor por defecto: esperar para siempre). Si la base remota deja de contestar, cada petición se queda esperando y el usuario ve la pantalla cargando sin fin.",
+      "pasos": "Dejar la red hacia PostgreSQL sin respuesta (proxy en modo colgado) e intentar iniciar sesión.",
+      "esperado": "Error controlado en pocos segundos.",
+      "obtenido": "La petición no responde en 15 s.",
+      "evidencia": [
+        "evidencias/logs/backend_perdida_conexion.log"
+      ],
+      "sugerencia": "Hacer merge de la rama de Porfirio (connectionTimeoutMillis configurable).",
+      "verificacion": "CP-RED-03: FALLIDO",
+      "todosAprobados": false
+    },
+    {
+      "id": "INC-21",
+      "titulo": "El aviso de conexión culpa al backend aunque el problema sea el internet del estudiante",
+      "tipo": "Mejora",
+      "severidad": "Baja",
+      "modulo": "Frontend",
+      "responsable": "Yuleidy De Los Santos",
+      "casos": [
+        "CP-UI-22"
+      ],
+      "estado": "Abierta",
+      "historial": "Registrada el 30/11/2026 durante CP-UI-22 (el caso pasa: la aplicación avisa y se recupera).",
+      "descripcion": "Sin internet, al marcar una respuesta aparece «No se pudo conectar con el servidor. Verifica que el backend esté encendido.». Para un estudiante el texto es técnico y lo envía a revisar algo que no controla.",
+      "pasos": "Cortar la red del navegador durante un intento y marcar una opción.",
+      "esperado": "Un mensaje para el usuario final, por ejemplo: «No hay conexión. Revisa tu internet e inténtalo de nuevo; tu respuesta no se guardó.»",
+      "obtenido": "«Verifica que el backend esté encendido.»",
+      "evidencia": [
+        "evidencias/capturas/CP-UI-22a_sin_conexion.png"
+      ],
+      "sugerencia": "En services/http.ts usar navigator.onLine para distinguir «sin internet» de «servidor no disponible».",
+      "verificacion": "CP-UI-22: APROBADO → las pruebas ya pasan: se puede marcar como Verificada.",
       "todosAprobados": true
     }
   ]

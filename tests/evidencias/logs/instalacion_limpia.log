@@ -1,0 +1,87 @@
+### git clone (copia limpia del commit actual) (0.1 s, código 0)
+$ git clone --quiet --no-hardlinks /home/claude/v5/proyecto-grupo4 /tmp/instalacion-limpia-Dd8TEY/proyecto
+
+
+### npm ci (backend) (1.1 s, código 0)
+$ npm ci --no-audit --no-fund
+
+added 109 packages in 1s
+
+
+### npm ci (frontend) (1.6 s, código 0)
+$ npm ci --no-audit --no-fund
+
+added 38 packages in 2s
+
+
+### python -m venv (1.9 s, código 0)
+$ python3 -m venv /tmp/instalacion-limpia-Dd8TEY/venv
+
+
+### pip install -r adaptive-engine/requirements.txt (2.2 s, código 0)
+$ /tmp/instalacion-limpia-Dd8TEY/venv/bin/python -m pip install -q -r /tmp/instalacion-limpia-Dd8TEY/proyecto/adaptive-engine/requirements.txt
+
+
+### pruebas del motor en el entorno nuevo (2.7 s, código 0)
+$ /tmp/instalacion-limpia-Dd8TEY/venv/bin/python -m unittest discover -s tests
+....................
+----------------------------------------------------------------------
+Ran 20 tests in 1.558s
+
+OK
+
+
+### preparar_bd con la carpeta database/ de la copia (1.5 s, código 0)
+$ /opt/node22/bin/node /home/claude/v5/proyecto-grupo4/tests/scripts/preparar_bd.mjs
+Preparando la base de QA "motor_adaptativo_instalacion_qa" en localhost:5432
+  • Recreando la base de datos de QA
+  • Aplicando database/migrations/001_estructura_academica_inicial.sql
+  • Aplicando database/migrations/002_modulos_temas.sql
+  • Aplicando database/migrations/003_actividades_intentos_respuestas.sql
+  • Aplicando database/security/001_roles_permisos.sql
+  • Aplicando database/migrations/004_inscripcion_estudiantes.sql
+  • Aplicando database/migrations/005_crud_cursos.sql
+  • Aplicando database/migrations/006_crud_modulos_temas.sql
+  • Aplicando database/migrations/007_lectura_contenido_estudiantes.sql
+  • Aplicando database/migrations/008_consultas_integracion.sql
+  • Aplicando database/migrations/009_dificultad_candidatas.sql
+  • Aplicando database/migrations/010_gestion_actividades_cuestionarios.sql
+  • Aplicando database/migrations/011_usuarios_roles.sql
+  • Aplicando database/seeds/datos_prueba.sql
+  • Aplicando database/seeds/datos_prueba_modulos_temas.sql
+  • Aplicando database/seeds/datos_prueba_actividades_intentos.sql (estudiante demo con hash bcrypt real)
+  • Aplicando database/seeds/datos_prueba_administrador.sql (administrador demo con hash bcrypt real)
+  • Aplicando database/seeds/datos_prueba_docente.sql (docente demo con hash bcrypt real)
+  • Aplicando database/seeds/datos_prueba_integracion_resultados.sql (curso DEMO-SQL-007)
+  • Aplicando database/seeds/datos_prueba_dificultad_009.sql (dificultad de actividades)
+  • Aplicando database/seeds/datos_prueba_gestion_cuestionarios_010.sql (curso DEMO-CUESTIONARIOS-010)
+  • Asignando la contraseña de QA al rol plataforma_backend (APP_DB_PASSWORD)
+
+Base de QA lista: 17 tablas, 1 vista(s), 94 funciones, 6 usuarios.
+Cuentas demo: estudiante.demo@example.com, administrador.demo@example.com, docente.demo@example.com
+
+
+### prueba de humo
+salud 200 · login 200 · 4 cursos · recomendación increase_difficulty
+
+### npm run build (frontend) (4.2 s, código 0)
+$ npm run build
+
+> frontend@0.0.0 build
+> tsc -b && vite build
+
+[36mvite v8.3.1 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 184 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.76 kB │ gzip:   0.43 kB
+dist/assets/index-6SzIVZCz.css   49.81 kB │ gzip:  10.27 kB
+dist/assets/index-D6_Z4XDF.js   452.21 kB │ gzip: 136.25 kB
+
+[32m✓ built in 376ms[39m
+
+
+### backend de la copia
+◇ injected env (0) from .env
+Servidor corriendo en http://localhost:43337

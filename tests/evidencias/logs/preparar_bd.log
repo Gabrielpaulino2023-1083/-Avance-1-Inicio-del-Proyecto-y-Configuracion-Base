@@ -1,5 +1,6 @@
 ### DROP DATABASE
 DROP DATABASE
+NOTICE:  database "motor_adaptativo_instalacion_qa" does not exist, skipping
 
 
 ### CREATE DATABASE
@@ -291,6 +292,218 @@ REVOKE
 COMMIT
 
 
+### migrations/010_gestion_actividades_cuestionarios.sql
+BEGIN
+SET
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE TRIGGER
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+REVOKE
+ALTER FUNCTION
+REVOKE
+ALTER FUNCTION
+REVOKE
+ALTER FUNCTION
+REVOKE
+ALTER FUNCTION
+REVOKE
+ALTER FUNCTION
+REVOKE
+GRANT
+ALTER FUNCTION
+REVOKE
+GRANT
+ALTER FUNCTION
+REVOKE
+GRANT
+ALTER FUNCTION
+REVOKE
+GRANT
+ALTER FUNCTION
+REVOKE
+GRANT
+ALTER FUNCTION
+REVOKE
+GRANT
+ALTER FUNCTION
+REVOKE
+GRANT
+ALTER FUNCTION
+REVOKE
+ALTER FUNCTION
+REVOKE
+GRANT
+ALTER FUNCTION
+REVOKE
+GRANT
+ALTER FUNCTION
+REVOKE
+GRANT
+ALTER FUNCTION
+REVOKE
+GRANT
+ALTER FUNCTION
+REVOKE
+GRANT
+ALTER FUNCTION
+REVOKE
+ALTER FUNCTION
+REVOKE
+GRANT
+ALTER FUNCTION
+REVOKE
+GRANT
+ALTER FUNCTION
+REVOKE
+GRANT
+ALTER FUNCTION
+REVOKE
+GRANT
+ALTER FUNCTION
+REVOKE
+GRANT
+ALTER FUNCTION
+REVOKE
+GRANT
+ALTER FUNCTION
+REVOKE
+GRANT
+ALTER FUNCTION
+REVOKE
+GRANT
+ALTER FUNCTION
+REVOKE
+COMMIT
+
+
+### migrations/011_usuarios_roles.sql
+BEGIN
+SET
+DO
+CREATE TYPE
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+REVOKE
+ALTER FUNCTION
+REVOKE
+ALTER FUNCTION
+REVOKE
+ALTER FUNCTION
+REVOKE
+ALTER FUNCTION
+REVOKE
+ALTER FUNCTION
+REVOKE
+ALTER FUNCTION
+REVOKE
+ALTER FUNCTION
+REVOKE
+ALTER FUNCTION
+REVOKE
+ALTER FUNCTION
+REVOKE
+ALTER FUNCTION
+REVOKE
+ALTER FUNCTION
+REVOKE
+GRANT
+ALTER FUNCTION
+REVOKE
+GRANT
+ALTER FUNCTION
+REVOKE
+GRANT
+ALTER FUNCTION
+REVOKE
+GRANT
+ALTER FUNCTION
+REVOKE
+GRANT
+ALTER FUNCTION
+REVOKE
+GRANT
+ALTER FUNCTION
+REVOKE
+GRANT
+ALTER FUNCTION
+REVOKE
+GRANT
+ALTER FUNCTION
+REVOKE
+GRANT
+ALTER FUNCTION
+REVOKE
+GRANT
+ALTER FUNCTION
+REVOKE
+GRANT
+COMMIT
+
+
 ### seeds/datos_prueba.sql
 BEGIN
 INSERT 0 3
@@ -326,7 +539,7 @@ COMMIT
  estudiante.demo@example.com | DEMO-003: práctica disponible   | PRACTICA   |                    0 |                     |                          
 (3 rows)
 
-psql:/home/claude/v4/proyecto-grupo4/database/seeds/datos_prueba_actividades_intentos.sql:148: NOTICE:  Seed creado: estudiante 4, inscripción 2, curso 2.
+psql:/tmp/instalacion-limpia-Dd8TEY/proyecto/database/seeds/datos_prueba_actividades_intentos.sql:148: NOTICE:  Seed creado: estudiante 4, inscripción 2, curso 2.
 
 
 ### seeds/datos_prueba_administrador.sql
@@ -341,7 +554,7 @@ COMMIT
   5 | administrador.demo@example.com | t      | ADMINISTRADOR
 (1 row)
 
-psql:/home/claude/v4/proyecto-grupo4/database/seeds/datos_prueba_administrador.sql:42: NOTICE:  Administrador demo creado. ID: 5.
+psql:/tmp/instalacion-limpia-Dd8TEY/proyecto/database/seeds/datos_prueba_administrador.sql:42: NOTICE:  Administrador demo creado. ID: 5.
 
 
 ### seeds/datos_prueba_docente.sql
@@ -356,7 +569,7 @@ COMMIT
           6 | docente.demo@example.com | DOCENTE |        3 | DEMO-006
 (1 row)
 
-psql:/home/claude/v4/proyecto-grupo4/database/seeds/datos_prueba_docente.sql:41: NOTICE:  Docente demo 6, curso 3, modulo 4 creados.
+psql:/tmp/instalacion-limpia-Dd8TEY/proyecto/database/seeds/datos_prueba_docente.sql:41: NOTICE:  Docente demo 6, curso 3, modulo 4 creados.
 
 
 ### seeds/datos_prueba_integracion_resultados.sql
@@ -378,12 +591,12 @@ DO
 
  semana_local | intentos_calificados | minutos_transcurridos_simulados 
 --------------+----------------------+---------------------------------
- 2026-11-16   |                    3 |                           36.00
- 2026-11-23   |                    6 |                           72.00
+ 2026-11-23   |                    3 |                           36.00
+ 2026-11-30   |                    6 |                           72.00
 (2 rows)
 
 COMMIT
-psql:/home/claude/v4/proyecto-grupo4/database/seeds/datos_prueba_integracion_resultados.sql:231: NOTICE:  Seed creado: estudiante 4, curso 4, inscripcion 3. Semana de referencia: 2026-11-23 00:00:00-04 (America/Santo_Domingo).
+psql:/tmp/instalacion-limpia-Dd8TEY/proyecto/database/seeds/datos_prueba_integracion_resultados.sql:231: NOTICE:  Seed creado: estudiante 4, curso 4, inscripcion 3. Semana de referencia: 2026-11-30 00:00:00-04 (America/Santo_Domingo).
 
 
 ### seeds/datos_prueba_dificultad_009.sql
@@ -403,7 +616,17 @@ DO
 (4 rows)
 
 COMMIT
-psql:/home/claude/v4/proyecto-grupo4/database/seeds/datos_prueba_dificultad_009.sql:98: NOTICE:  Demo creada: curso 5, inscripcion 4, tema 10. Referencia MEDIA calificada en 0/20; tres candidatas nuevas.
+psql:/tmp/instalacion-limpia-Dd8TEY/proyecto/database/seeds/datos_prueba_dificultad_009.sql:98: NOTICE:  Demo creada: curso 5, inscripcion 4, tema 10. Referencia MEDIA calificada en 0/20; tres candidatas nuevas.
+
+
+### seeds/datos_prueba_gestion_cuestionarios_010.sql
+BEGIN
+SET
+CREATE TABLE
+INSERT 0 1
+DO
+COMMIT
+psql:/tmp/instalacion-limpia-Dd8TEY/proyecto/database/seeds/datos_prueba_gestion_cuestionarios_010.sql:49: NOTICE:  DEMO 010 creada: curso 6, seccion 8, tema 11, docente 6, estudiante 4. Sin intentos iniciales.
 
 
 ### ALTER ROLE (password oculto)
@@ -411,4 +634,4 @@ ALTER ROLE
 
 
 ### conteo de objetos
-17 tablas, 1 vista(s), 6 usuarios
+17 tablas, 1 vista(s), 94 funciones, 6 usuarios

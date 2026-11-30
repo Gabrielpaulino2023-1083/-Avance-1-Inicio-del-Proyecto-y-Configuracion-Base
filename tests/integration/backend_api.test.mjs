@@ -240,17 +240,19 @@ describe("CRUD de usuarios", { skip: BLOCKED }, () => {
     assert.equal(me.data.user.email, user.email);
   });
 
+  // Rutas del contrato de INC-09 (backend/README y database/docs/USUARIOS_ROLES_011.md):
+  // cambiar rol → POST /api/admin/usuarios/:id/roles · eliminar → baja lógica PATCH .../estado.
   test("CP-CRUD-06 actualizar usuario / cambiar rol", async (t) => {
     const { data } = await login(config.demoEmail, config.demoPassword);
-    const res = await api("PATCH", `/api/users/${data.user.id}/role`, { token: data.token, body: { rol: "DOCENTE" } });
-    if (blockIfMissing(t, res, "PATCH /api/users/:id/role")) return;
+    const res = await api("POST", `/api/admin/usuarios/${data.user.id}/roles`, { token: data.token, body: { rol: "DOCENTE" } });
+    if (blockIfMissing(t, res, "POST /api/admin/usuarios/:id/roles")) return;
     assert.equal(res.status, 403, "un estudiante no debe poder cambiar roles");
   });
 
   test("CP-CRUD-07 eliminar / desactivar usuario", async (t) => {
     const { data } = await login(config.demoEmail, config.demoPassword);
-    const res = await api("DELETE", `/api/users/${data.user.id}`, { token: data.token });
-    if (blockIfMissing(t, res, "DELETE /api/users/:id")) return;
+    const res = await api("PATCH", `/api/admin/usuarios/${data.user.id}/estado`, { token: data.token, body: { activo: false } });
+    if (blockIfMissing(t, res, "PATCH /api/admin/usuarios/:id/estado")) return;
     assert.equal(res.status, 403);
   });
 

@@ -1,6 +1,6 @@
 ============================= test session starts ==============================
 platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
-rootdir: /home/claude/v4/proyecto-grupo4/adaptive-engine
+rootdir: /home/claude/v5/proyecto-grupo4/adaptive-engine
 plugins: platformdirs-4.13.5, anyio-4.15.1
 collecting ... collected 20 items
 
@@ -30,5 +30,5 @@ tests/test_engine.py::TestAdaptiveEngine::test_missing_topic PASSED      [ 90%]
 tests/test_engine.py::TestAdaptiveEngine::test_nan_values PASSED         [ 95%]
 tests/test_engine.py::TestAdaptiveEngine::test_valid_decimal_fields PASSED [100%]
 
-- generated xml file: /home/claude/v4/proyecto-grupo4/tests/reportes/junit/motor_daniel.xml -
-==================== 20 passed, 26 subtests passed in 1.56s ====================
+- generated xml file: /home/claude/v5/proyecto-grupo4/tests/reportes/junit/motor_daniel.xml -
+==================== 20 passed, 26 subtests passed in 1.96s ====================

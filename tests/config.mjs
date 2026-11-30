@@ -10,7 +10,10 @@ export const ROOT_DIR = path.resolve(TESTS_DIR, "..");
 export const BACKEND_DIR = path.join(ROOT_DIR, "backend");
 export const FRONTEND_DIR = path.join(ROOT_DIR, "frontend");
 export const ENGINE_DIR = path.join(ROOT_DIR, "adaptive-engine");
-export const DATABASE_DIR = path.join(ROOT_DIR, "database");
+// QA_DATABASE_DIR permite preparar la base desde otra copia del repositorio (instalación limpia).
+export const DATABASE_DIR = process.env.QA_DATABASE_DIR
+  ? path.resolve(process.env.QA_DATABASE_DIR)
+  : path.join(ROOT_DIR, "database");
 export const EVIDENCE_DIR = path.join(TESTS_DIR, "evidencias");
 export const SCREENSHOTS_DIR = path.join(EVIDENCE_DIR, "capturas");
 export const LOGS_DIR = path.join(EVIDENCE_DIR, "logs");

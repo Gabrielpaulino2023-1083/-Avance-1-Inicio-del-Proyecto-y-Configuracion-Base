@@ -3,6 +3,7 @@
 //   npm test                      → prepara la BD de QA, corre todo y genera el reporte
 //   npm test -- --sin-preparar-bd → reutiliza la base de QA existente
 //   npm test -- --sin-e2e         → omite el navegador (más rápido)
+//   npm test -- --sin-instalacion → omite la instalación desde cero (necesita Internet)
 //
 // Cada suite escribe un archivo JUnit en reportes/junit/ y su salida en evidencias/logs/.
 //
@@ -142,7 +143,16 @@ if (!args.has("--sin-e2e")) {
   run("Pruebas funcionales E2E — navegador", process.execPath, nodeSuite("functional", "e2e.xml"), "04_e2e");
 }
 
-const resumen = generarReporte({ inicio, fin: new Date(), omitidas: args.has("--sin-e2e") ? ["Funcional (E2E)"] : [] });
+// Instalación completa desde cero en una copia limpia (necesita Internet; ~1 min).
+if (!args.has("--sin-instalacion")) {
+  run("Instalación completa desde cero — copia limpia del repositorio", process.execPath, nodeSuite("instalacion", "instalacion.xml"), "05_instalacion");
+}
+
+const omitidas = [
+  ...(args.has("--sin-e2e") ? ["Funcional (E2E)"] : []),
+  ...(args.has("--sin-instalacion") ? ["Instalación"] : []),
+];
+const resumen = generarReporte({ inicio, fin: new Date(), omitidas });
 console.log("\n━━━ RESUMEN ━━━");
 console.log(`Casos: ${resumen.total} | Aprobados: ${resumen.APROBADO} | Fallidos: ${resumen.FALLIDO} | Bloqueados: ${resumen.BLOQUEADO}`);
 console.log("Reporte: tests/reportes/REPORTE_DE_PRUEBAS.md · Matriz: tests/matriz/matriz_casos_prueba.csv");

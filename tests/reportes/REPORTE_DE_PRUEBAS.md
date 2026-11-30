@@ -1,6 +1,6 @@
 # Reporte de pruebas — Motor de Aprendizaje Adaptativo — Grupo 4
 
-**Fecha de ejecución:** 24 de noviembre de 2026 a las 1:23 p. m. · **Duración:** 186 s · **Casos:** 147 · **Verificaciones automatizadas:** 219
+**Fecha de ejecución:** 30 de noviembre de 2026 a las 11:33 a. m. · **Duración:** — · **Casos:** 196 · **Verificaciones automatizadas:** 268
 
 > Archivo generado automáticamente con `npm test` (carpeta `tests/`). No editarlo a mano.
 
@@ -8,10 +8,10 @@
 
 | Estado | Casos | % |
 |---|---:|---:|
-| ✅ APROBADO | 145 | 99 % |
-| ❌ FALLIDO | 0 | 0 % |
-| ⛔ BLOQUEADO | 2 | 1 % |
-| **Total** | **147** | 100 % |
+| ✅ APROBADO | 176 | 90 % |
+| ❌ FALLIDO | 6 | 3 % |
+| ⛔ BLOQUEADO | 14 | 7 % |
+| **Total** | **196** | 100 % |
 
 **Criterio:** un caso es BLOQUEADO cuando no puede ejecutarse por falta de integración (endpoint o pantalla pendiente). No se cuenta como fallo.
 
@@ -19,29 +19,33 @@
 
 | Requisito | Descripción | ✅ | ❌ | ⛔ | Casos |
 |---|---|---:|---:|---:|---|
-| RF-01 | Autenticación: registro, inicio y cierre de sesión | 17 | 0 | 0 | CP-LOG-01, CP-LOG-02, CP-LOG-03, CP-LOG-04, CP-LOG-05, CP-LOG-06, CP-LOG-07, CP-LOG-08, CP-LOG-09, CP-LOG-10, CP-LOG-11, CP-LOG-12, CP-UI-01, CP-UI-02, CP-UI-03, CP-UI-06, CP-UI-08 |
-| RF-02 | Roles y permisos (estudiante, docente, administrador) | 9 | 0 | 0 | CP-ROL-01, CP-ROL-02, CP-ROL-03, CP-ROL-04, CP-ROL-05, CP-CRUD-04, CP-BE-06, CP-UI-05, CP-UI-18 |
-| RF-03 | Gestión de usuarios | 3 | 0 | 2 | CP-CRUD-01, CP-CRUD-02, CP-CRUD-05, CP-CRUD-06, CP-CRUD-07 |
+| RF-01 | Autenticación: registro, inicio y cierre de sesión | 17 | 0 | 1 | CP-LOG-01, CP-LOG-02, CP-LOG-03, CP-LOG-04, CP-LOG-05, CP-LOG-06, CP-LOG-07, CP-LOG-08, CP-LOG-09, CP-LOG-10, CP-LOG-11, CP-LOG-12, CP-UI-01, CP-UI-02, CP-UI-03, CP-UI-06, CP-UI-08, CP-USR-12 |
+| RF-02 | Roles y permisos (estudiante, docente, administrador) | 8 | 1 | 2 | CP-ROL-01, CP-ROL-02, CP-ROL-03, CP-ROL-04, CP-ROL-05, CP-CRUD-04, CP-BE-06, CP-UI-05, CP-UI-18, CP-USR-02, CP-USR-07 |
+| RF-03 | Gestión de usuarios | 3 | 0 | 5 | CP-CRUD-01, CP-CRUD-02, CP-CRUD-05, CP-CRUD-06, CP-CRUD-07, CP-USR-01, CP-USR-04, CP-USR-08 |
 | RF-04 | CRUD de cursos (administrador) | 7 | 0 | 0 | CP-CUR-01, CP-CUR-02, CP-CUR-03, CP-CUR-04, CP-CUR-05, CP-CUR-06, CP-UI-16 |
-| RF-05 | CRUD de módulos y temas (docente/administrador) | 10 | 0 | 0 | CP-MT-01, CP-MT-02, CP-MT-03, CP-MT-04, CP-MT-05, CP-MT-06, CP-MT-07, CP-MT-08, CP-UI-17, CP-UI-19 |
-| RF-06 | Actividades, intentos y resultados del estudiante | 1 | 0 | 0 | CP-CRUD-09 |
-| RF-07 | Motor adaptativo: recomendaciones según desempeño | 32 | 0 | 0 | CP-BD-13, CP-MOTD-01, CP-MOTD-02, CP-MOTD-03, CP-MOTD-04, CP-MOTD-05, CP-MOTD-06, CP-MOTD-16, CP-MOTD-17, CP-MOT-01, CP-MOT-02, CP-MOT-03, CP-MOT-04, CP-MOT-05, CP-MOT-06, CP-MOT-07, CP-MOT-08, CP-MOT-09, CP-MOT-10, CP-MOT-11, CP-ADP-01, CP-ADP-02, CP-ADP-03, CP-ADP-04, CP-ADP-05, CP-ADP-06, CP-ADP-07, CP-ADP-08, CP-ADP-09, CP-UI-10, CP-UI-11, CP-UI-12 |
+| RF-05 | CRUD de módulos y temas (docente/administrador) | 8 | 2 | 0 | CP-MT-01, CP-MT-02, CP-MT-03, CP-MT-04, CP-MT-05, CP-MT-06, CP-MT-07, CP-MT-08, CP-UI-17, CP-UI-19 |
+| RF-06 | Actividades, intentos y resultados del estudiante | 2 | 0 | 0 | CP-CRUD-09, CP-DIF-02 |
+| RF-07 | Motor adaptativo: recomendaciones según desempeño | 42 | 0 | 0 | CP-BD-13, CP-MOTD-01, CP-MOTD-02, CP-MOTD-03, CP-MOTD-04, CP-MOTD-05, CP-MOTD-06, CP-MOTD-16, CP-MOTD-17, CP-MOT-01, CP-MOT-02, CP-MOT-03, CP-MOT-04, CP-MOT-05, CP-MOT-06, CP-MOT-07, CP-MOT-08, CP-MOT-09, CP-MOT-10, CP-MOT-11, CP-ADP-01, CP-ADP-02, CP-ADP-03, CP-ADP-04, CP-ADP-05, CP-ADP-06, CP-ADP-07, CP-ADP-08, CP-ADP-09, CP-UI-10, CP-UI-11, CP-UI-12, CP-SEL-01, CP-SEL-02, CP-SEL-03, CP-SEL-04, CP-ESC-01, CP-ESC-02, CP-ESC-03, CP-DIF-01, CP-DIF-03, CP-UI-21 |
 | RF-08 | Dashboard y progreso del estudiante | 4 | 0 | 0 | CP-CRUD-08, CP-UI-09, CP-UI-13, CP-UI-20 |
-| RF-09 | Persistencia de datos en PostgreSQL | 4 | 0 | 0 | CP-PER-01, CP-PER-02, CP-PER-03, CP-PER-04 |
-| RNF-01 | Seguridad (tokens, contraseñas, límites, datos sensibles) | 4 | 0 | 0 | CP-SEG-01, CP-SEG-02, CP-BE-03, CP-BE-05 |
-| RNF-02 | Validación de datos y manejo de errores | 40 | 0 | 0 | CP-CRUD-03, CP-MOTD-07, CP-MOTD-08, CP-MOTD-09, CP-MOTD-10, CP-MOTD-11, CP-MOTD-12, CP-MOTD-13, CP-MOTD-14, CP-MOTD-15, CP-MOTD-18, CP-MOTD-19, CP-MOTD-20, CP-VAL-01, CP-VAL-02, CP-VAL-03, CP-VAL-04, CP-VAL-05, CP-VAL-06, CP-VAL-07, CP-VAL-08, CP-VAL-09, CP-VAL-10, CP-VAL-11, CP-VAL-12, CP-VAL-13, CP-VAL-14, CP-VAL-15, CP-BE-01, CP-BE-02, CP-BE-04, CP-BE-07, CP-BE-09, CP-BE-10, CP-FE-01, CP-FE-02, CP-FE-03, CP-UI-04, CP-UI-14, CP-UI-15 |
+| RF-09 | Persistencia de datos en PostgreSQL | 5 | 0 | 0 | CP-PER-01, CP-PER-02, CP-PER-03, CP-PER-04, CP-BD-16 |
+| RNF-01 | Seguridad (tokens, contraseñas, límites, datos sensibles) | 6 | 0 | 4 | CP-SEG-01, CP-SEG-02, CP-BE-03, CP-BE-05, CP-BD-18, CP-DIF-05, CP-USR-05, CP-USR-09, CP-USR-10, CP-USR-11 |
+| RNF-02 | Validación de datos y manejo de errores | 42 | 0 | 1 | CP-CRUD-03, CP-MOTD-07, CP-MOTD-08, CP-MOTD-09, CP-MOTD-10, CP-MOTD-11, CP-MOTD-12, CP-MOTD-13, CP-MOTD-14, CP-MOTD-15, CP-MOTD-18, CP-MOTD-19, CP-MOTD-20, CP-VAL-01, CP-VAL-02, CP-VAL-03, CP-VAL-04, CP-VAL-05, CP-VAL-06, CP-VAL-07, CP-VAL-08, CP-VAL-09, CP-VAL-10, CP-VAL-11, CP-VAL-12, CP-VAL-13, CP-VAL-14, CP-VAL-15, CP-BE-01, CP-BE-02, CP-BE-04, CP-BE-07, CP-BE-09, CP-BE-10, CP-FE-01, CP-FE-02, CP-FE-03, CP-UI-04, CP-UI-14, CP-UI-15, CP-SEL-05, CP-DIF-04, CP-USR-03 |
 | RNF-03 | Usabilidad y navegación del frontend | 1 | 0 | 0 | CP-UI-07 |
-| RNF-04 | Integridad y reglas de la base de datos | 12 | 0 | 0 | CP-BD-01, CP-BD-02, CP-BD-03, CP-BD-04, CP-BD-05, CP-BD-06, CP-BD-07, CP-BD-08, CP-BD-09, CP-BD-10, CP-BD-11, CP-BD-12 |
+| RNF-04 | Integridad y reglas de la base de datos | 16 | 0 | 1 | CP-BD-01, CP-BD-02, CP-BD-03, CP-BD-04, CP-BD-05, CP-BD-06, CP-BD-07, CP-BD-08, CP-BD-09, CP-BD-10, CP-BD-11, CP-BD-12, CP-SEL-06, CP-BD-14, CP-BD-15, CP-BD-17, CP-USR-06 |
 | RNF-05 | Documentación de la API (OpenAPI) | 1 | 0 | 0 | CP-BE-08 |
+| RNF-06 | Concurrencia: varias conexiones simultáneas sin errores ni datos inconsistentes | 9 | 0 | 0 | CP-BD-19, CP-BD-20, CP-CON-01, CP-CON-02, CP-CON-03, CP-CON-04, CP-CON-05, CP-CON-06, CP-CON-07 |
+| RNF-07 | Tolerancia a fallos: pérdida de conexión con la base de datos o de la red del usuario | 2 | 3 | 0 | CP-RED-01, CP-RED-02, CP-RED-03, CP-RED-04, CP-UI-22 |
+| RNF-08 | Instalación reproducible desde cero | 3 | 0 | 0 | CP-INS-02, CP-INS-01, CP-INS-03 |
 
 ## Por módulo y responsable
 
 | Módulo | Responsable | ✅ | ❌ | ⛔ | Total |
 |---|---|---:|---:|---:|---:|
-| Backend / API | Porfirio Ramírez | 55 | 0 | 2 | 57 |
-| Base de datos | Jeison Rosario | 14 | 0 | 0 | 14 |
-| Motor adaptativo | Daniel Beltre | 54 | 0 | 0 | 54 |
-| Frontend | Yuleidy De Los Santos | 22 | 0 | 0 | 22 |
+| Backend / API | Porfirio Ramírez | 73 | 3 | 14 | 90 |
+| Base de datos | Jeison Rosario | 22 | 0 | 0 | 22 |
+| Motor adaptativo | Daniel Beltre | 58 | 0 | 0 | 58 |
+| Frontend | Yuleidy De Los Santos | 21 | 3 | 0 | 24 |
+| Instalación | Pablo Gutiérrez (QA) con todo el equipo | 2 | 0 | 0 | 2 |
 
 ## Re-pruebas de incidencias corregidas
 
@@ -62,18 +66,37 @@
 | INC-14 | Rutas inexistentes bajo /api responden 401 en lugar de 404 | Verificada | CP-BE-09: APROBADO |
 | INC-15 | El Dashboard se rompe cuando no hay recomendación (estudiante sin intentos o motor caído) | Verificada | CP-UI-13: APROBADO, CP-UI-20: APROBADO |
 | INC-16 | El Dashboard real se marca como 'Datos de ejemplo' y la actividad reciente es simulada | Verificada | CP-UI-09: APROBADO |
-| INC-17 | El docente debe escribir el ID numérico del curso para gestionar contenido | Verificada | CP-UI-19: APROBADO |
+| INC-17 | El docente debe escribir el ID numérico del curso para gestionar contenido | Verificada | CP-UI-19: FALLIDO → ATENCIÓN: marcada como Verificada pero sus pruebas no pasan (posible regresión). |
 
 ## Casos fallidos
 
-Ninguno.
+| Caso | Requisito | Título | Incidencia | Responsable | Resultado real |
+|---|---|---|---|---|---|
+| [CP-UI-17](#cp-ui-17) | RF-05 | El docente crea un módulo desde la pantalla | INC-18 | Yuleidy De Los Santos | Menú del estudiante: Dashboard, Contenido, Resultados y Progreso; «Contenido» abre /contenido. (ver INC-18) |
+| [CP-UI-18](#cp-ui-18) | RF-02 | El menú muestra solo las secciones de cada rol | INC-18 | Yuleidy De Los Santos | Menú del estudiante: Dashboard, Contenido, Resultados y Progreso; «Contenido» abre /contenido. (ver INC-18) |
+| [CP-UI-19](#cp-ui-19) | RF-05 | El docente elige su curso de una lista | INC-17, INC-18 | Yuleidy De Los Santos | Campo numérico; hay que saber el ID interno (3). (ver INC-17) |
+| [CP-RED-01](#cp-red-01) | RNF-07 | Se corta la conexión con PostgreSQL: el backend no se cae | INC-19 | Porfirio Ramírez | El proceso termina: «Error: Connection terminated unexpectedly» seguido de la salida de Node. (ver INC-19) |
+| [CP-RED-03](#cp-red-03) | RNF-07 | Red colgada: la API no se queda esperando | INC-20 | Porfirio Ramírez | La petición no responde en 15 s. (ver INC-20) |
+| [CP-RED-04](#cp-red-04) | RNF-07 | Al volver la conexión el backend se recupera solo | INC-19 | Porfirio Ramírez | El proceso termina: «Error: Connection terminated unexpectedly» seguido de la salida de Node. (ver INC-19) |
 
 ## Casos bloqueados
 
 | Caso | Título | Motivo del bloqueo | Incidencia |
 |---|---|---|---|
-| [CP-CRUD-06](#cp-crud-06) | Actualizar usuario / cambiar rol | BLOQUEADO: PATCH /api/users/:id/role no está implementado en el backend (404). | INC-09 |
-| [CP-CRUD-07](#cp-crud-07) | Eliminar / desactivar usuario | BLOQUEADO: DELETE /api/users/:id no está implementado en el backend (404). | INC-09 |
+| [CP-CRUD-06](#cp-crud-06) | Actualizar usuario / cambiar rol | BLOQUEADO: POST /api/admin/usuarios/:id/roles no está implementado en el backend (404). | INC-09 |
+| [CP-CRUD-07](#cp-crud-07) | Eliminar / desactivar usuario | BLOQUEADO: PATCH /api/admin/usuarios/:id/estado no está implementado en el backend (404). | INC-09 |
+| [CP-USR-01](#cp-usr-01) | El administrador lista y consulta usuarios | BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama) | INC-09 |
+| [CP-USR-02](#cp-usr-02) | Acceso de no administrador | BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama) | INC-09 |
+| [CP-USR-03](#cp-usr-03) | Crear usuario: validaciones y campos prohibidos | BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama) | INC-09 |
+| [CP-USR-04](#cp-usr-04) | Editar datos básicos del usuario | BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama) | INC-09 |
+| [CP-USR-05](#cp-usr-05) | Cuenta inactiva: su JWT deja de servir | BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama) | INC-09 |
+| [CP-USR-06](#cp-usr-06) | Último administrador | BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama) | INC-09 |
+| [CP-USR-07](#cp-usr-07) | Roles compatibles | BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama) | INC-09 |
+| [CP-USR-08](#cp-usr-08) | Cambio académico con intento abierto | BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama) | INC-09 |
+| [CP-USR-09](#cp-usr-09) | Revocación docente | BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama) | INC-09 |
+| [CP-USR-10](#cp-usr-10) | JWT emitido antes de retirar ADMINISTRADOR | BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama) | INC-09 |
+| [CP-USR-11](#cp-usr-11) | Cuenta sin roles activos | BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama) | INC-09 |
+| [CP-USR-12](#cp-usr-12) | Registro con registrar_estudiante, también con el cierre 002 | BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama) | INC-09 |
 
 ## Incidencias
 
@@ -89,7 +112,7 @@ Detalle completo con pasos de reproducción en [`tests/INCIDENCIAS.md`](../INCID
 | INC-06 | Motor: acepta true/false como números (true = 1 %) | Defecto | Baja | Daniel Beltre | Verificada |
 | INC-07 | Motor: los conteos con decimales se truncan en silencio | Defecto | Baja | Daniel Beltre | Verificada |
 | INC-08 | Dashboard y Progreso en modo real usan endpoints que no existen | Integración pendiente | Alta | Porfirio Ramírez (endpoints) y Yuleidy De Los Santos (pantalla) | Verificada |
-| INC-09 | No hay endpoints para listar, actualizar, cambiar el rol ni eliminar usuarios | Integración pendiente | Media | Porfirio Ramírez | Pendiente de desarrollo |
+| INC-09 | Administración de usuarios y roles por la API (listar, editar, estado, roles) | Integración pendiente | Media | Porfirio Ramírez | Corregida en rama (pendiente de merge) |
 | INC-10 | Las operaciones académicas de la base de datos no están expuestas por HTTP | Integración pendiente | Media | Porfirio Ramírez y Jeison Rosario | Verificada |
 | INC-11 | El backend todavía no llama al motor adaptativo (POST /api/adaptive/analyze) | Integración pendiente | Alta | Porfirio Ramírez y Daniel Beltre | Verificada |
 | INC-12 | Los ejercicios no envían tiempo, intentos ni errores al backend | Integración pendiente | Media | Yuleidy De Los Santos y Porfirio Ramírez | Verificada |
@@ -98,6 +121,10 @@ Detalle completo con pasos de reproducción en [`tests/INCIDENCIAS.md`](../INCID
 | INC-15 | El Dashboard se rompe cuando no hay recomendación (estudiante sin intentos o motor caído) | Defecto | Alta | Yuleidy De Los Santos | Verificada |
 | INC-16 | El Dashboard real se marca como 'Datos de ejemplo' y la actividad reciente es simulada | Defecto | Media | Yuleidy De Los Santos | Verificada |
 | INC-17 | El docente debe escribir el ID numérico del curso para gestionar contenido | Integración pendiente | Media | Yuleidy De Los Santos | Verificada |
+| INC-18 | Regresión: el docente ve el menú del estudiante y ya no llega a la gestión de contenido | Defecto | Alta | Yuleidy De Los Santos | Abierta |
+| INC-19 | El backend se cae (termina el proceso) si PostgreSQL corta las conexiones abiertas | Defecto | Alta | Porfirio Ramírez | Corregida en rama (pendiente de merge) |
+| INC-20 | Sin tiempo límite de conexión a la base: con la red colgada las peticiones quedan sin respuesta | Defecto | Media | Porfirio Ramírez | Corregida en rama (pendiente de merge) |
+| INC-21 | El aviso de conexión culpa al backend aunque el problema sea el internet del estudiante | Mejora | Baja | Yuleidy De Los Santos | Abierta |
 
 ## Detalle de todos los casos
 
@@ -293,7 +320,7 @@ Detalle completo con pasos de reproducción en [`tests/INCIDENCIAS.md`](../INCID
 - **Responsable:** Porfirio Ramírez
 - **Pasos:** GET /api/students/:id con el propio estudiante, otro estudiante, un docente ajeno y el administrador.
 - **Datos:** Cuenta demo y estudiante QA
-- **Resultado esperado:** 200 propio, 403 otro estudiante, 403 docente sin relación, 200 administrador, 404 si el id no es estudiante.
+- **Resultado esperado:** El estudiante ve lo suyo; otro estudiante 403; su docente (seed 010) 200 y un docente que no le da clase 403; el administrador 200; un id que no es estudiante 404.
 - **Resultado real:** Coincide con el esperado.
 - **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
 
@@ -306,7 +333,7 @@ Detalle completo con pasos de reproducción en [`tests/INCIDENCIAS.md`](../INCID
 - **Responsable:** Porfirio Ramírez
 - **Pasos:** Docente demo crea un módulo en CALC-PRUEBA (no es editor).
 - **Datos:** docente.demo@example.com
-- **Resultado esperado:** Solo ve DEMO-006 como administrable; 403 y nada guardado en la base.
+- **Resultado esperado:** Solo recibe los cursos que edita según curso_editores (DEMO-006 y DEMO-CUESTIONARIOS-010); crear un módulo en un curso ajeno da 403 y no se guarda.
 - **Resultado real:** Coincide con el esperado.
 - **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
 
@@ -317,9 +344,9 @@ Detalle completo con pasos de reproducción en [`tests/INCIDENCIAS.md`](../INCID
 - **Requisito:** RF-02 — Roles y permisos (estudiante, docente, administrador)
 - **Módulo / área:** Backend / API · Roles y permisos · Integración · prioridad Media
 - **Responsable:** Porfirio Ramírez
-- **Pasos:** Asignar DOCENTE a un estudiante QA e iniciar sesión.
-- **Datos:** Estudiante QA + rol DOCENTE
-- **Resultado esperado:** El token y la respuesta tienen rol DOCENTE (ADMINISTRADOR > DOCENTE > ESTUDIANTE).
+- **Pasos:** Agregar ADMINISTRADOR a un estudiante y hacer login; intentar agregar DOCENTE a otro estudiante.
+- **Datos:** Estudiantes nuevos
+- **Resultado esperado:** Login con rol ADMINISTRADOR (mayor jerarquía); ESTUDIANTE + DOCENTE rechazado por la base (55000, regla de 011).
 - **Resultado real:** Coincide con el esperado.
 - **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
 
@@ -421,10 +448,10 @@ Detalle completo con pasos de reproducción en [`tests/INCIDENCIAS.md`](../INCID
 - **Requisito:** RF-03 — Gestión de usuarios
 - **Módulo / área:** Backend / API · CRUD usuarios · Integración · prioridad Media
 - **Responsable:** Porfirio Ramírez
-- **Pasos:** PATCH /api/users/:id/role (existe changeRoleDto y el permiso users:change-role, pero no la ruta).
+- **Pasos:** POST /api/admin/usuarios/:id/roles con el token del estudiante demo (ruta del contrato de INC-09).
 - **Datos:** {rol:'DOCENTE'} con token de administrador
-- **Resultado esperado:** Endpoint disponible. Si devuelve 404 → BLOQUEADO (no implementado).
-- **Resultado real:** BLOQUEADO: PATCH /api/users/:id/role no está implementado en el backend (404).
+- **Resultado esperado:** 403: un estudiante no puede cambiar roles (o BLOQUEADO si la ruta no existe).
+- **Resultado real:** BLOQUEADO: POST /api/admin/usuarios/:id/roles no está implementado en el backend (404).
 - **Incidencias:** INC-09
 - **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
 
@@ -435,10 +462,10 @@ Detalle completo con pasos de reproducción en [`tests/INCIDENCIAS.md`](../INCID
 - **Requisito:** RF-03 — Gestión de usuarios
 - **Módulo / área:** Backend / API · CRUD usuarios · Integración · prioridad Baja
 - **Responsable:** Porfirio Ramírez
-- **Pasos:** DELETE /api/users/:id.
+- **Pasos:** PATCH /api/admin/usuarios/:id/estado {activo:false} con el token del estudiante demo (baja lógica).
 - **Datos:** Usuario QA
-- **Resultado esperado:** Endpoint disponible. Si devuelve 404 → BLOQUEADO (no implementado).
-- **Resultado real:** BLOQUEADO: DELETE /api/users/:id no está implementado en el backend (404).
+- **Resultado esperado:** 403: un estudiante no puede desactivar usuarios (o BLOQUEADO si la ruta no existe).
+- **Resultado real:** BLOQUEADO: PATCH /api/admin/usuarios/:id/estado no está implementado en el backend (404).
 - **Incidencias:** INC-09
 - **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
 
@@ -2098,7 +2125,7 @@ Detalle completo con pasos de reproducción en [`tests/INCIDENCIAS.md`](../INCID
 
 ### CP-UI-17
 
-**✅ APROBADO** — El docente crea un módulo desde la pantalla
+**❌ FALLIDO** — El docente crea un módulo desde la pantalla
 
 - **Requisito:** RF-05 — CRUD de módulos y temas (docente/administrador)
 - **Módulo / área:** Frontend · CRUD módulos y temas (UI) · Funcional (E2E) · prioridad Alta
@@ -2106,12 +2133,14 @@ Detalle completo con pasos de reproducción en [`tests/INCIDENCIAS.md`](../INCID
 - **Pasos:** /gestion → elegir DEMO-006 en el selector de curso → + Nuevo módulo → guardar.
 - **Datos:** Módulo UI-xxxx
 - **Resultado esperado:** Aparece en la lista y queda guardado en DEMO-006.
-- **Resultado real:** Coincide con el esperado.
-- **Evidencia:** [CP-UI-17a_nuevo_modulo_formulario.png](../evidencias/capturas/CP-UI-17a_nuevo_modulo_formulario.png) · [CP-UI-17b_modulo_creado.png](../evidencias/capturas/CP-UI-17b_modulo_creado.png) · [04_e2e.log](../evidencias/logs/04_e2e.log)
+- **Resultado real:** Menú del estudiante: Dashboard, Contenido, Resultados y Progreso; «Contenido» abre /contenido. (ver INC-18)
+- **Detalle técnico:** 1 de 1 verificaciones fallaron. page.waitForURL: Timeout 30000ms exceeded.=========================== logs ===========================waiting for navigation to "http://localhost:5181/gestion" until "load"============================================================
+- **Incidencias:** INC-18
+- **Evidencia:** [04_e2e.log](../evidencias/logs/04_e2e.log)
 
 ### CP-UI-18
 
-**✅ APROBADO** — El menú muestra solo las secciones de cada rol
+**❌ FALLIDO** — El menú muestra solo las secciones de cada rol
 
 - **Requisito:** RF-02 — Roles y permisos (estudiante, docente, administrador)
 - **Módulo / área:** Frontend · Roles (UI) · Funcional (E2E) · prioridad Media
@@ -2119,12 +2148,14 @@ Detalle completo con pasos de reproducción en [`tests/INCIDENCIAS.md`](../INCID
 - **Pasos:** Iniciar sesión con cada cuenta demo y leer el menú.
 - **Datos:** 3 cuentas demo
 - **Resultado esperado:** Estudiante: Dashboard/Contenido/Resultados/Progreso. Docente: Inicio/Contenido. Administrador: Inicio/Cursos/Contenido.
-- **Resultado real:** Coincide con el esperado.
-- **Evidencia:** [CP-UI-18_inicio_administrador.png](../evidencias/capturas/CP-UI-18_inicio_administrador.png) · [CP-UI-18_inicio_docente.png](../evidencias/capturas/CP-UI-18_inicio_docente.png) · [CP-UI-18_inicio_estudiante.png](../evidencias/capturas/CP-UI-18_inicio_estudiante.png) · [04_e2e.log](../evidencias/logs/04_e2e.log)
+- **Resultado real:** Menú del estudiante: Dashboard, Contenido, Resultados y Progreso; «Contenido» abre /contenido. (ver INC-18)
+- **Detalle técnico:** 1 de 1 verificaciones fallaron. DOCENTE+ actual - expected [+ 'Dashboard',- 'Inicio', 'Contenido',+ 'Resultados',+ 'Progreso' ]
+- **Incidencias:** INC-18
+- **Evidencia:** [CP-UI-18_inicio_docente.png](../evidencias/capturas/CP-UI-18_inicio_docente.png) · [CP-UI-18_inicio_estudiante.png](../evidencias/capturas/CP-UI-18_inicio_estudiante.png) · [04_e2e.log](../evidencias/logs/04_e2e.log)
 
 ### CP-UI-19
 
-**✅ APROBADO** — El docente elige su curso de una lista
+**❌ FALLIDO** — El docente elige su curso de una lista
 
 - **Requisito:** RF-05 — CRUD de módulos y temas (docente/administrador)
 - **Módulo / área:** Frontend · CRUD módulos y temas (UI) · Funcional (E2E) · prioridad Media
@@ -2132,9 +2163,10 @@ Detalle completo con pasos de reproducción en [`tests/INCIDENCIAS.md`](../INCID
 - **Pasos:** Abrir /gestion como docente.
 - **Datos:** docente.demo@example.com
 - **Resultado esperado:** Selector con sus cursos (GET /api/cursos-administrables), sin escribir IDs. Si pide escribir el ID → BLOQUEADO.
-- **Resultado real:** Coincide con el esperado.
-- **Incidencias:** INC-17
-- **Evidencia:** [CP-UI-19_docente_selector_curso.png](../evidencias/capturas/CP-UI-19_docente_selector_curso.png) · [04_e2e.log](../evidencias/logs/04_e2e.log)
+- **Resultado real:** Campo numérico; hay que saber el ID interno (3). (ver INC-17)
+- **Detalle técnico:** 1 de 1 verificaciones fallaron. page.waitForURL: Timeout 30000ms exceeded.=========================== logs ===========================waiting for navigation to "http://localhost:5181/gestion" until "load"============================================================
+- **Incidencias:** INC-17, INC-18
+- **Evidencia:** [04_e2e.log](../evidencias/logs/04_e2e.log)
 
 ### CP-UI-20
 
@@ -2149,3 +2181,659 @@ Detalle completo con pasos de reproducción en [`tests/INCIDENCIAS.md`](../INCID
 - **Resultado real:** Coincide con el esperado.
 - **Incidencias:** INC-15
 - **Evidencia:** [CP-UI-20_dashboard_motor_caido.png](../evidencias/capturas/CP-UI-20_dashboard_motor_caido.png) · [04_e2e.log](../evidencias/logs/04_e2e.log)
+
+### CP-SEL-01
+
+**✅ APROBADO** — El ajuste del motor apunta al nivel correcto
+
+- **Requisito:** RF-07 — Motor adaptativo: recomendaciones según desempeño
+- **Módulo / área:** Backend / API · Actividad sugerida · Unitaria · prioridad Alta
+- **Responsable:** Porfirio Ramírez
+- **Pasos:** seleccionarActividad(candidatas, reduced|current|increased) con referencia MEDIA.
+- **Datos:** 4 candidatas BAJA/MEDIA/MEDIA/ALTA
+- **Resultado esperado:** reduced→BAJA, current→MEDIA, increased→ALTA; coincideNivel=true.
+- **Resultado real:** Coincide con el esperado.
+- **Evidencia:** [01_unitarias_node.log](../evidencias/logs/01_unitarias_node.log)
+
+### CP-SEL-02
+
+**✅ APROBADO** — Prefiere otra actividad antes que repetir la referencia
+
+- **Requisito:** RF-07 — Motor adaptativo: recomendaciones según desempeño
+- **Módulo / área:** Backend / API · Actividad sugerida · Unitaria · prioridad Media
+- **Responsable:** Porfirio Ramírez
+- **Pasos:** Ajuste current con la referencia y otra actividad MEDIA; luego solo la referencia.
+- **Datos:** Referencia id 10
+- **Resultado esperado:** Elige la otra MEDIA; si solo existe la referencia la repite con esRepeticion=true.
+- **Resultado real:** Coincide con el esperado.
+- **Evidencia:** [01_unitarias_node.log](../evidencias/logs/01_unitarias_node.log)
+
+### CP-SEL-03
+
+**✅ APROBADO** — Sin el nivel exacto elige el más cercano
+
+- **Requisito:** RF-07 — Motor adaptativo: recomendaciones según desempeño
+- **Módulo / área:** Backend / API · Actividad sugerida · Unitaria · prioridad Media
+- **Responsable:** Porfirio Ramírez
+- **Pasos:** Objetivo ALTA sin actividades ALTA; empate BAJA/ALTA con objetivo MEDIA.
+- **Datos:** Candidatas sin el nivel objetivo
+- **Resultado esperado:** Nivel más cercano (coincideNivel=false); en empate el inferior.
+- **Resultado real:** Coincide con el esperado.
+- **Evidencia:** [01_unitarias_node.log](../evidencias/logs/01_unitarias_node.log)
+
+### CP-SEL-04
+
+**✅ APROBADO** — Los niveles no se salen del rango
+
+- **Requisito:** RF-07 — Motor adaptativo: recomendaciones según desempeño
+- **Módulo / área:** Backend / API · Actividad sugerida · Unitaria · prioridad Baja
+- **Responsable:** Porfirio Ramírez
+- **Pasos:** reduced con referencia BAJA; increased con referencia ALTA.
+- **Datos:** Referencias en los extremos
+- **Resultado esperado:** Objetivo BAJA y ALTA respectivamente.
+- **Resultado real:** Coincide con el esperado.
+- **Evidencia:** [01_unitarias_node.log](../evidencias/logs/01_unitarias_node.log)
+
+### CP-SEL-05
+
+**✅ APROBADO** — Entradas inválidas del selector
+
+- **Requisito:** RNF-02 — Validación de datos y manejo de errores
+- **Módulo / área:** Backend / API · Actividad sugerida · Unitaria · prioridad Media
+- **Responsable:** Porfirio Ramírez
+- **Pasos:** Lista vacía, ajuste desconocido, no-arreglo, contextos mezclados, nivel inexistente.
+- **Datos:** Datos inválidos
+- **Resultado esperado:** Lista vacía → null; el resto lanza TypeError (no elige en silencio).
+- **Resultado real:** Coincide con el esperado.
+- **Evidencia:** [01_unitarias_node.log](../evidencias/logs/01_unitarias_node.log)
+
+### CP-SEL-06
+
+**✅ APROBADO** — El selector no modifica las candidatas recibidas
+
+- **Requisito:** RNF-04 — Integridad y reglas de la base de datos
+- **Módulo / área:** Backend / API · Actividad sugerida · Unitaria · prioridad Baja
+- **Responsable:** Porfirio Ramírez
+- **Pasos:** Comparar el arreglo antes y después de seleccionar.
+- **Datos:** 4 candidatas
+- **Resultado esperado:** Arreglo idéntico.
+- **Resultado real:** Coincide con el esperado.
+- **Evidencia:** [01_unitarias_node.log](../evidencias/logs/01_unitarias_node.log)
+
+### CP-BD-14
+
+**✅ APROBADO** — Pruebas de la migración 010 (gestión de cuestionarios)
+
+- **Requisito:** RNF-04 — Integridad y reglas de la base de datos
+- **Módulo / área:** Base de datos · Migración 010 · SQL · prioridad Alta
+- **Responsable:** Jeison Rosario
+- **Pasos:** psql -f database/test/pruebas_migracion_010.sql sobre la base de QA con 001–011.
+- **Datos:** Fixtures propios con ROLLBACK
+- **Resultado esperado:** PRUEBAS 010 COMPLETADAS con 67 comprobaciones OK.
+- **Resultado real:** Coincide con el esperado.
+- **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
+
+### CP-BD-15
+
+**✅ APROBADO** — Pruebas de la migración 011 (usuarios y roles)
+
+- **Requisito:** RNF-04 — Integridad y reglas de la base de datos
+- **Módulo / área:** Base de datos · Migración 011 · SQL · prioridad Alta
+- **Responsable:** Jeison Rosario
+- **Pasos:** psql -f database/test/pruebas_migracion_011.sql.
+- **Datos:** Fixtures propios con ROLLBACK
+- **Resultado esperado:** PRUEBAS 011 COMPLETADAS con 49 comprobaciones OK.
+- **Resultado real:** Coincide con el esperado.
+- **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
+
+### CP-BD-16
+
+**✅ APROBADO** — Seed DEMO-CUESTIONARIOS-010
+
+- **Requisito:** RF-09 — Persistencia de datos en PostgreSQL
+- **Módulo / área:** Base de datos · Seed 010 · SQL · prioridad Media
+- **Responsable:** Jeison Rosario
+- **Pasos:** Cargar datos_prueba_gestion_cuestionarios_010.sql y ejecutar pruebas_seed_010.sql.
+- **Datos:** Docente y estudiante demo
+- **Resultado esperado:** PRUEBAS SEED 010 COMPLETADAS.
+- **Resultado real:** Coincide con el esperado.
+- **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
+
+### CP-BD-17
+
+**✅ APROBADO** — Inventario de objetos después de 001–011
+
+- **Requisito:** RNF-04 — Integridad y reglas de la base de datos
+- **Módulo / área:** Base de datos · Inventario · SQL · prioridad Media
+- **Responsable:** Jeison Rosario
+- **Pasos:** Contar tablas, funciones, triggers, vistas y el tipo de 011.
+- **Datos:** Base de QA
+- **Resultado esperado:** 17 tablas, 94 funciones, 15 triggers, 1 vista y usuario_resumen_011 (database/README.md).
+- **Resultado real:** Coincide con el esperado.
+- **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
+
+### CP-BD-18
+
+**✅ APROBADO** — El cierre del registro directo (security/002) no se aplica sin confirmación
+
+- **Requisito:** RNF-01 — Seguridad (tokens, contraseñas, límites, datos sensibles)
+- **Módulo / área:** Base de datos · Cierre de registro · SQL · prioridad Alta
+- **Responsable:** Jeison Rosario
+- **Pasos:** Ejecutar security/002 sin registro_backend_migrado=true.
+- **Datos:** Base de QA en fase A
+- **Resultado esperado:** El script se detiene y los permisos de INSERT del backend no cambian.
+- **Resultado real:** Coincide con el esperado.
+- **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
+
+### CP-BD-19
+
+**✅ APROBADO** — Concurrencia 010 en una base aislada
+
+- **Requisito:** RNF-06 — Concurrencia: varias conexiones simultáneas sin errores ni datos inconsistentes
+- **Módulo / área:** Base de datos · Concurrencia 010 · SQL · prioridad Alta
+- **Responsable:** Jeison Rosario
+- **Pasos:** Base nueva con instalar_revision_010.sql y pruebas_concurrencia_010.cjs.
+- **Datos:** Base motor_adaptativo_revision010_concurrencia
+- **Resultado esperado:** Cuatro carreras y dos verificaciones aprobadas; fixtures eliminados.
+- **Resultado real:** Coincide con el esperado.
+- **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
+
+### CP-BD-20
+
+**✅ APROBADO** — Concurrencia 011 en una base aislada (último administrador)
+
+- **Requisito:** RNF-06 — Concurrencia: varias conexiones simultáneas sin errores ni datos inconsistentes
+- **Módulo / área:** Base de datos · Concurrencia 011 · SQL · prioridad Alta
+- **Responsable:** Jeison Rosario
+- **Pasos:** Base nueva con instalar_revision_011.sql y pruebas_concurrencia_011.cjs.
+- **Datos:** Base motor_adaptativo_revision011_concurrencia
+- **Resultado esperado:** Cinco carreras y cuatro comprobaciones aprobadas.
+- **Resultado real:** Coincide con el esperado.
+- **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
+
+### CP-INS-02
+
+**✅ APROBADO** — Instalador oficial 001–011 en una base vacía
+
+- **Requisito:** RNF-08 — Instalación reproducible desde cero
+- **Módulo / área:** Base de datos · Instalación · SQL · prioridad Alta
+- **Responsable:** Jeison Rosario
+- **Pasos:** psql -f database/test/instalar_revision_011.sql en una base nueva; repetirlo sobre la misma base.
+- **Datos:** Base motor_adaptativo_revision_instalacion
+- **Resultado esperado:** Inventario 17/94/15/1, sin cuentas; la segunda ejecución se niega y la base queda intacta.
+- **Resultado real:** Coincide con el esperado.
+- **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
+
+### CP-ESC-01
+
+**✅ APROBADO** — Rendimiento bajo: 0 % → reforzar y actividad BAJA
+
+- **Requisito:** RF-07 — Motor adaptativo: recomendaciones según desempeño
+- **Módulo / área:** Motor adaptativo · Escenarios de rendimiento · Integración · prioridad Alta
+- **Responsable:** Daniel Beltre
+- **Pasos:** Estudiante nuevo inscrito en DEMO-DIFICULTAD-009; intento de la Referencia con todas las respuestas mal; pedir recomendación.
+- **Datos:** Referencia MEDIA, 2 preguntas
+- **Resultado esperado:** reinforce_topic / reduced; actividadSugerida BAJA (Básico), sin repetición.
+- **Resultado real:** Coincide con el esperado.
+- **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
+
+### CP-ESC-02
+
+**✅ APROBADO** — Rendimiento medio: promedio 75 % → mantener y otra actividad MEDIA
+
+- **Requisito:** RF-07 — Motor adaptativo: recomendaciones según desempeño
+- **Módulo / área:** Motor adaptativo · Escenarios de rendimiento · Integración · prioridad Alta
+- **Responsable:** Daniel Beltre
+- **Pasos:** Dos intentos de la Referencia: 50 % y 100 %.
+- **Datos:** Referencia MEDIA
+- **Resultado esperado:** mastery 75; maintain_difficulty / current; sugiere Intermedio (MEDIA), no la referencia.
+- **Resultado real:** Coincide con el esperado.
+- **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
+
+### CP-ESC-03
+
+**✅ APROBADO** — Rendimiento alto: 100 % → subir y actividad ALTA
+
+- **Requisito:** RF-07 — Motor adaptativo: recomendaciones según desempeño
+- **Módulo / área:** Motor adaptativo · Escenarios de rendimiento · Integración · prioridad Alta
+- **Responsable:** Daniel Beltre
+- **Pasos:** Un intento de la Referencia con todo correcto.
+- **Datos:** Referencia MEDIA
+- **Resultado esperado:** increase_difficulty / increased; sugiere Avanzado (ALTA).
+- **Resultado real:** Coincide con el esperado.
+- **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
+
+### CP-DIF-01
+
+**✅ APROBADO** — Seed 009: el estudiante demo recibe la actividad BAJA
+
+- **Requisito:** RF-07 — Motor adaptativo: recomendaciones según desempeño
+- **Módulo / área:** Backend / API · Actividad sugerida · Integración · prioridad Alta
+- **Responsable:** Porfirio Ramírez
+- **Pasos:** POST /api/mis-inscripciones/:insc/temas/:tema/recomendacion con el estudiante demo.
+- **Datos:** DEMO-DIFICULTAD-009 (0 % en la referencia)
+- **Resultado esperado:** reinforce_topic y actividadSugerida «Básico» de dificultad BAJA.
+- **Resultado real:** Coincide con el esperado.
+- **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
+
+### CP-DIF-02
+
+**✅ APROBADO** — La actividad sugerida se inicia con la ruta normal
+
+- **Requisito:** RF-06 — Actividades, intentos y resultados del estudiante
+- **Módulo / área:** Backend / API · Actividad sugerida · Integración · prioridad Alta
+- **Responsable:** Porfirio Ramírez
+- **Pasos:** Pedir la sugerencia y POST .../actividades/:id/intentos con su actividadId.
+- **Datos:** Estudiante nuevo
+- **Resultado esperado:** 201 con preguntas; la sugerencia no crea intentos por su cuenta.
+- **Resultado real:** Coincide con el esperado.
+- **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
+
+### CP-DIF-03
+
+**✅ APROBADO** — La sugerencia se recalcula con cada intento nuevo
+
+- **Requisito:** RF-07 — Motor adaptativo: recomendaciones según desempeño
+- **Módulo / área:** Backend / API · Actividad sugerida · Integración · prioridad Media
+- **Responsable:** Porfirio Ramírez
+- **Pasos:** 0 % en la referencia, luego dos 100 % en la actividad BAJA.
+- **Datos:** Estudiante nuevo
+- **Resultado esperado:** Primero BAJA; después maintain_difficulty con objetivo BAJA y otra actividad distinta de la practicada.
+- **Resultado real:** Coincide con el esperado.
+- **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
+
+### CP-DIF-04
+
+**✅ APROBADO** — Sin actividades clasificadas la recomendación sigue funcionando
+
+- **Requisito:** RNF-02 — Validación de datos y manejo de errores
+- **Módulo / área:** Backend / API · Actividad sugerida · Integración · prioridad Media
+- **Responsable:** Porfirio Ramírez
+- **Pasos:** Recomendación de SQL SELECT en DEMO-SQL-007.
+- **Datos:** Seed DEMO-SQL-007
+- **Resultado esperado:** 200 con la acción del motor; actividadSugerida presente (null u objeto válido).
+- **Resultado real:** Coincide con el esperado.
+- **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
+
+### CP-DIF-05
+
+**✅ APROBADO** — No se obtienen sugerencias de la inscripción de otro estudiante
+
+- **Requisito:** RNF-01 — Seguridad (tokens, contraseñas, límites, datos sensibles)
+- **Módulo / área:** Backend / API · Actividad sugerida · Integración · prioridad Alta
+- **Responsable:** Porfirio Ramírez
+- **Pasos:** Pedir la recomendación de la inscripción de A con el token de B.
+- **Datos:** Dos estudiantes
+- **Resultado esperado:** 403 sin datos de la sugerencia.
+- **Resultado real:** Coincide con el esperado.
+- **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
+
+### CP-CON-01
+
+**✅ APROBADO** — 60 lecturas simultáneas de los tres roles
+
+- **Requisito:** RNF-06 — Concurrencia: varias conexiones simultáneas sin errores ni datos inconsistentes
+- **Módulo / área:** Backend / API · Conexiones simultáneas · Integración · prioridad Alta
+- **Responsable:** Porfirio Ramírez
+- **Pasos:** 60 GET a la vez (mis-cursos, progreso, /me, cursos administrables, cursos).
+- **Datos:** Cuentas demo
+- **Resultado esperado:** Todas 200; cada /me corresponde a su token (no se mezclan sesiones).
+- **Resultado real:** Coincide con el esperado.
+- **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
+
+### CP-CON-02
+
+**✅ APROBADO** — 15 recomendaciones simultáneas (15 procesos del motor)
+
+- **Requisito:** RNF-06 — Concurrencia: varias conexiones simultáneas sin errores ni datos inconsistentes
+- **Módulo / área:** Motor adaptativo · Conexiones simultáneas · Integración · prioridad Alta
+- **Responsable:** Daniel Beltre
+- **Pasos:** 15 POST de recomendación a la vez del mismo tema.
+- **Datos:** Estudiante demo, SQL JOIN
+- **Resultado esperado:** Todas 200 con la misma acción y el mismo promedio.
+- **Resultado real:** Coincide con el esperado.
+- **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
+
+### CP-CON-03
+
+**✅ APROBADO** — Registros simultáneos con el mismo correo
+
+- **Requisito:** RNF-06 — Concurrencia: varias conexiones simultáneas sin errores ni datos inconsistentes
+- **Módulo / área:** Backend / API · Conexiones simultáneas · Integración · prioridad Alta
+- **Responsable:** Porfirio Ramírez
+- **Pasos:** 5 registros a la vez con el mismo correo y 5 con correos distintos.
+- **Datos:** Correos nuevos
+- **Resultado esperado:** Mismo correo: un 201 y cuatro 409, una sola fila; distintos: cinco 201.
+- **Resultado real:** Coincide con el esperado.
+- **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
+
+### CP-CON-04
+
+**✅ APROBADO** — Iniciar el mismo intento a la vez
+
+- **Requisito:** RNF-06 — Concurrencia: varias conexiones simultáneas sin errores ni datos inconsistentes
+- **Módulo / área:** Backend / API · Conexiones simultáneas · Integración · prioridad Alta
+- **Responsable:** Porfirio Ramírez
+- **Pasos:** 6 POST .../intentos simultáneos de la misma actividad.
+- **Datos:** Estudiante nuevo en DEMO-SQL-007
+- **Resultado esperado:** Un 201 y cinco 409; un solo intento EN_CURSO.
+- **Resultado real:** Coincide con el esperado.
+- **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
+
+### CP-CON-05
+
+**✅ APROBADO** — Entregar el mismo intento 8 veces a la vez
+
+- **Requisito:** RNF-06 — Concurrencia: varias conexiones simultáneas sin errores ni datos inconsistentes
+- **Módulo / área:** Backend / API · Conexiones simultáneas · Integración · prioridad Alta
+- **Responsable:** Porfirio Ramírez
+- **Pasos:** 8 POST /api/mis-intentos/:id/entrega simultáneos.
+- **Datos:** Intento EN_CURSO
+- **Resultado esperado:** Todas 200 con el mismo resultado (entrega idempotente); el intento queda CALIFICADO una vez.
+- **Resultado real:** Coincide con el esperado.
+- **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
+
+### CP-CON-06
+
+**✅ APROBADO** — Guardar respuestas de la misma pregunta a la vez
+
+- **Requisito:** RNF-06 — Concurrencia: varias conexiones simultáneas sin errores ni datos inconsistentes
+- **Módulo / área:** Backend / API · Conexiones simultáneas · Integración · prioridad Media
+- **Responsable:** Porfirio Ramírez
+- **Pasos:** 10 PUT /api/mis-respuestas/:id/opciones simultáneos con opciones distintas.
+- **Datos:** Pregunta de selección única
+- **Resultado esperado:** Todas 200; queda exactamente una opción guardada.
+- **Resultado real:** Coincide con el esperado.
+- **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
+
+### CP-CON-07
+
+**✅ APROBADO** — Crear cursos con el mismo código a la vez
+
+- **Requisito:** RNF-06 — Concurrencia: varias conexiones simultáneas sin errores ni datos inconsistentes
+- **Módulo / área:** Backend / API · Conexiones simultáneas · Integración · prioridad Media
+- **Responsable:** Porfirio Ramírez
+- **Pasos:** 6 POST /api/cursos simultáneos con el mismo código.
+- **Datos:** Administrador demo
+- **Resultado esperado:** Un 201 y cinco 409; una sola fila.
+- **Resultado real:** Coincide con el esperado.
+- **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
+
+### CP-RED-01
+
+**❌ FALLIDO** — Se corta la conexión con PostgreSQL: el backend no se cae
+
+- **Requisito:** RNF-07 — Tolerancia a fallos: pérdida de conexión con la base de datos o de la red del usuario
+- **Módulo / área:** Backend / API · Pérdida de conexión · Integración · prioridad Alta
+- **Responsable:** Porfirio Ramírez
+- **Pasos:** Backend como proceso aparte detrás de un proxy TCP; cortar las conexiones abiertas.
+- **Datos:** Proxy de la prueba
+- **Resultado esperado:** El proceso del backend sigue vivo.
+- **Resultado real:** El proceso termina: «Error: Connection terminated unexpectedly» seguido de la salida de Node. (ver INC-19)
+- **Detalle técnico:** 1 de 1 verificaciones fallaron. El proceso del backend terminó al perder la conexión: hasExecuted: true, _poolUseCount: 3, [Symbol(shapeMode)]: false, [Symbol(kCapture)]: false }}Node.js v22.23.4[el proceso del backend terminó: código 1, señal null]
+- **Incidencias:** INC-19
+- **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
+
+### CP-RED-02
+
+**✅ APROBADO** — Con la base caída la API responde un error controlado
+
+- **Requisito:** RNF-07 — Tolerancia a fallos: pérdida de conexión con la base de datos o de la red del usuario
+- **Módulo / área:** Backend / API · Pérdida de conexión · Integración · prioridad Alta
+- **Responsable:** Porfirio Ramírez
+- **Pasos:** PostgreSQL rechaza conexiones nuevas; GET /api/mis-cursos.
+- **Datos:** Proxy en modo rechazar
+- **Resultado esperado:** 5xx con success=false en menos de 10 s, sin detalles internos.
+- **Resultado real:** Coincide con el esperado.
+- **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
+
+### CP-RED-03
+
+**❌ FALLIDO** — Red colgada: la API no se queda esperando
+
+- **Requisito:** RNF-07 — Tolerancia a fallos: pérdida de conexión con la base de datos o de la red del usuario
+- **Módulo / área:** Backend / API · Pérdida de conexión · Integración · prioridad Alta
+- **Responsable:** Porfirio Ramírez
+- **Pasos:** La red no contesta; POST /api/auth/login.
+- **Datos:** Proxy en modo colgado
+- **Resultado esperado:** Error 5xx en un tiempo razonable (no queda sin respuesta).
+- **Resultado real:** La petición no responde en 15 s. (ver INC-20)
+- **Detalle técnico:** 1 de 1 verificaciones fallaron. la petición quedó colgada 15001 ms sin respuesta
+- **Incidencias:** INC-20
+- **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
+
+### CP-RED-04
+
+**❌ FALLIDO** — Al volver la conexión el backend se recupera solo
+
+- **Requisito:** RNF-07 — Tolerancia a fallos: pérdida de conexión con la base de datos o de la red del usuario
+- **Módulo / área:** Backend / API · Pérdida de conexión · Integración · prioridad Alta
+- **Responsable:** Porfirio Ramírez
+- **Pasos:** Corte breve y nuevas peticiones.
+- **Datos:** Proxy
+- **Resultado esperado:** 200 sin reiniciar el proceso.
+- **Resultado real:** El proceso termina: «Error: Connection terminated unexpectedly» seguido de la salida de Node. (ver INC-19)
+- **Detalle técnico:** 1 de 1 verificaciones fallaron. hubo que reiniciar el backend: hasExecuted: true, _poolUseCount: 1, [Symbol(shapeMode)]: false, [Symbol(kCapture)]: false }}Node.js v22.23.4[el proceso del backend terminó: código 1, señal null]
+- **Incidencias:** INC-19
+- **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
+
+### CP-USR-01
+
+**⛔ BLOQUEADO** — El administrador lista y consulta usuarios
+
+- **Requisito:** RF-03 — Gestión de usuarios
+- **Módulo / área:** Backend / API · Gestión de usuarios (INC-09) · Integración · prioridad Alta
+- **Responsable:** Porfirio Ramírez
+- **Pasos:** GET /api/admin/usuarios, filtros y GET /:id.
+- **Datos:** Administrador demo
+- **Resultado esperado:** 200 con rolesActivos y sin password_hash.
+- **Resultado real:** BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)
+- **Incidencias:** INC-09
+- **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
+
+### CP-USR-02
+
+**⛔ BLOQUEADO** — Acceso de no administrador
+
+- **Requisito:** RF-02 — Roles y permisos (estudiante, docente, administrador)
+- **Módulo / área:** Backend / API · Gestión de usuarios (INC-09) · Integración · prioridad Alta
+- **Responsable:** Porfirio Ramírez
+- **Pasos:** Estudiante y docente llaman a listar, crear y cambiar estado; sin token.
+- **Datos:** Cuentas demo
+- **Resultado esperado:** 403 para estudiante y docente; 401 sin token.
+- **Resultado real:** BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)
+- **Incidencias:** INC-09
+- **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
+
+### CP-USR-03
+
+**⛔ BLOQUEADO** — Crear usuario: validaciones y campos prohibidos
+
+- **Requisito:** RNF-02 — Validación de datos y manejo de errores
+- **Módulo / área:** Backend / API · Gestión de usuarios (INC-09) · Integración · prioridad Alta
+- **Responsable:** Porfirio Ramírez
+- **Pasos:** POST /api/admin/usuarios válido, duplicado y con datos inválidos o campos extra.
+- **Datos:** password_hash, asignado_por, rol inexistente
+- **Resultado esperado:** 201 y login posible; duplicado 409; inválidos 400.
+- **Resultado real:** BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)
+- **Incidencias:** INC-09
+- **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
+
+### CP-USR-04
+
+**⛔ BLOQUEADO** — Editar datos básicos del usuario
+
+- **Requisito:** RF-03 — Gestión de usuarios
+- **Módulo / área:** Backend / API · Gestión de usuarios (INC-09) · Integración · prioridad Media
+- **Responsable:** Porfirio Ramírez
+- **Pasos:** PATCH /api/admin/usuarios/:id.
+- **Datos:** Usuario nuevo
+- **Resultado esperado:** 200 y cambio guardado; campos de estado 400; usuario inexistente 404.
+- **Resultado real:** BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)
+- **Incidencias:** INC-09
+- **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
+
+### CP-USR-05
+
+**⛔ BLOQUEADO** — Cuenta inactiva: su JWT deja de servir
+
+- **Requisito:** RNF-01 — Seguridad (tokens, contraseñas, límites, datos sensibles)
+- **Módulo / área:** Backend / API · Gestión de usuarios (INC-09) · Integración · prioridad Alta
+- **Responsable:** Porfirio Ramírez
+- **Pasos:** Login, baja lógica (PATCH estado false) y uso del token anterior; reactivar.
+- **Datos:** Estudiante nuevo
+- **Resultado esperado:** Token anterior 401, login rechazado, roles conservados; al reactivar entra.
+- **Resultado real:** BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)
+- **Incidencias:** INC-09
+- **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
+
+### CP-USR-06
+
+**⛔ BLOQUEADO** — Último administrador
+
+- **Requisito:** RNF-04 — Integridad y reglas de la base de datos
+- **Módulo / área:** Backend / API · Gestión de usuarios (INC-09) · Integración · prioridad Alta
+- **Responsable:** Porfirio Ramírez
+- **Pasos:** El administrador intenta desactivarse; dos administradores se desactivan mutuamente a la vez.
+- **Datos:** Administrador demo y uno nuevo
+- **Resultado esperado:** 403 a sí mismo; nunca ganan las dos bajas; queda al menos un administrador.
+- **Resultado real:** BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)
+- **Incidencias:** INC-09
+- **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
+
+### CP-USR-07
+
+**⛔ BLOQUEADO** — Roles compatibles
+
+- **Requisito:** RF-02 — Roles y permisos (estudiante, docente, administrador)
+- **Módulo / área:** Backend / API · Gestión de usuarios (INC-09) · Integración · prioridad Alta
+- **Responsable:** Porfirio Ramírez
+- **Pasos:** Asignar ADMINISTRADOR y luego DOCENTE a un estudiante.
+- **Datos:** Estudiante nuevo
+- **Resultado esperado:** ADMINISTRADOR+ESTUDIANTE permitido; DOCENTE 409; rol repetido idempotente; rol inexistente 400.
+- **Resultado real:** BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)
+- **Incidencias:** INC-09
+- **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
+
+### CP-USR-08
+
+**⛔ BLOQUEADO** — Cambio académico con intento abierto
+
+- **Requisito:** RF-03 — Gestión de usuarios
+- **Módulo / área:** Backend / API · Gestión de usuarios (INC-09) · Integración · prioridad Alta
+- **Responsable:** Porfirio Ramírez
+- **Pasos:** Estudiante con intento EN_CURSO; PUT /rol-academico DOCENTE; entregar y repetir.
+- **Datos:** Estudiante nuevo en DEMO-SQL-007
+- **Resultado esperado:** 409 con intento abierto; 200 después; su JWT anterior ya no abre rutas de estudiante; la nota se conserva.
+- **Resultado real:** BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)
+- **Incidencias:** INC-09
+- **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
+
+### CP-USR-09
+
+**⛔ BLOQUEADO** — Revocación docente
+
+- **Requisito:** RNF-01 — Seguridad (tokens, contraseñas, límites, datos sensibles)
+- **Módulo / área:** Backend / API · Gestión de usuarios (INC-09) · Integración · prioridad Alta
+- **Responsable:** Porfirio Ramírez
+- **Pasos:** Docente editor de un curso; DELETE /roles/DOCENTE; usar su token anterior.
+- **Datos:** Docente nuevo
+- **Resultado esperado:** curso_editores inactivo; el token anterior no lista ni edita contenido (401/403).
+- **Resultado real:** BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)
+- **Incidencias:** INC-09
+- **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
+
+### CP-USR-10
+
+**⛔ BLOQUEADO** — JWT emitido antes de retirar ADMINISTRADOR
+
+- **Requisito:** RNF-01 — Seguridad (tokens, contraseñas, límites, datos sensibles)
+- **Módulo / área:** Backend / API · Gestión de usuarios (INC-09) · Integración · prioridad Alta
+- **Responsable:** Porfirio Ramírez
+- **Pasos:** Login con rol ADMINISTRADOR; otro administrador le retira el rol; reutilizar el token.
+- **Datos:** Usuario ADMINISTRADOR+ESTUDIANTE
+- **Resultado esperado:** 403 en usuarios y cursos; conserva el acceso de estudiante.
+- **Resultado real:** BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)
+- **Incidencias:** INC-09
+- **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
+
+### CP-USR-11
+
+**⛔ BLOQUEADO** — Cuenta sin roles activos
+
+- **Requisito:** RNF-01 — Seguridad (tokens, contraseñas, límites, datos sensibles)
+- **Módulo / área:** Backend / API · Gestión de usuarios (INC-09) · Integración · prioridad Media
+- **Responsable:** Porfirio Ramírez
+- **Pasos:** Quitar el único rol y usar el token anterior.
+- **Datos:** Estudiante nuevo
+- **Resultado esperado:** 401 y no puede iniciar sesión.
+- **Resultado real:** BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)
+- **Incidencias:** INC-09
+- **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
+
+### CP-USR-12
+
+**⛔ BLOQUEADO** — Registro con registrar_estudiante, también con el cierre 002
+
+- **Requisito:** RF-01 — Autenticación: registro, inicio y cierre de sesión
+- **Módulo / área:** Backend / API · Gestión de usuarios (INC-09) · Integración · prioridad Alta
+- **Responsable:** Porfirio Ramírez
+- **Pasos:** Registro público; aplicar security/002 con confirmación y pruebas_cierre_registro_011.sql; registrar de nuevo; restaurar fase A.
+- **Datos:** Correos nuevos
+- **Resultado esperado:** Rol ESTUDIANTE siempre; con el cierre aplicado el registro y el login siguen funcionando.
+- **Resultado real:** BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)
+- **Incidencias:** INC-09
+- **Evidencia:** [03_integracion.log](../evidencias/logs/03_integracion.log)
+
+### CP-UI-21
+
+**✅ APROBADO** — La pantalla muestra la actividad sugerida y permite practicarla
+
+- **Requisito:** RF-07 — Motor adaptativo: recomendaciones según desempeño
+- **Módulo / área:** Frontend · Actividad sugerida · Funcional (E2E) · prioridad Alta
+- **Responsable:** Yuleidy De Los Santos
+- **Pasos:** Contenido → SQL JOIN (demo dificultad) → Referencia → entregar → Ver recomendación → Practicar esta actividad.
+- **Datos:** Estudiante demo, DEMO-DIFICULTAD-009
+- **Resultado esperado:** Caja «Actividad sugerida» con la actividad BAJA; el botón inicia esa actividad (201).
+- **Resultado real:** Coincide con el esperado.
+- **Evidencia:** [CP-UI-21a_actividad_sugerida.png](../evidencias/capturas/CP-UI-21a_actividad_sugerida.png) · [CP-UI-21b_practicando_sugerida.png](../evidencias/capturas/CP-UI-21b_practicando_sugerida.png) · [04_e2e.log](../evidencias/logs/04_e2e.log)
+
+### CP-UI-22
+
+**✅ APROBADO** — Sin internet a mitad del intento
+
+- **Requisito:** RNF-07 — Tolerancia a fallos: pérdida de conexión con la base de datos o de la red del usuario
+- **Módulo / área:** Frontend · Pérdida de conexión · Funcional (E2E) · prioridad Alta
+- **Responsable:** Yuleidy De Los Santos
+- **Pasos:** Iniciar actividad, cortar la red del navegador, marcar una opción, restablecer la red, marcar de nuevo y entregar.
+- **Datos:** Estudiante demo
+- **Resultado esperado:** Aviso de conexión, nada guardado sin red; al volver la conexión se guarda y se entrega.
+- **Resultado real:** Coincide con el esperado.
+- **Incidencias:** INC-21
+- **Evidencia:** [CP-UI-22a_sin_conexion.png](../evidencias/capturas/CP-UI-22a_sin_conexion.png) · [CP-UI-22b_conexion_recuperada.png](../evidencias/capturas/CP-UI-22b_conexion_recuperada.png) · [04_e2e.log](../evidencias/logs/04_e2e.log)
+
+### CP-INS-01
+
+**✅ APROBADO** — Instalación completa desde una copia limpia
+
+- **Requisito:** RNF-08 — Instalación reproducible desde cero
+- **Módulo / área:** Instalación · Instalación desde cero · Instalación · prioridad Alta
+- **Responsable:** Pablo Gutiérrez (QA) con todo el equipo
+- **Pasos:** git clone → npm ci (backend y frontend) → venv + pip → pruebas del motor → base nueva → backend → salud, login, cursos y recomendación.
+- **Datos:** Copia limpia del commit actual
+- **Resultado esperado:** Todo con código 0; login 200 y recomendación increase_difficulty con el Python del entorno nuevo.
+- **Resultado real:** Coincide con el esperado.
+- **Evidencia:** —
+
+### CP-INS-03
+
+**✅ APROBADO** — El frontend de la copia limpia compila para producción
+
+- **Requisito:** RNF-08 — Instalación reproducible desde cero
+- **Módulo / área:** Instalación · Instalación desde cero · Instalación · prioridad Media
+- **Responsable:** Pablo Gutiérrez (QA) con todo el equipo
+- **Pasos:** npm run build en frontend.
+- **Datos:** Copia limpia
+- **Resultado esperado:** Compila sin errores y genera dist/index.html.
+- **Resultado real:** Coincide con el esperado.
+- **Evidencia:** —

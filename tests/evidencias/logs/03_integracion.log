@@ -1,116 +1,242 @@
 ▶ Pruebas SQL existentes del repositorio
-  ✔ CP-BD-01 regresión de la migración 003 (87.19104ms)
-  ✔ CP-BD-02 pruebas de la migración 004 (inscripción) (47.524294ms)
-  ✔ CP-BD-03 restricciones de integridad: 5 rechazos esperados (40.881099ms)
-  ✔ CP-BD-04 orden de módulos y temas: 4 rechazos esperados (56.780859ms)
-  ✔ CP-BD-06 CRUD de cursos (005) (75.971331ms)
-  ✔ CP-BD-07 CRUD de módulos y temas (006) (82.445402ms)
-  ✔ CP-BD-08 lectura de contenido del estudiante (007) (124.614828ms)
-  ✔ CP-BD-09 consultas de integración y motor (008) (54.140689ms)
-  ✔ CP-BD-10 seed DEMO-SQL-007 (50.697275ms)
-  ✔ CP-BD-11 dificultad y candidatas de actividades (009) (94.154545ms)
-  ✔ CP-BD-12 seed de dificultad 009 (46.498492ms)
-  ✔ CP-BD-13 selección de actividad por dificultad (pruebas_seleccion_009.cjs) (117.300723ms)
-  ✔ CP-BD-05 permisos del rol plataforma_backend (38.31611ms)
-✔ Pruebas SQL existentes del repositorio (918.232308ms)
+  ✔ CP-BD-01 regresión de la migración 003 (84.093261ms)
+  ✔ CP-BD-02 pruebas de la migración 004 (inscripción) (59.29346ms)
+  ✔ CP-BD-03 restricciones de integridad: 5 rechazos esperados (52.721861ms)
+  ✔ CP-BD-04 orden de módulos y temas: 4 rechazos esperados (42.508488ms)
+  ✔ CP-BD-06 CRUD de cursos (005) (59.755359ms)
+  ✔ CP-BD-07 CRUD de módulos y temas (006) (78.770376ms)
+  ✔ CP-BD-08 lectura de contenido del estudiante (007) (130.203771ms)
+  ✔ CP-BD-09 consultas de integración y motor (008) (58.504247ms)
+  ✔ CP-BD-10 seed DEMO-SQL-007 (56.214495ms)
+  ✔ CP-BD-11 dificultad y candidatas de actividades (009) (81.483561ms)
+  ✔ CP-BD-12 seed de dificultad 009 (61.728737ms)
+  ✔ CP-BD-13 selección de actividad por dificultad (pruebas_seleccion_009.cjs) (121.919061ms)
+  ✔ CP-BD-05 permisos del rol plataforma_backend (44.99956ms)
+✔ Pruebas SQL existentes del repositorio (933.653287ms)
+▶ Migraciones 010 y 011 en la base de QA
+  ✔ CP-BD-14 gestión de actividades y cuestionarios (010) (132.899655ms)
+  ✔ CP-BD-15 usuarios y roles (011) (84.544984ms)
+  ✔ CP-BD-16 seed DEMO-CUESTIONARIOS-010 (docente autorizado y lectura del estudiante) (54.65058ms)
+  ✔ CP-BD-17 inventario después de 001–011: tablas, funciones, triggers, vista y tipo (44.740697ms)
+  ✔ CP-BD-18 el cierre del registro directo (security/002) no se aplica sin confirmación (123.646203ms)
+✔ Migraciones 010 y 011 en la base de QA (440.819985ms)
+▶ Concurrencia 010 y 011 en bases aisladas (scripts del equipo)
+  ✔ CP-BD-19 concurrencia 010: edición simultánea de cuestionarios (686.905774ms)
+  ✔ CP-BD-20 concurrencia 011: último administrador y roles simultáneos (656.751186ms)
+✔ Concurrencia 010 y 011 en bases aisladas (scripts del equipo) (1343.879228ms)
+▶ Instalación de la base de datos desde cero
+  ✔ CP-INS-02 instalador oficial 001–011 en una base vacía y rechazo de una base con datos (521.0679ms)
+✔ Instalación de la base de datos desde cero (521.219418ms)
+◇ injected env (0) from .env
+▶ Conexiones simultáneas
+  ✔ CP-CON-01 60 lecturas simultáneas de los tres roles responden bien (2241.689278ms)
+  ✔ CP-CON-02 15 recomendaciones simultáneas (15 procesos del motor) dan el mismo resultado (2548.015969ms)
+  ✔ CP-CON-03 registros simultáneos: con el mismo correo solo uno se crea (792.060146ms)
+[P0001] Ya existe un intento EN_CURSO para esta actividad.
+[P0001] Ya existe un intento EN_CURSO para esta actividad.
+[P0001] Ya existe un intento EN_CURSO para esta actividad.
+[P0001] Ya existe un intento EN_CURSO para esta actividad.
+[P0001] Ya existe un intento EN_CURSO para esta actividad.
+  ✔ CP-CON-04 iniciar el mismo intento a la vez deja un solo intento abierto (172.427157ms)
+  ✔ CP-CON-05 entregar el mismo intento 8 veces a la vez: se califica una sola vez (40.025501ms)
+  ✔ CP-CON-06 guardar respuestas a la misma pregunta a la vez deja una selección coherente (53.067381ms)
+  ✔ CP-CON-07 crear cursos con el mismo código a la vez: solo uno se crea (20.468585ms)
+✔ Conexiones simultáneas (5869.543545ms)
 ◇ injected env (0) from .env
 ▶ CRUD de cursos (administrador)
-  ✔ CP-CUR-01 crear curso y guardarlo en PostgreSQL (29.694399ms)
-  ✔ CP-CUR-02 listar, filtrar y consultar cursos (26.551896ms)
-  ✔ CP-CUR-03 actualizar curso y persistir el cambio (7.471047ms)
-  ✔ CP-CUR-04 archivar curso (baja lógica) y bloquear cambios posteriores (27.285062ms)
-  ✔ CP-CUR-05 código de curso duplicado (14.251193ms)
-  ✔ CP-CUR-06 datos inválidos e ids inexistentes (33.779572ms)
-✔ CRUD de cursos (administrador) (281.223227ms)
+  ✔ CP-CUR-01 crear curso y guardarlo en PostgreSQL (28.930877ms)
+  ✔ CP-CUR-02 listar, filtrar y consultar cursos (12.633076ms)
+  ✔ CP-CUR-03 actualizar curso y persistir el cambio (5.282898ms)
+  ✔ CP-CUR-04 archivar curso (baja lógica) y bloquear cambios posteriores (23.956775ms)
+  ✔ CP-CUR-05 código de curso duplicado (12.965472ms)
+  ✔ CP-CUR-06 datos inválidos e ids inexistentes (32.605154ms)
+✔ CRUD de cursos (administrador) (261.554586ms)
 ▶ CRUD de módulos y temas (docente del curso DEMO-006)
-  ✔ CP-MT-01 crear módulo (BORRADOR por defecto) y guardarlo (16.428904ms)
-  ✔ CP-MT-02 listar y actualizar módulo (13.673698ms)
-  ✔ CP-MT-03 orden de módulo duplicado en el mismo curso (5.178875ms)
-  ✔ CP-MT-04 crear, listar, actualizar y publicar tema (29.911823ms)
-  ✔ CP-MT-05 cambiar estado del módulo (14.593096ms)
-  ✔ CP-MT-06 reglas de eliminación de temas y módulos (25.02265ms)
-  ✔ CP-MT-07 datos inválidos e ids inexistentes en módulos y temas (40.138527ms)
-  ✔ CP-MT-08 el estudiante solo ve módulos y temas publicados (108.75351ms)
-✔ CRUD de módulos y temas (docente del curso DEMO-006) (345.682488ms)
+  ✔ CP-MT-01 crear módulo (BORRADOR por defecto) y guardarlo (18.97465ms)
+  ✔ CP-MT-02 listar y actualizar módulo (12.117741ms)
+  ✔ CP-MT-03 orden de módulo duplicado en el mismo curso (4.199934ms)
+  ✔ CP-MT-04 crear, listar, actualizar y publicar tema (30.841468ms)
+  ✔ CP-MT-05 cambiar estado del módulo (13.864794ms)
+  ✔ CP-MT-06 reglas de eliminación de temas y módulos (32.892566ms)
+  ✔ CP-MT-07 datos inválidos e ids inexistentes en módulos y temas (51.536631ms)
+  ✔ CP-MT-08 el estudiante solo ve módulos y temas publicados (139.388928ms)
+✔ CRUD de módulos y temas (docente del curso DEMO-006) (383.839457ms)
+◇ injected env (0) from .env
+▶ Escenarios de rendimiento bajo, medio y alto (intentos reales)
+  ✔ CP-ESC-01 rendimiento bajo: 0 % → reforzar y sugerir una actividad BAJA (557.31873ms)
+  ✔ CP-ESC-02 rendimiento medio: 50 % y 100 % (promedio 75) → mantener y sugerir otra MEDIA (544.626023ms)
+  ✔ CP-ESC-03 rendimiento alto: 100 % al primer intento → subir y sugerir una actividad ALTA (498.845887ms)
+✔ Escenarios de rendimiento bajo, medio y alto (intentos reales) (1627.292984ms)
+▶ Actividad sugerida por dificultad
+  ✔ CP-DIF-01 datos del seed 009: el estudiante demo (0 % en la referencia) recibe la actividad BAJA (323.879719ms)
+  ✔ CP-DIF-02 la actividad sugerida se puede iniciar con la ruta normal de intentos (514.813803ms)
+  ✔ CP-DIF-03 la sugerencia se recalcula con cada intento nuevo (774.036138ms)
+  ✔ CP-DIF-04 sin actividades clasificadas la recomendación sigue funcionando (actividadSugerida null) (296.646088ms)
+  ✔ CP-DIF-05 un estudiante no recibe sugerencias de la inscripción de otro (376.109154ms)
+✔ Actividad sugerida por dificultad (2286.717542ms)
 ◇ injected env (0) from .env
 ▶ Tres escenarios adaptativos por la API
-  ✔ CP-ADP-01 escenario SQL JOIN → reinforce_topic (622.395648ms)
-  ✔ CP-ADP-02 escenario SQL WHERE → maintain_difficulty (665.146033ms)
-  ✔ CP-ADP-03 escenario SQL SELECT → increase_difficulty (566.531703ms)
-  ✔ CP-ADP-04 la evidencia de la recomendación coincide con PostgreSQL (860.680924ms)
-  ✔ CP-ADP-05 el Dashboard (progreso) recomienda reforzar el tema más débil (316.522983ms)
-  ✔ CP-ADP-06 un intento nuevo cambia los datos que analiza el motor (550.974686ms)
-✔ Tres escenarios adaptativos por la API (3744.508279ms)
+  ✔ CP-ADP-01 escenario SQL JOIN → reinforce_topic (519.777536ms)
+  ✔ CP-ADP-02 escenario SQL WHERE → maintain_difficulty (597.840449ms)
+  ✔ CP-ADP-03 escenario SQL SELECT → increase_difficulty (601.168382ms)
+  ✔ CP-ADP-04 la evidencia de la recomendación coincide con PostgreSQL (749.146493ms)
+  ✔ CP-ADP-05 el Dashboard (progreso) recomienda reforzar el tema más débil (381.243946ms)
+  ✔ CP-ADP-06 un intento nuevo cambia los datos que analiza el motor (604.030335ms)
+✔ Tres escenarios adaptativos por la API (3618.516137ms)
 ▶ Casos límite del motor por la API
-  ✔ CP-ADP-07 estudiante sin intentos (242.140886ms)
-  ✔ CP-ADP-08 datos inválidos en las rutas del motor (159.893884ms)
-  ✔ CP-ADP-09 errores del motor: Python ausente o motor que falla → 502 (341.298724ms)
-✔ Casos límite del motor por la API (743.899207ms)
+  ✔ CP-ADP-07 estudiante sin intentos (245.957391ms)
+  ✔ CP-ADP-08 datos inválidos en las rutas del motor (162.111207ms)
+  ✔ CP-ADP-09 errores del motor: Python ausente o motor que falla → 502 (490.453736ms)
+✔ Casos límite del motor por la API (898.979953ms)
+▶ Pérdida de conexión con la base de datos
+  ✖ CP-RED-01 se corta la conexión con PostgreSQL: el backend no se cae (1679.858427ms)
+  ✔ CP-RED-02 con la base caída la API responde un error controlado y rápido (11412.534845ms)
+  ✖ CP-RED-03 red colgada (sin respuesta de la base): la API no se queda esperando (26081.75968ms)
+  ✖ CP-RED-04 al volver la conexión el backend se recupera sin reiniciarlo (584.894381ms)
+✖ Pérdida de conexión con la base de datos (40067.513754ms)
 ◇ injected env (0) from .env
 ▶ Autenticación, roles y permisos
-  ✔ CP-ROL-01 cada cuenta demo inicia sesión con su rol (275.577787ms)
-  ✔ CP-ROL-02 matriz de permisos por rol en las rutas protegidas (40.161262ms)
-  ✔ CP-ROL-03 acceso a datos de un estudiante según el rol (182.743751ms)
-  ✔ CP-ROL-04 el docente solo edita el contenido de sus cursos (16.350505ms)
-  ✔ CP-ROL-05 usuario con varios roles recibe el de mayor jerarquía (218.788824ms)
-  ✔ CP-SEG-01 límite de 10 intentos de login por IP cada 15 minutos (20.110537ms)
-  ✔ CP-SEG-02 las respuestas no exponen datos sensibles (83.67077ms)
-✔ Autenticación, roles y permisos (839.160227ms)
+  ✔ CP-ROL-01 cada cuenta demo inicia sesión con su rol (310.036539ms)
+  ✔ CP-ROL-02 matriz de permisos por rol en las rutas protegidas (48.558152ms)
+  ✔ CP-ROL-03 acceso a datos de un estudiante según el rol (218.412879ms)
+  ✔ CP-ROL-04 el docente solo edita el contenido de sus cursos (18.20417ms)
+  ✔ CP-ROL-05 usuario con varios roles recibe el de mayor jerarquía (377.116067ms)
+  ✔ CP-SEG-01 límite de 10 intentos de login por IP cada 15 minutos (30.525317ms)
+  ✔ CP-SEG-02 las respuestas no exponen datos sensibles (101.945328ms)
+✔ Autenticación, roles y permisos (1106.448816ms)
+◇ injected env (0) from .env
+▶ INC-09 — administración de usuarios (API)
+  ﹣ CP-USR-01 el administrador lista y consulta usuarios sin exponer contraseñas (0.556245ms) # BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)
+  ﹣ CP-USR-02 acceso de no administrador: estudiante y docente reciben 403, sin token 401 (0.078404ms) # BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)
+  ﹣ CP-USR-03 crear usuario: validaciones, correo duplicado y campos prohibidos (0.049475ms) # BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)
+  ﹣ CP-USR-04 editar datos básicos del usuario (0.046848ms) # BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)
+  ﹣ CP-USR-05 cuenta inactiva: su JWT deja de servir al instante y no puede iniciar sesión (0.039763ms) # BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)
+  ﹣ CP-USR-06 último administrador: no se puede dejar el sistema sin administrador (0.063162ms) # BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)
+  ﹣ CP-USR-07 roles compatibles: ADMINISTRADOR + académico sí, ESTUDIANTE + DOCENTE no (0.043889ms) # BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)
+  ﹣ CP-USR-08 cambio académico con intento abierto: se rechaza hasta entregar el intento (0.062607ms) # BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)
+  ﹣ CP-USR-09 revocación docente: pierde sus cursos y su JWT deja de editar contenido (0.093008ms) # BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)
+  ﹣ CP-USR-10 JWT emitido antes de retirar ADMINISTRADOR: pierde el acceso administrativo (0.152045ms) # BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)
+  ﹣ CP-USR-11 cuenta sin ningún rol activo: su JWT ya no da acceso (0.037786ms) # BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)
+  ﹣ CP-USR-12 registro público con registrar_estudiante, también con el cierre 002 aplicado (0.028569ms) # BLOQUEADO: el backend no tiene /api/admin/usuarios (INC-09 sin integrar en esta rama)
+✔ INC-09 — administración de usuarios (API) (2.11645ms)
 ◇ injected env (0) from .env
 ▶ Login
-  ✔ CP-LOG-01 login con credenciales válidas (145.007342ms)
-  ✔ CP-LOG-02 login sin distinguir mayúsculas y con espacios (75.233613ms)
-  ✔ CP-LOG-03 login con contraseña incorrecta (68.581977ms)
-  ✔ CP-LOG-04 login con correo no registrado (mismo mensaje) (3.565502ms)
-  ✔ CP-LOG-05 login con campos vacíos o ausentes (5.498883ms)
-  ✔ CP-LOG-06 login con JSON mal formado (2.131905ms)
-  ✔ CP-LOG-07 login con tipos de datos incorrectos (6.398051ms)
-  ✔ CP-LOG-08 usuario con hash ficticio del seed → 401 controlado (3.442418ms)
-  ✔ CP-LOG-09 cuenta desactivada no puede entrar ni usar su token (156.785542ms)
-  ✔ CP-LOG-10 /api/auth/me con token válido (86.870284ms)
-  ✔ CP-LOG-11 /me sin token, alterado, con otro secreto o vencido (75.308057ms)
-  ✔ CP-LOG-12 intento de inyección SQL en el login (81.098692ms)
-✔ Login (712.010951ms)
+  ✔ CP-LOG-01 login con credenciales válidas (176.5166ms)
+  ✔ CP-LOG-02 login sin distinguir mayúsculas y con espacios (88.650417ms)
+  ✔ CP-LOG-03 login con contraseña incorrecta (74.060557ms)
+  ✔ CP-LOG-04 login con correo no registrado (mismo mensaje) (5.647122ms)
+  ✔ CP-LOG-05 login con campos vacíos o ausentes (7.863718ms)
+  ✔ CP-LOG-06 login con JSON mal formado (5.167972ms)
+  ✔ CP-LOG-07 login con tipos de datos incorrectos (9.554351ms)
+  ✔ CP-LOG-08 usuario con hash ficticio del seed → 401 controlado (5.950809ms)
+  ✔ CP-LOG-09 cuenta desactivada no puede entrar ni usar su token (177.088268ms)
+  ✔ CP-LOG-10 /api/auth/me con token válido (87.73507ms)
+  ✔ CP-LOG-11 /me sin token, alterado, con otro secreto o vencido (90.953184ms)
+  ✔ CP-LOG-12 intento de inyección SQL en el login (102.205842ms)
+✔ Login (833.41074ms)
 ▶ CRUD de usuarios
-  ✔ CP-CRUD-01 crear (registro) con datos válidos (71.278516ms)
-  ✔ CP-CRUD-02 crear con correo duplicado (otra capitalización) (74.027935ms)
-  ✔ CP-CRUD-03 crear con datos inválidos (6.88021ms)
-  ✔ CP-CRUD-04 el registro ignora un rol enviado por el cliente (142.326462ms)
-  ✔ CP-CRUD-05 leer el usuario recién creado (145.617909ms)
-  ﹣ CP-CRUD-06 actualizar usuario / cambiar rol (70.312946ms) # BLOQUEADO: PATCH /api/users/:id/role no está implementado en el backend (404).
-  ﹣ CP-CRUD-07 eliminar / desactivar usuario (70.349416ms) # BLOQUEADO: DELETE /api/users/:id no está implementado en el backend (404).
-  ✔ CP-CRUD-08 consultar estudiantes (resumen y progreso) respetando permisos (606.38065ms)
-  ✔ CP-CRUD-09 flujo académico por HTTP: inscripciones, actividades, intento, respuestas y entrega (142.466798ms)
-✔ CRUD de usuarios (1330.35432ms)
+  ✔ CP-CRUD-01 crear (registro) con datos válidos (85.889482ms)
+  ✔ CP-CRUD-02 crear con correo duplicado (otra capitalización) (93.007983ms)
+  ✔ CP-CRUD-03 crear con datos inválidos (12.591074ms)
+  ✔ CP-CRUD-04 el registro ignora un rol enviado por el cliente (182.611508ms)
+  ✔ CP-CRUD-05 leer el usuario recién creado (152.674151ms)
+  ﹣ CP-CRUD-06 actualizar usuario / cambiar rol (72.011184ms) # BLOQUEADO: POST /api/admin/usuarios/:id/roles no está implementado en el backend (404).
+  ﹣ CP-CRUD-07 eliminar / desactivar usuario (71.481769ms) # BLOQUEADO: PATCH /api/admin/usuarios/:id/estado no está implementado en el backend (404).
+  ✔ CP-CRUD-08 consultar estudiantes (resumen y progreso) respetando permisos (608.095168ms)
+  ✔ CP-CRUD-09 flujo académico por HTTP: inscripciones, actividades, intento, respuestas y entrega (125.567392ms)
+✔ CRUD de usuarios (1404.630472ms)
 ▶ Persistencia
-  ✔ CP-PER-01 el registro se guarda en PostgreSQL de forma segura (80.506199ms)
-  ✔ CP-PER-02 los datos sobreviven a un reinicio del backend (406.156539ms)
-  ✔ CP-PER-03 un registro rechazado no deja datos a medias (8.827803ms)
-  ✔ CP-PER-04 resultados persistidos del seed de integración (2.516367ms)
-✔ Persistencia (498.400234ms)
+  ✔ CP-PER-01 el registro se guarda en PostgreSQL de forma segura (76.585735ms)
+  ✔ CP-PER-02 los datos sobreviven a un reinicio del backend (420.126892ms)
+  ✔ CP-PER-03 un registro rechazado no deja datos a medias (10.753079ms)
+  ✔ CP-PER-04 resultados persistidos del seed de integración (2.592298ms)
+✔ Persistencia (510.514934ms)
 ▶ API general
-  ✔ CP-BE-10 cuerpo demasiado grande devuelve 413 con mensaje en español (3.897069ms)
-  ✔ CP-BE-09 health check y ruta inexistente (2.477179ms)
-  ✔ CP-MOT-11 backend llama al motor: POST /api/students/:id/recommendation (439.386083ms)
-✔ API general (446.002769ms)
+  ✔ CP-BE-10 cuerpo demasiado grande devuelve 413 con mensaje en español (5.582946ms)
+  ✔ CP-BE-09 health check y ruta inexistente (3.643662ms)
+  ✔ CP-MOT-11 backend llama al motor: POST /api/students/:id/recommendation (338.855727ms)
+✔ API general (348.369811ms)
 ▶ Motor por línea de comandos
-  ✔ CP-MOT-09 --stdin escenario bajo devuelve JSON legible por Node (256.771818ms)
-  ✔ CP-MOT-09 --stdin escenario medio devuelve JSON legible por Node (255.302194ms)
-  ✔ CP-MOT-09 --stdin escenario alto devuelve JSON legible por Node (247.601004ms)
-  ✔ CP-MOT-10 main.py en modo local se ejecuta sin errores críticos (258.645101ms)
-  ✔ CP-VAL-12 CLI con JSON mal formado (246.873398ms)
-  ✔ CP-VAL-13 CLI con interacciones vacías (259.193054ms)
-  ✔ CP-VAL-14 CLI con raíz JSON que no es objeto: [] (239.183631ms)
-  ✔ CP-VAL-14 CLI con raíz JSON que no es objeto: "texto" (236.125819ms)
-  ✔ CP-VAL-14 CLI con raíz JSON que no es objeto: 5 (223.387842ms)
-  ✔ CP-VAL-14 CLI con raíz JSON que no es objeto: null (226.824925ms)
-  ✔ CP-VAL-15 CLI con Infinity en la entrada no rompe el JSON de salida (230.45662ms)
-✔ Motor por línea de comandos (2682.212051ms)
-ℹ tests 82
-ℹ suites 11
-ℹ pass 80
-ℹ fail 0
+  ✔ CP-MOT-09 --stdin escenario bajo devuelve JSON legible por Node (277.378216ms)
+  ✔ CP-MOT-09 --stdin escenario medio devuelve JSON legible por Node (302.88386ms)
+  ✔ CP-MOT-09 --stdin escenario alto devuelve JSON legible por Node (330.51945ms)
+  ✔ CP-MOT-10 main.py en modo local se ejecuta sin errores críticos (344.754931ms)
+  ✔ CP-VAL-12 CLI con JSON mal formado (297.868327ms)
+  ✔ CP-VAL-13 CLI con interacciones vacías (273.029126ms)
+  ✔ CP-VAL-14 CLI con raíz JSON que no es objeto: [] (256.452761ms)
+  ✔ CP-VAL-14 CLI con raíz JSON que no es objeto: "texto" (229.046214ms)
+  ✔ CP-VAL-14 CLI con raíz JSON que no es objeto: 5 (227.966864ms)
+  ✔ CP-VAL-14 CLI con raíz JSON que no es objeto: null (254.660588ms)
+  ✔ CP-VAL-15 CLI con Infinity en la entrada no rompe el JSON de salida (278.991006ms)
+✔ Motor por línea de comandos (3075.198124ms)
+ℹ tests 121
+ℹ suites 19
+ℹ pass 104
+ℹ fail 3
 ℹ cancelled 0
-ℹ skipped 2
+ℹ skipped 14
 ℹ todo 0
-ℹ duration_ms 14025.984651
+ℹ duration_ms 68130.408843
+
+✖ failing tests:
+
+test at integration/api_perdida_conexion.test.mjs:115:3
+✖ CP-RED-01 se corta la conexión con PostgreSQL: el backend no se cae (1679.858427ms)
+  AssertionError [ERR_ASSERTION]: El proceso del backend terminó al perder la conexión:
+      hasExecuted: true,
+      _poolUseCount: 3,
+      [Symbol(shapeMode)]: false,
+      [Symbol(kCapture)]: false
+    }
+  }
+  Node.js v22.23.4
+  [el proceso del backend terminó: código 1, señal null]
+      at TestContext.<anonymous> (file:///home/claude/v5/proyecto-grupo4/tests/integration/api_perdida_conexion.test.mjs:121:12)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1442:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at integration/api_perdida_conexion.test.mjs:137:3
+✖ CP-RED-03 red colgada (sin respuesta de la base): la API no se queda esperando (26081.75968ms)
+  AssertionError [ERR_ASSERTION]: la petición quedó colgada 15001 ms sin respuesta
+      at TestContext.<anonymous> (file:///home/claude/v5/proyecto-grupo4/tests/integration/api_perdida_conexion.test.mjs:146:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'SIN_RESPUESTA',
+    expected: 'SIN_RESPUESTA',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at integration/api_perdida_conexion.test.mjs:150:3
+✖ CP-RED-04 al volver la conexión el backend se recupera sin reiniciarlo (584.894381ms)
+  AssertionError [ERR_ASSERTION]: hubo que reiniciar el backend:
+      hasExecuted: true,
+      _poolUseCount: 1,
+      [Symbol(shapeMode)]: false,
+      [Symbol(kCapture)]: false
+    }
+  }
+  Node.js v22.23.4
+  [el proceso del backend terminó: código 1, señal null]
+      at TestContext.<anonymous> (file:///home/claude/v5/proyecto-grupo4/tests/integration/api_perdida_conexion.test.mjs:161:12)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

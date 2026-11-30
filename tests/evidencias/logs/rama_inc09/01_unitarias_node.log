@@ -1,0 +1,78 @@
+◇ injected env (0) from .env
+▶ CP-BE-01 registerDto acepta y rechaza según las reglas
+  ✔ CP-BE-01 acepta datos válidos y aplica trim (1.854632ms)
+  ✔ CP-BE-01 rechaza email mal formado (0.609495ms)
+  ✔ CP-BE-01 rechaza contraseña de 7 caracteres (0.190978ms)
+  ✔ CP-BE-01 rechaza contraseña de 73 caracteres (0.305693ms)
+  ✔ CP-BE-01 rechaza nombre vacío (0.179989ms)
+  ✔ CP-BE-01 rechaza apellido de 51 caracteres (0.154833ms)
+  ✔ CP-BE-01 rechaza nombre numérico (0.184852ms)
+  ✔ CP-BE-01 acepta los límites exactos (8 y 72 caracteres, 50 en nombre) (0.203284ms)
+✔ CP-BE-01 registerDto acepta y rechaza según las reglas (4.462148ms)
+▶ CP-BE-02 loginDto exige email y password
+  ✔ CP-BE-02 rechaza campos vacíos (0.491077ms)
+  ✔ CP-BE-02 rechaza campos ausentes (0.17488ms)
+  ✔ CP-BE-02 rechaza campos email solo con espacios (0.060795ms)
+  ✔ CP-BE-02 rechaza campos password numérico (0.046839ms)
+  ✔ CP-BE-02 acepta credenciales con formato correcto (0.103373ms)
+✔ CP-BE-02 loginDto exige email y password (1.024588ms)
+✔ CP-BE-03 toUserResponse nunca expone campos internos (0.945038ms)
+▶ CP-BE-04 middleware validate
+  ✔ CP-BE-04 cuerpo inválido → AppError 400 con details {campo, mensaje} (0.360817ms)
+  ✔ CP-BE-04 cuerpo válido → next() y req.body limpio (0.090922ms)
+✔ CP-BE-04 middleware validate (0.521943ms)
+▶ CP-BE-05 middleware verifyToken
+  ✔ CP-BE-05 rechaza sin cabecera con 401 (0.259678ms)
+  ✔ CP-BE-05 rechaza esquema Basic con 401 (0.106674ms)
+  ✔ CP-BE-05 rechaza Bearer sin token con 401 (0.058335ms)
+  ✔ CP-BE-05 rechaza token basura con 401 (0.251455ms)
+  ✔ CP-BE-05 rechaza firmado con otro secreto con 401 (0.870251ms)
+  ✔ CP-BE-05 rechaza expirado con 401 (0.310131ms)
+  ✔ CP-BE-05 token válido → req.user con id y rol (0.821388ms)
+  ✔ CP-BE-05 token válido de una cuenta sin acceso actual → 401 (0.35717ms)
+✔ CP-BE-05 middleware verifyToken (3.21236ms)
+▶ CP-BE-06 requireRole y requirePermission
+  ✔ CP-BE-06 requireRole permite el rol indicado y bloquea los demás (0.241569ms)
+  ✔ CP-BE-06 cada permiso respeta config/permissions.js para los 3 roles (0.268784ms)
+  ✔ CP-BE-06 un permiso no definido produce un error de programación (0.127427ms)
+✔ CP-BE-06 requireRole y requirePermission (0.761138ms)
+▶ CP-BE-07 errorHandler traduce cada tipo de error
+  ✔ CP-BE-07 AppError conserva su status, mensaje y details (0.17924ms)
+  ✔ CP-BE-07 JSON inválido → 400 'JSON inválido' (0.069042ms)
+  ✔ CP-BE-07 violación de unicidad de PostgreSQL (23505) → 409 (0.090849ms)
+  ✔ CP-BE-07 error inesperado → 500 sin filtrar el detalle interno (0.072165ms)
+  ✔ CP-BE-07 notFound → 404 JSON (0.070108ms)
+✔ CP-BE-07 errorHandler traduce cada tipo de error (0.566565ms)
+✔ CP-BE-08 OpenAPI documenta exactamente las rutas implementadas (32.357584ms)
+▶ Selector de actividad sugerida por dificultad
+  ✔ CP-SEL-01 cada ajuste del motor apunta al nivel correcto (0.698846ms)
+  ✔ CP-SEL-02 prefiere otra actividad antes que repetir la de referencia (0.249717ms)
+  ✔ CP-SEL-03 sin el nivel exacto elige el más cercano (y el inferior en empate) (0.091643ms)
+  ✔ CP-SEL-04 los niveles no se salen del rango (BAJA no baja, ALTA no sube) (0.086374ms)
+  ✔ CP-SEL-05 entradas inválidas: lista vacía da null y lo desconocido se rechaza (0.383079ms)
+  ✔ CP-SEL-06 no modifica el arreglo recibido (1.070591ms)
+✔ Selector de actividad sugerida por dificultad (3.391653ms)
+▶ CP-FE-01 loginSchema
+  ✔ CP-FE-01 correo vacío → 'Ingresa tu correo.' (2.034044ms)
+  ✔ CP-FE-01 correo mal formado → 'Ingresa un correo válido.' (1.073881ms)
+  ✔ CP-FE-01 contraseña vacía → 'Ingresa tu contraseña.' (0.317806ms)
+  ✔ CP-FE-01 datos válidos se aceptan (0.189008ms)
+✔ CP-FE-01 loginSchema (4.286947ms)
+▶ CP-FE-02 registerSchema
+  ✔ CP-FE-02 contraseñas distintas → 'Las contraseñas no coinciden.' en confirmPassword (0.885692ms)
+  ✔ CP-FE-02 contraseña corta → 'La contraseña debe tener al menos 8 caracteres.' en password (0.143719ms)
+  ✔ CP-FE-02 contraseña de 73 → 'Máximo 72 caracteres.' en password (0.14576ms)
+  ✔ CP-FE-02 nombre de 51 → 'Máximo 50 caracteres.' en nombre (0.161829ms)
+  ✔ CP-FE-02 apellido vacío → 'Ingresa tu apellido.' en apellido (0.224132ms)
+  ✔ CP-FE-02 confirmación vacía → 'Confirma tu contraseña.' en confirmPassword (0.207171ms)
+  ✔ CP-FE-02 datos válidos se aceptan (0.096453ms)
+✔ CP-FE-02 registerSchema (2.131415ms)
+✔ CP-FE-03 frontend y backend aceptan/rechazan los mismos registros (1.866336ms)
+ℹ tests 51
+ℹ suites 9
+ℹ pass 51
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 496.530947

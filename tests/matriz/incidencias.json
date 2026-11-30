@@ -174,25 +174,38 @@
     },
     {
       "id": "INC-09",
-      "titulo": "No hay endpoints para listar, actualizar, cambiar el rol ni eliminar usuarios",
+      "titulo": "Administración de usuarios y roles por la API (listar, editar, estado, roles)",
       "tipo": "Integración pendiente",
       "severidad": "Media",
       "modulo": "Backend / API",
       "responsable": "Porfirio Ramírez",
       "casos": [
         "CP-CRUD-06",
-        "CP-CRUD-07"
+        "CP-CRUD-07",
+        "CP-USR-01",
+        "CP-USR-02",
+        "CP-USR-03",
+        "CP-USR-04",
+        "CP-USR-05",
+        "CP-USR-06",
+        "CP-USR-07",
+        "CP-USR-08",
+        "CP-USR-09",
+        "CP-USR-10",
+        "CP-USR-11",
+        "CP-USR-12"
       ],
-      "estado": "Pendiente de desarrollo",
-      "historial": "Registrada el 10/11/2026. Re-prueba del 16/11/2026: siguen sin existir PATCH /api/users/:id/role, DELETE /api/users/:id ni GET /api/students. Re-prueba del 17/11/2026: sigue igual (backend y motor sin cambios en main). Re-prueba del 24/11/2026: sigue pendiente.",
-      "descripcion": "Existen dtos/user.dto.js (changeRoleDto) y el permiso users:change-role, pero ninguna ruta los usa. El CRUD de usuarios disponible es solo Crear (registro) y Leer (/me).",
-      "pasos": "PATCH /api/users/:id/role y DELETE /api/users/:id",
-      "esperado": "Endpoints protegidos por permiso.",
-      "obtenido": "404 Ruta no encontrada.",
+      "estado": "Corregida en rama (pendiente de merge)",
+      "historial": "Registrada el 10/11/2026. Re-prueba del 16/11/2026: siguen sin existir PATCH /api/users/:id/role, DELETE /api/users/:id ni GET /api/students. Re-prueba del 17/11/2026: sigue igual (backend y motor sin cambios en main). Re-prueba del 24/11/2026: sigue pendiente. 27/11/2026: Jeison entrega la migración 011 (funciones SQL de usuarios y roles; 49 comprobaciones y 5 carreras de concurrencia). Re-prueba del 30/11/2026: en main (24f092b) siguen sin existir las rutas: CP-USR-01..12, CP-CRUD-06 y CP-CRUD-07 quedan BLOQUEADOS. Validación previa al merge de la rama feature/backend-revalidacion-usuarios-011 (commit 32e4b72 de Porfirio, combinada con main sin conflictos): los 12 casos CP-USR (último administrador, cuenta inactiva, no administrador, roles compatibles, cambio académico con intento abierto, revocación docente y JWT anteriores) y CP-CRUD-06/07 APROBADOS. Se marcará Verificada cuando la rama llegue a main y npm test lo confirme.",
+      "descripcion": "Faltaban rutas HTTP para administrar usuarios. La migración 011 ya ofrece las funciones SQL y la rama de Porfirio agrega /api/admin/usuarios (listar, crear, editar, estado, roles y rol académico) y revalida la cuenta y los roles en cada petición (verifyToken consulta la base).",
+      "pasos": "GET/POST/PATCH /api/admin/usuarios, PATCH /:id/estado, POST /:id/roles, DELETE /:id/roles/:rol, PUT /:id/rol-academico.",
+      "esperado": "Rutas protegidas por ADMINISTRADOR, sin password_hash, con las reglas de 011 y con JWT anteriores revalidados.",
+      "obtenido": "En main: 404 Ruta no encontrada. En la rama de Porfirio: todo según lo esperado.",
       "evidencia": [
-        "reportes/REPORTE_DE_PRUEBAS.md#cp-crud-06"
+        "reportes/REPORTE_DE_PRUEBAS.md#cp-usr-01",
+        "reportes/validacion_rama_inc09.md"
       ],
-      "sugerencia": "Crear userRoutes con requirePermission('users:change-role') y validate(changeRoleDto)."
+      "sugerencia": "Revisar y hacer merge del PR de feature/backend-revalidacion-usuarios-011. Después, aplicar security/002 en cada base (CP-USR-12 ya comprobó que el registro funciona con el cierre)."
     },
     {
       "id": "INC-10",
@@ -358,7 +371,7 @@
         "CP-UI-19"
       ],
       "estado": "Verificada",
-      "historial": "Registrada el 16/11/2026. El CRUD del docente sí funciona escribiendo el ID (CP-UI-17 aprobado). Corregida en main (PR #17): selector de cursos administrables para el docente. Re-prueba del 17/11/2026: CP-UI-19 y CP-UI-17 aprobados.",
+      "historial": "Registrada el 16/11/2026. El CRUD del docente sí funciona escribiendo el ID (CP-UI-17 aprobado). Corregida en main (PR #17): selector de cursos administrables para el docente. Re-prueba del 17/11/2026: CP-UI-19 y CP-UI-17 aprobados. Re-prueba del 30/11/2026: CP-UI-19 vuelve a fallar, pero por INC-18 (el menú del docente ya no lleva a /gestion), no por el selector de cursos.",
       "descripcion": "En /gestion el administrador elige el curso de una lista, pero el docente tiene un campo 'ID del curso' y un botón 'Cargar'. El backend ya ofrece GET /api/cursos-administrables con los cursos del docente (DEMO-006). El README de database lo declara pendiente.",
       "pasos": "Iniciar sesión como docente.demo@example.com y abrir Contenido.",
       "esperado": "Selector con los cursos que el docente puede editar.",
@@ -368,6 +381,93 @@
         "evidencias/capturas/CP-UI-17b_modulo_creado.png"
       ],
       "sugerencia": "Usar el mismo <select> del administrador, cargado con GET /api/cursos-administrables, también para el docente."
+    },
+    {
+      "id": "INC-18",
+      "titulo": "Regresión: el docente ve el menú del estudiante y ya no llega a la gestión de contenido",
+      "tipo": "Defecto",
+      "severidad": "Alta",
+      "modulo": "Frontend",
+      "responsable": "Yuleidy De Los Santos",
+      "casos": [
+        "CP-UI-17",
+        "CP-UI-18",
+        "CP-UI-19"
+      ],
+      "estado": "Abierta",
+      "historial": "Registrada el 30/11/2026. Aparece con el commit 640e357 (27/11, pantalla de administración de usuarios), integrado en main con los PR #26 y #30. El 24/11 los tres casos estaban aprobados.",
+      "descripcion": "En AppLayout.tsx se eliminó la rama del rol DOCENTE al agregar el enlace «Usuarios». El docente recibe ahora los enlaces del estudiante (Dashboard, Contenido, Resultados, Progreso) y su «Contenido» lleva a /contenido (vista de estudiante) en lugar de /gestion. Además, App.tsx repite la ruta /cursos dos veces. Atajo mientras se corrige: la tarjeta «Abrir →» del panel docente sí lleva a /gestion.",
+      "pasos": "Iniciar sesión como docente.demo@example.com y mirar el menú superior; pulsar «Contenido».",
+      "esperado": "Menú del docente: Inicio y Contenido (→ /gestion).",
+      "obtenido": "Menú del estudiante: Dashboard, Contenido, Resultados y Progreso; «Contenido» abre /contenido.",
+      "evidencia": [
+        "evidencias/capturas/CP-UI-18_inicio_docente.png"
+      ],
+      "sugerencia": "Restaurar en AppLayout.tsx el caso user?.rol === \"DOCENTE\" con [{ to: \"/\", label: \"Inicio\" }, { to: \"/gestion\", label: \"Contenido\" }] y quitar la ruta /cursos duplicada."
+    },
+    {
+      "id": "INC-19",
+      "titulo": "El backend se cae (termina el proceso) si PostgreSQL corta las conexiones abiertas",
+      "tipo": "Defecto",
+      "severidad": "Alta",
+      "modulo": "Backend / API",
+      "responsable": "Porfirio Ramírez",
+      "casos": [
+        "CP-RED-01",
+        "CP-RED-04"
+      ],
+      "estado": "Corregida en rama (pendiente de merge)",
+      "historial": "Registrada el 30/11/2026. Reproducida en main (24f092b). La rama feature/backend-revalidacion-usuarios-011 agrega pool.on(\"error\") en config/db.js: con ella CP-RED-01 y CP-RED-04 pasan.",
+      "descripcion": "backend/src/config/db.js crea el Pool de pg sin manejador del evento \"error\". Cuando una conexión inactiva se corta (reinicio de PostgreSQL, caída de red, base remota), Node lanza el error sin capturar y el servidor termina con código 1. Todos los usuarios pierden el servicio hasta que alguien lo reinicie.",
+      "pasos": "Con el backend en marcha y alguna petición hecha, cortar las conexiones a PostgreSQL (la prueba usa un proxy TCP; también pasa con pg_terminate_backend o reiniciando el servicio).",
+      "esperado": "El backend sigue vivo, responde un error controlado mientras no hay base y se recupera solo.",
+      "obtenido": "El proceso termina: «Error: Connection terminated unexpectedly» seguido de la salida de Node.",
+      "evidencia": [
+        "evidencias/logs/backend_perdida_conexion.log"
+      ],
+      "sugerencia": "Hacer merge de la rama de Porfirio (pool.on(\"error\", ...))."
+    },
+    {
+      "id": "INC-20",
+      "titulo": "Sin tiempo límite de conexión a la base: con la red colgada las peticiones quedan sin respuesta",
+      "tipo": "Defecto",
+      "severidad": "Media",
+      "modulo": "Backend / API",
+      "responsable": "Porfirio Ramírez",
+      "casos": [
+        "CP-RED-03"
+      ],
+      "estado": "Corregida en rama (pendiente de merge)",
+      "historial": "Registrada el 30/11/2026. En main el login queda más de 15 s sin respuesta. La rama de Porfirio agrega connectionTimeoutMillis (DB_CONNECT_TIMEOUT_MS, 5 s por defecto): con ella responde 500 a los 5 s.",
+      "descripcion": "El Pool de pg no define connectionTimeoutMillis (valor por defecto: esperar para siempre). Si la base remota deja de contestar, cada petición se queda esperando y el usuario ve la pantalla cargando sin fin.",
+      "pasos": "Dejar la red hacia PostgreSQL sin respuesta (proxy en modo colgado) e intentar iniciar sesión.",
+      "esperado": "Error controlado en pocos segundos.",
+      "obtenido": "La petición no responde en 15 s.",
+      "evidencia": [
+        "evidencias/logs/backend_perdida_conexion.log"
+      ],
+      "sugerencia": "Hacer merge de la rama de Porfirio (connectionTimeoutMillis configurable)."
+    },
+    {
+      "id": "INC-21",
+      "titulo": "El aviso de conexión culpa al backend aunque el problema sea el internet del estudiante",
+      "tipo": "Mejora",
+      "severidad": "Baja",
+      "modulo": "Frontend",
+      "responsable": "Yuleidy De Los Santos",
+      "casos": [
+        "CP-UI-22"
+      ],
+      "estado": "Abierta",
+      "historial": "Registrada el 30/11/2026 durante CP-UI-22 (el caso pasa: la aplicación avisa y se recupera).",
+      "descripcion": "Sin internet, al marcar una respuesta aparece «No se pudo conectar con el servidor. Verifica que el backend esté encendido.». Para un estudiante el texto es técnico y lo envía a revisar algo que no controla.",
+      "pasos": "Cortar la red del navegador durante un intento y marcar una opción.",
+      "esperado": "Un mensaje para el usuario final, por ejemplo: «No hay conexión. Revisa tu internet e inténtalo de nuevo; tu respuesta no se guardó.»",
+      "obtenido": "«Verifica que el backend esté encendido.»",
+      "evidencia": [
+        "evidencias/capturas/CP-UI-22a_sin_conexion.png"
+      ],
+      "sugerencia": "En services/http.ts usar navigator.onLine para distinguir «sin internet» de «servidor no disponible»."
     }
   ]
 }

@@ -289,7 +289,7 @@ export function generarReporte({ inicio = null, fin = new Date(), omitidas = [] 
   I.push("| ID | Título | Tipo | Severidad | Responsable | Estado | Casos |", "|---|---|---|---|---|---|---|");
   for (const i of incEstado) I.push(`| [${i.id}](#${anchor(i.id)}) | ${md(i.titulo)} | ${i.tipo} | ${i.severidad} | ${md(i.responsable)} | ${i.estado} | ${i.casos.join(", ")} |`);
   I.push("", "**Tipos:** *Defecto* = el código hace algo distinto de lo esperado. *Integración pendiente* = falta una pieza; sus casos quedan BLOQUEADOS, no fallidos.", "");
-  I.push("**Estados:** Abierta → En progreso → Resuelta (pendiente de verificar) → Verificada (QA repitió el caso y pasó). *Pendiente de desarrollo* = integración aún no construida.", "");
+  I.push("**Estados:** Abierta → En progreso → Resuelta (pendiente de verificar) → Verificada (QA repitió el caso y pasó). *Pendiente de desarrollo* = integración aún no construida. *Corregida en rama (pendiente de merge)* = la corrección existe y QA la validó en su rama, pero todavía no está en main.", "");
   for (const i of incEstado) {
     I.push(`## ${i.id}`, "", `### ${i.titulo}`, "");
     I.push(`| Campo | Valor |`, `|---|---|`);

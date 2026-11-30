@@ -1,6 +1,6 @@
 # Listado de incidencias — Motor de Aprendizaje Adaptativo — Grupo 4
 
-Generado el 24 de noviembre de 2026 a las 1:23 p. m. a partir de `tests/matriz/incidencias.json`. Para cambiar el estado de una incidencia, editar ese JSON y volver a ejecutar `npm test`: la columna "Última verificación" se actualiza sola con el resultado de la re-prueba.
+Generado el 30 de noviembre de 2026 a las 11:33 a. m. a partir de `tests/matriz/incidencias.json`. Para cambiar el estado de una incidencia, editar ese JSON y volver a ejecutar `npm test`: la columna "Última verificación" se actualiza sola con el resultado de la re-prueba.
 
 | ID | Título | Tipo | Severidad | Responsable | Estado | Casos |
 |---|---|---|---|---|---|---|
@@ -12,7 +12,7 @@ Generado el 24 de noviembre de 2026 a las 1:23 p. m. a partir de `tests/matriz/i
 | [INC-06](#inc-06) | Motor: acepta true/false como números (true = 1 %) | Defecto | Baja | Daniel Beltre | Verificada | CP-VAL-10 |
 | [INC-07](#inc-07) | Motor: los conteos con decimales se truncan en silencio | Defecto | Baja | Daniel Beltre | Verificada | CP-VAL-11 |
 | [INC-08](#inc-08) | Dashboard y Progreso en modo real usan endpoints que no existen | Integración pendiente | Alta | Porfirio Ramírez (endpoints) y Yuleidy De Los Santos (pantalla) | Verificada | CP-CRUD-08 |
-| [INC-09](#inc-09) | No hay endpoints para listar, actualizar, cambiar el rol ni eliminar usuarios | Integración pendiente | Media | Porfirio Ramírez | Pendiente de desarrollo | CP-CRUD-06, CP-CRUD-07 |
+| [INC-09](#inc-09) | Administración de usuarios y roles por la API (listar, editar, estado, roles) | Integración pendiente | Media | Porfirio Ramírez | Corregida en rama (pendiente de merge) | CP-CRUD-06, CP-CRUD-07, CP-USR-01, CP-USR-02, CP-USR-03, CP-USR-04, CP-USR-05, CP-USR-06, CP-USR-07, CP-USR-08, CP-USR-09, CP-USR-10, CP-USR-11, CP-USR-12 |
 | [INC-10](#inc-10) | Las operaciones académicas de la base de datos no están expuestas por HTTP | Integración pendiente | Media | Porfirio Ramírez y Jeison Rosario | Verificada | CP-CRUD-09 |
 | [INC-11](#inc-11) | El backend todavía no llama al motor adaptativo (POST /api/adaptive/analyze) | Integración pendiente | Alta | Porfirio Ramírez y Daniel Beltre | Verificada | CP-MOT-11, CP-ADP-01, CP-ADP-02, CP-ADP-03 |
 | [INC-12](#inc-12) | Los ejercicios no envían tiempo, intentos ni errores al backend | Integración pendiente | Media | Yuleidy De Los Santos y Porfirio Ramírez | Verificada | CP-UI-11 |
@@ -21,10 +21,14 @@ Generado el 24 de noviembre de 2026 a las 1:23 p. m. a partir de `tests/matriz/i
 | [INC-15](#inc-15) | El Dashboard se rompe cuando no hay recomendación (estudiante sin intentos o motor caído) | Defecto | Alta | Yuleidy De Los Santos | Verificada | CP-UI-13, CP-UI-20 |
 | [INC-16](#inc-16) | El Dashboard real se marca como 'Datos de ejemplo' y la actividad reciente es simulada | Defecto | Media | Yuleidy De Los Santos | Verificada | CP-UI-09 |
 | [INC-17](#inc-17) | El docente debe escribir el ID numérico del curso para gestionar contenido | Integración pendiente | Media | Yuleidy De Los Santos | Verificada | CP-UI-19 |
+| [INC-18](#inc-18) | Regresión: el docente ve el menú del estudiante y ya no llega a la gestión de contenido | Defecto | Alta | Yuleidy De Los Santos | Abierta | CP-UI-17, CP-UI-18, CP-UI-19 |
+| [INC-19](#inc-19) | El backend se cae (termina el proceso) si PostgreSQL corta las conexiones abiertas | Defecto | Alta | Porfirio Ramírez | Corregida en rama (pendiente de merge) | CP-RED-01, CP-RED-04 |
+| [INC-20](#inc-20) | Sin tiempo límite de conexión a la base: con la red colgada las peticiones quedan sin respuesta | Defecto | Media | Porfirio Ramírez | Corregida en rama (pendiente de merge) | CP-RED-03 |
+| [INC-21](#inc-21) | El aviso de conexión culpa al backend aunque el problema sea el internet del estudiante | Mejora | Baja | Yuleidy De Los Santos | Abierta | CP-UI-22 |
 
 **Tipos:** *Defecto* = el código hace algo distinto de lo esperado. *Integración pendiente* = falta una pieza; sus casos quedan BLOQUEADOS, no fallidos.
 
-**Estados:** Abierta → En progreso → Resuelta (pendiente de verificar) → Verificada (QA repitió el caso y pasó). *Pendiente de desarrollo* = integración aún no construida.
+**Estados:** Abierta → En progreso → Resuelta (pendiente de verificar) → Verificada (QA repitió el caso y pasó). *Pendiente de desarrollo* = integración aún no construida. *Corregida en rama (pendiente de merge)* = la corrección existe y QA la validó en su rama, pero todavía no está en main.
 
 ## INC-01
 
@@ -252,7 +256,7 @@ Generado el 24 de noviembre de 2026 a las 1:23 p. m. a partir de `tests/matriz/i
 
 ## INC-09
 
-### No hay endpoints para listar, actualizar, cambiar el rol ni eliminar usuarios
+### Administración de usuarios y roles por la API (listar, editar, estado, roles)
 
 | Campo | Valor |
 |---|---|
@@ -260,23 +264,23 @@ Generado el 24 de noviembre de 2026 a las 1:23 p. m. a partir de `tests/matriz/i
 | Severidad | Media |
 | Módulo | Backend / API |
 | Responsable | Porfirio Ramírez |
-| Estado de resolución | **Pendiente de desarrollo** |
-| Casos asociados | CP-CRUD-06, CP-CRUD-07 |
-| Última verificación | CP-CRUD-06: BLOQUEADO, CP-CRUD-07: BLOQUEADO |
+| Estado de resolución | **Corregida en rama (pendiente de merge)** |
+| Casos asociados | CP-CRUD-06, CP-CRUD-07, CP-USR-01, CP-USR-02, CP-USR-03, CP-USR-04, CP-USR-05, CP-USR-06, CP-USR-07, CP-USR-08, CP-USR-09, CP-USR-10, CP-USR-11, CP-USR-12 |
+| Última verificación | CP-CRUD-06: BLOQUEADO, CP-CRUD-07: BLOQUEADO, CP-USR-01: BLOQUEADO, CP-USR-02: BLOQUEADO, CP-USR-03: BLOQUEADO, CP-USR-04: BLOQUEADO, CP-USR-05: BLOQUEADO, CP-USR-06: BLOQUEADO, CP-USR-07: BLOQUEADO, CP-USR-08: BLOQUEADO, CP-USR-09: BLOQUEADO, CP-USR-10: BLOQUEADO, CP-USR-11: BLOQUEADO, CP-USR-12: BLOQUEADO |
 
-**Historial.** Registrada el 10/11/2026. Re-prueba del 16/11/2026: siguen sin existir PATCH /api/users/:id/role, DELETE /api/users/:id ni GET /api/students. Re-prueba del 17/11/2026: sigue igual (backend y motor sin cambios en main). Re-prueba del 24/11/2026: sigue pendiente.
+**Historial.** Registrada el 10/11/2026. Re-prueba del 16/11/2026: siguen sin existir PATCH /api/users/:id/role, DELETE /api/users/:id ni GET /api/students. Re-prueba del 17/11/2026: sigue igual (backend y motor sin cambios en main). Re-prueba del 24/11/2026: sigue pendiente. 27/11/2026: Jeison entrega la migración 011 (funciones SQL de usuarios y roles; 49 comprobaciones y 5 carreras de concurrencia). Re-prueba del 30/11/2026: en main (24f092b) siguen sin existir las rutas: CP-USR-01..12, CP-CRUD-06 y CP-CRUD-07 quedan BLOQUEADOS. Validación previa al merge de la rama feature/backend-revalidacion-usuarios-011 (commit 32e4b72 de Porfirio, combinada con main sin conflictos): los 12 casos CP-USR (último administrador, cuenta inactiva, no administrador, roles compatibles, cambio académico con intento abierto, revocación docente y JWT anteriores) y CP-CRUD-06/07 APROBADOS. Se marcará Verificada cuando la rama llegue a main y npm test lo confirme.
 
-**Descripción.** Existen dtos/user.dto.js (changeRoleDto) y el permiso users:change-role, pero ninguna ruta los usa. El CRUD de usuarios disponible es solo Crear (registro) y Leer (/me).
+**Descripción.** Faltaban rutas HTTP para administrar usuarios. La migración 011 ya ofrece las funciones SQL y la rama de Porfirio agrega /api/admin/usuarios (listar, crear, editar, estado, roles y rol académico) y revalida la cuenta y los roles en cada petición (verifyToken consulta la base).
 
-**Pasos para reproducir.** PATCH /api/users/:id/role y DELETE /api/users/:id
+**Pasos para reproducir.** GET/POST/PATCH /api/admin/usuarios, PATCH /:id/estado, POST /:id/roles, DELETE /:id/roles/:rol, PUT /:id/rol-academico.
 
-**Resultado esperado.** Endpoints protegidos por permiso.
+**Resultado esperado.** Rutas protegidas por ADMINISTRADOR, sin password_hash, con las reglas de 011 y con JWT anteriores revalidados.
 
-**Resultado obtenido.** 404 Ruta no encontrada.
+**Resultado obtenido.** En main: 404 Ruta no encontrada. En la rama de Porfirio: todo según lo esperado.
 
-**Evidencia.** [reportes/REPORTE_DE_PRUEBAS.md#cp-crud-06](reportes/REPORTE_DE_PRUEBAS.md#cp-crud-06)
+**Evidencia.** [reportes/REPORTE_DE_PRUEBAS.md#cp-usr-01](reportes/REPORTE_DE_PRUEBAS.md#cp-usr-01) · [reportes/validacion_rama_inc09.md](reportes/validacion_rama_inc09.md)
 
-**Corrección sugerida.** Crear userRoutes con requirePermission('users:change-role') y validate(changeRoleDto).
+**Corrección sugerida.** Revisar y hacer merge del PR de feature/backend-revalidacion-usuarios-011. Después, aplicar security/002 en cada base (CP-USR-12 ya comprobó que el registro funciona con el cierre).
 
 ## INC-10
 
@@ -486,9 +490,9 @@ Generado el 24 de noviembre de 2026 a las 1:23 p. m. a partir de `tests/matriz/i
 | Responsable | Yuleidy De Los Santos |
 | Estado de resolución | **Verificada** |
 | Casos asociados | CP-UI-19 |
-| Última verificación | CP-UI-19: APROBADO |
+| Última verificación | CP-UI-19: FALLIDO → ATENCIÓN: marcada como Verificada pero sus pruebas no pasan (posible regresión). |
 
-**Historial.** Registrada el 16/11/2026. El CRUD del docente sí funciona escribiendo el ID (CP-UI-17 aprobado). Corregida en main (PR #17): selector de cursos administrables para el docente. Re-prueba del 17/11/2026: CP-UI-19 y CP-UI-17 aprobados.
+**Historial.** Registrada el 16/11/2026. El CRUD del docente sí funciona escribiendo el ID (CP-UI-17 aprobado). Corregida en main (PR #17): selector de cursos administrables para el docente. Re-prueba del 17/11/2026: CP-UI-19 y CP-UI-17 aprobados. Re-prueba del 30/11/2026: CP-UI-19 vuelve a fallar, pero por INC-18 (el menú del docente ya no lleva a /gestion), no por el selector de cursos.
 
 **Descripción.** En /gestion el administrador elige el curso de una lista, pero el docente tiene un campo 'ID del curso' y un botón 'Cargar'. El backend ya ofrece GET /api/cursos-administrables con los cursos del docente (DEMO-006). El README de database lo declara pendiente.
 
@@ -501,3 +505,115 @@ Generado el 24 de noviembre de 2026 a las 1:23 p. m. a partir de `tests/matriz/i
 **Evidencia.** [evidencias/capturas/CP-UI-19_docente_selector_curso.png](evidencias/capturas/CP-UI-19_docente_selector_curso.png) · [evidencias/capturas/CP-UI-17b_modulo_creado.png](evidencias/capturas/CP-UI-17b_modulo_creado.png)
 
 **Corrección sugerida.** Usar el mismo <select> del administrador, cargado con GET /api/cursos-administrables, también para el docente.
+
+## INC-18
+
+### Regresión: el docente ve el menú del estudiante y ya no llega a la gestión de contenido
+
+| Campo | Valor |
+|---|---|
+| Tipo | Defecto |
+| Severidad | Alta |
+| Módulo | Frontend |
+| Responsable | Yuleidy De Los Santos |
+| Estado de resolución | **Abierta** |
+| Casos asociados | CP-UI-17, CP-UI-18, CP-UI-19 |
+| Última verificación | CP-UI-17: FALLIDO, CP-UI-18: FALLIDO, CP-UI-19: FALLIDO |
+
+**Historial.** Registrada el 30/11/2026. Aparece con el commit 640e357 (27/11, pantalla de administración de usuarios), integrado en main con los PR #26 y #30. El 24/11 los tres casos estaban aprobados.
+
+**Descripción.** En AppLayout.tsx se eliminó la rama del rol DOCENTE al agregar el enlace «Usuarios». El docente recibe ahora los enlaces del estudiante (Dashboard, Contenido, Resultados, Progreso) y su «Contenido» lleva a /contenido (vista de estudiante) en lugar de /gestion. Además, App.tsx repite la ruta /cursos dos veces. Atajo mientras se corrige: la tarjeta «Abrir →» del panel docente sí lleva a /gestion.
+
+**Pasos para reproducir.** Iniciar sesión como docente.demo@example.com y mirar el menú superior; pulsar «Contenido».
+
+**Resultado esperado.** Menú del docente: Inicio y Contenido (→ /gestion).
+
+**Resultado obtenido.** Menú del estudiante: Dashboard, Contenido, Resultados y Progreso; «Contenido» abre /contenido.
+
+**Evidencia.** [evidencias/capturas/CP-UI-18_inicio_docente.png](evidencias/capturas/CP-UI-18_inicio_docente.png)
+
+**Corrección sugerida.** Restaurar en AppLayout.tsx el caso user?.rol === "DOCENTE" con [{ to: "/", label: "Inicio" }, { to: "/gestion", label: "Contenido" }] y quitar la ruta /cursos duplicada.
+
+## INC-19
+
+### El backend se cae (termina el proceso) si PostgreSQL corta las conexiones abiertas
+
+| Campo | Valor |
+|---|---|
+| Tipo | Defecto |
+| Severidad | Alta |
+| Módulo | Backend / API |
+| Responsable | Porfirio Ramírez |
+| Estado de resolución | **Corregida en rama (pendiente de merge)** |
+| Casos asociados | CP-RED-01, CP-RED-04 |
+| Última verificación | CP-RED-01: FALLIDO, CP-RED-04: FALLIDO |
+
+**Historial.** Registrada el 30/11/2026. Reproducida en main (24f092b). La rama feature/backend-revalidacion-usuarios-011 agrega pool.on("error") en config/db.js: con ella CP-RED-01 y CP-RED-04 pasan.
+
+**Descripción.** backend/src/config/db.js crea el Pool de pg sin manejador del evento "error". Cuando una conexión inactiva se corta (reinicio de PostgreSQL, caída de red, base remota), Node lanza el error sin capturar y el servidor termina con código 1. Todos los usuarios pierden el servicio hasta que alguien lo reinicie.
+
+**Pasos para reproducir.** Con el backend en marcha y alguna petición hecha, cortar las conexiones a PostgreSQL (la prueba usa un proxy TCP; también pasa con pg_terminate_backend o reiniciando el servicio).
+
+**Resultado esperado.** El backend sigue vivo, responde un error controlado mientras no hay base y se recupera solo.
+
+**Resultado obtenido.** El proceso termina: «Error: Connection terminated unexpectedly» seguido de la salida de Node.
+
+**Evidencia.** [evidencias/logs/backend_perdida_conexion.log](evidencias/logs/backend_perdida_conexion.log)
+
+**Corrección sugerida.** Hacer merge de la rama de Porfirio (pool.on("error", ...)).
+
+## INC-20
+
+### Sin tiempo límite de conexión a la base: con la red colgada las peticiones quedan sin respuesta
+
+| Campo | Valor |
+|---|---|
+| Tipo | Defecto |
+| Severidad | Media |
+| Módulo | Backend / API |
+| Responsable | Porfirio Ramírez |
+| Estado de resolución | **Corregida en rama (pendiente de merge)** |
+| Casos asociados | CP-RED-03 |
+| Última verificación | CP-RED-03: FALLIDO |
+
+**Historial.** Registrada el 30/11/2026. En main el login queda más de 15 s sin respuesta. La rama de Porfirio agrega connectionTimeoutMillis (DB_CONNECT_TIMEOUT_MS, 5 s por defecto): con ella responde 500 a los 5 s.
+
+**Descripción.** El Pool de pg no define connectionTimeoutMillis (valor por defecto: esperar para siempre). Si la base remota deja de contestar, cada petición se queda esperando y el usuario ve la pantalla cargando sin fin.
+
+**Pasos para reproducir.** Dejar la red hacia PostgreSQL sin respuesta (proxy en modo colgado) e intentar iniciar sesión.
+
+**Resultado esperado.** Error controlado en pocos segundos.
+
+**Resultado obtenido.** La petición no responde en 15 s.
+
+**Evidencia.** [evidencias/logs/backend_perdida_conexion.log](evidencias/logs/backend_perdida_conexion.log)
+
+**Corrección sugerida.** Hacer merge de la rama de Porfirio (connectionTimeoutMillis configurable).
+
+## INC-21
+
+### El aviso de conexión culpa al backend aunque el problema sea el internet del estudiante
+
+| Campo | Valor |
+|---|---|
+| Tipo | Mejora |
+| Severidad | Baja |
+| Módulo | Frontend |
+| Responsable | Yuleidy De Los Santos |
+| Estado de resolución | **Abierta** |
+| Casos asociados | CP-UI-22 |
+| Última verificación | CP-UI-22: APROBADO → las pruebas ya pasan: se puede marcar como Verificada. |
+
+**Historial.** Registrada el 30/11/2026 durante CP-UI-22 (el caso pasa: la aplicación avisa y se recupera).
+
+**Descripción.** Sin internet, al marcar una respuesta aparece «No se pudo conectar con el servidor. Verifica que el backend esté encendido.». Para un estudiante el texto es técnico y lo envía a revisar algo que no controla.
+
+**Pasos para reproducir.** Cortar la red del navegador durante un intento y marcar una opción.
+
+**Resultado esperado.** Un mensaje para el usuario final, por ejemplo: «No hay conexión. Revisa tu internet e inténtalo de nuevo; tu respuesta no se guardó.»
+
+**Resultado obtenido.** «Verifica que el backend esté encendido.»
+
+**Evidencia.** [evidencias/capturas/CP-UI-22a_sin_conexion.png](evidencias/capturas/CP-UI-22a_sin_conexion.png)
+
+**Corrección sugerida.** En services/http.ts usar navigator.onLine para distinguir «sin internet» de «servidor no disponible».

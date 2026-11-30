@@ -1,0 +1,42 @@
+{
+  "CP-CON-01 lecturas": {
+    "peticiones": 60,
+    "total_ms": 1929,
+    "mas_lenta_ms": 1922
+  },
+  "CP-CON-02 recomendaciones": {
+    "peticiones": 15,
+    "total_ms": 2537,
+    "mas_lenta_ms": 2536
+  },
+  "CP-CON-03 registro mismo correo": {
+    "peticiones": 5,
+    "total_ms": 352,
+    "mas_lenta_ms": 352
+  },
+  "CP-CON-03 registro correos distintos": {
+    "peticiones": 5,
+    "total_ms": 438,
+    "mas_lenta_ms": 437
+  },
+  "CP-CON-04 iniciar intento": {
+    "peticiones": 6,
+    "total_ms": 22,
+    "mas_lenta_ms": 21
+  },
+  "CP-CON-05 entrega": {
+    "peticiones": 8,
+    "total_ms": 26,
+    "mas_lenta_ms": 25
+  },
+  "CP-CON-06 respuestas": {
+    "peticiones": 10,
+    "total_ms": 32,
+    "mas_lenta_ms": 32
+  },
+  "CP-CON-07 cursos mismo código": {
+    "peticiones": 6,
+    "total_ms": 19,
+    "mas_lenta_ms": 19
+  }
+}

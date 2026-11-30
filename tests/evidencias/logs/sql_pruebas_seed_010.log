@@ -1,0 +1,11 @@
+BEGIN
+        set_config        |         set_config          
+--------------------------+-----------------------------
+ docente.demo@example.com | estudiante.demo@example.com
+(1 row)
+
+SET
+DO
+ROLLBACK
+
+psql:/home/claude/v5/proyecto-grupo4/database/test/pruebas_seed_010.sql:27: NOTICE:  PRUEBAS SEED 010 COMPLETADAS: docente autorizado y lectura estudiante.

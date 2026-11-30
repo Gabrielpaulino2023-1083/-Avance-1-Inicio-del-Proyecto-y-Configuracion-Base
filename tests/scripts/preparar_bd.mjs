@@ -1,6 +1,9 @@
 // Crea desde cero la base de QA usando SOLO los archivos del repositorio,
 // en el orden que indica database/README.md (sección 4):
-//   001 → 002 → 003 → security/001 → 004 → 005 → 006 → 007 → 008 → 009 → seeds.
+//   001 → 002 → 003 → security/001 → 004 → … → 009 → 010 → 011 → seeds.
+//
+// NO se aplica security/002_cerrar_registro_directo.sql: según LEEME_011.md,
+// solo se ejecuta cuando el backend ya registre con registrar_estudiante.
 //
 // Uso:  npm run preparar-bd
 // Requiere psql en el PATH y la cuenta administrativa de tests/.env.test.
@@ -66,6 +69,8 @@ try {
     "migrations/007_lectura_contenido_estudiantes.sql",
     "migrations/008_consultas_integracion.sql",
     "migrations/009_dificultad_candidatas.sql",
+    "migrations/010_gestion_actividades_cuestionarios.sql",
+    "migrations/011_usuarios_roles.sql",
     "seeds/datos_prueba.sql",
     "seeds/datos_prueba_modulos_temas.sql",
   ];
@@ -95,6 +100,11 @@ try {
     label: "seeds/datos_prueba_dificultad_009.sql",
   });
 
+  step("Aplicando database/seeds/datos_prueba_gestion_cuestionarios_010.sql (curso DEMO-CUESTIONARIOS-010)");
+  psql(["-f", path.join(DATABASE_DIR, "seeds/datos_prueba_gestion_cuestionarios_010.sql")], {
+    label: "seeds/datos_prueba_gestion_cuestionarios_010.sql",
+  });
+
   if (config.appUser !== config.adminUser) {
     step(`Asignando la contraseña de QA al rol ${config.appUser} (APP_DB_PASSWORD)`);
     const escaped = config.appPassword.replace(/'/g, "''");
@@ -106,6 +116,7 @@ try {
       "-tAc",
       `SELECT (SELECT COUNT(*) FROM pg_tables WHERE schemaname='public') || ' tablas, ' ||
               (SELECT COUNT(*) FROM pg_views WHERE schemaname='public') || ' vista(s), ' ||
+              (SELECT COUNT(*) FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='public') || ' funciones, ' ||
               (SELECT COUNT(*) FROM usuarios) || ' usuarios'`,
     ],
     { label: "conteo de objetos" }

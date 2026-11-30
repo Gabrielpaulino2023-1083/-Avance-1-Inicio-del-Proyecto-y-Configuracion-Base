@@ -32,6 +32,17 @@ function fakeRes() {
 }
 
 // Ejecuta un middleware y devuelve { error, nextCalled }.
+// Igual que run(), pero también para middlewares async (verifyToken revalida en la base desde INC-09).
+async function runAsync(middleware, req) {
+  let nextCalled = false;
+  try {
+    await middleware(req, fakeRes(), () => { nextCalled = true; });
+    return { error: null, nextCalled };
+  } catch (error) {
+    return { error, nextCalled };
+  }
+}
+
 function run(middleware, req) {
   let nextCalled = false;
   try {
@@ -131,21 +142,38 @@ describe("CP-BE-05 middleware verifyToken", () => {
     ["firmado con otro secreto", `Bearer ${sign({ id: 1, rol: "ESTUDIANTE" }, {}, "otro-secreto")}`],
     ["expirado", `Bearer ${sign({ id: 1, rol: "ESTUDIANTE" }, { expiresIn: -10 })}`],
   ];
+  // Con la revalidación de INC-09, verifyToken consulta la cuenta en PostgreSQL
+  // (userModel.findCurrentAccess). En una prueba unitaria esa consulta se simula.
+  const userModel = src("models/userModel.js");
+  const revalida = typeof userModel.findCurrentAccess === "function";
+  if (revalida) {
+    userModel.findCurrentAccess = async (id) => (id === 42 ? { rol_principal: "DOCENTE", roles_activos: ["DOCENTE"] } : null);
+  }
+
   for (const [label, header] of cases) {
-    test(`CP-BE-05 rechaza ${label} con 401`, () => {
-      const { error, nextCalled } = run(verifyToken, { headers: { authorization: header } });
+    test(`CP-BE-05 rechaza ${label} con 401`, async () => {
+      const { error, nextCalled } = await runAsync(verifyToken, { headers: { authorization: header } });
       assert.equal(nextCalled, false);
       assert.equal(error?.status, 401);
     });
   }
-  test("CP-BE-05 token válido → req.user con id y rol", () => {
-    const req = { headers: { authorization: `Bearer ${sign({ id: 42, rol: "DOCENTE" })}` } };
-    const { error, nextCalled } = run(verifyToken, req);
+  test("CP-BE-05 token válido → req.user con id y rol", async () => {
+    const req = { headers: { authorization: `Bearer ${sign({ id: 42, rol: revalida ? "ESTUDIANTE" : "DOCENTE" })}` } };
+    const { error, nextCalled } = await runAsync(verifyToken, req);
     assert.equal(error, null);
     assert.equal(nextCalled, true);
     assert.equal(req.user.id, 42);
+    // Con revalidación el rol sale de la base (DOCENTE), no del token (ESTUDIANTE).
     assert.equal(req.user.rol, "DOCENTE");
   });
+  if (revalida) {
+    test("CP-BE-05 token válido de una cuenta sin acceso actual → 401", async () => {
+      const req = { headers: { authorization: `Bearer ${sign({ id: 7, rol: "ADMINISTRADOR" })}` } };
+      const { error, nextCalled } = await runAsync(verifyToken, req);
+      assert.equal(nextCalled, false);
+      assert.equal(error?.status, 401);
+    });
+  }
 });
 
 describe("CP-BE-06 requireRole y requirePermission", () => {

@@ -88,12 +88,12 @@ const nav = (page, label) => page.locator(".topbar__nav").getByRole("link", { na
 const CURSO_SQL = "SQL: integracion y resultados"; // DEMO-SQL-007 (seed de Jeison)
 
 // Abre Contenido, elige el curso SQL y el tema indicado.
-async function abrirTema(page, tema = "SQL JOIN") {
+async function abrirTema(page, tema = "SQL JOIN", curso = CURSO_SQL) {
   await nav(page, "Contenido").click();
   await page.waitForURL(`${WEB_URL}/contenido`);
   await page.locator(".modules__head").waitFor({ timeout: 10000 }); // espera a que carguen los cursos
   const selector = page.locator('select[aria-label="Curso"]');
-  if (await selector.count()) await selector.selectOption({ label: CURSO_SQL });
+  if (await selector.count()) await selector.selectOption({ label: curso });
   await page.locator("button.rc-topic", { hasText: tema }).click();
   await page.locator(".rc-act").first().waitFor({ timeout: 10000 });
 }
@@ -523,6 +523,78 @@ describe("Frontend E2E — pendientes de integración y robustez", { skip: BLOCK
       console.error = consola;
       await page.context().close();
     }
+  });
+});
+
+describe("Frontend E2E — actividad sugerida y pérdida de conexión", { skip: BLOCKED }, () => {
+  test("CP-UI-21 la pantalla muestra la actividad sugerida por dificultad y permite practicarla", async () => {
+    const page = await newPage();
+    await loginAs(page);
+    // DEMO-DIFICULTAD-009: el estudiante demo tiene 0 % en la actividad de referencia (MEDIA).
+    await abrirTema(page, "SQL JOIN (demo dificultad)", "SQL JOIN: niveles de demostracion");
+    await responderActividad(page, "Referencia", "correcto");
+    await entregar(page);
+    const rec = page.waitForResponse((r) => r.url().includes("/recomendacion") && r.request().method() === "POST");
+    await page.getByRole("button", { name: "Ver recomendación del motor" }).click();
+    const body = await (await rec).json();
+    const caja = page.locator(".feedback__box", { hasText: "Actividad sugerida:" });
+    await caja.waitFor({ timeout: 15000 });
+    const texto = await caja.innerText();
+    await shot(page, "CP-UI-21a_actividad_sugerida");
+    const sugerida = body.data.actividadSugerida;
+    const inicio = page.waitForResponse((r) => /\/actividades\/\d+\/intentos$/.test(r.url()) && r.request().method() === "POST");
+    await caja.getByRole("button", { name: "Practicar esta actividad" }).click();
+    const iniciado = await inicio;
+    await page.locator(".rc-question").first().waitFor({ timeout: 10000 });
+    await shot(page, "CP-UI-21b_practicando_sugerida");
+    await page.context().close();
+
+    // Promedio (0 % del seed + 100 % ahora) = 50 % → reforzar → nivel BAJA.
+    assert.equal(body.data.accion, "reinforce_topic");
+    assert.equal(sugerida.dificultad, "BAJA");
+    assert.match(texto, new RegExp(sugerida.titulo.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+    assert.match(texto, /dificultad baja/i);
+    assert.ok(iniciado.url().includes(`/actividades/${sugerida.actividadId}/intentos`), "inicia la actividad sugerida");
+    assert.equal(iniciado.status(), 201);
+  });
+
+  test("CP-UI-22 sin internet a mitad del intento: avisa, no pierde el control y continúa al volver la conexión", async () => {
+    const page = await newPage();
+    await loginAs(page);
+    await abrirTema(page, "SQL JOIN");
+    const inicio = page.waitForResponse((r) => /\/actividades\/\d+\/intentos$/.test(r.url()) && r.request().method() === "POST");
+    await page.locator(".rc-act", { hasText: "SQL JOIN - practica" }).getByRole("button", { name: "Iniciar" }).click();
+    const cuestionario = (await (await inicio).json()).data;
+    const pregunta = cuestionario.preguntas[0];
+    const boton = page.locator(".rc-question").first().locator("button.choice").first();
+
+    await page.context().setOffline(true); // se cae el wifi del estudiante
+    await boton.click();
+    const aviso = page.locator(".feedback__box--bad", { hasText: "No se pudo conectar con el servidor" });
+    const avisado = await aviso.waitFor({ timeout: 10000 }).then(() => true, () => false);
+    await shot(page, "CP-UI-22a_sin_conexion");
+    const { rows: sinRed } = await admin.query("SELECT count(*)::int n FROM respuesta_opciones WHERE respuesta_id = $1", [pregunta.respuestaId]);
+
+    await page.context().setOffline(false); // vuelve la conexión
+    const guardado = page.waitForResponse((r) => r.url().includes(`/mis-respuestas/${pregunta.respuestaId}/opciones`));
+    await boton.click();
+    const g = await guardado;
+    const { rows: conRed } = await admin.query("SELECT count(*)::int n FROM respuesta_opciones WHERE respuesta_id = $1", [pregunta.respuestaId]);
+    // Responde el resto y entrega para cerrar el intento.
+    for (let i = 1; i < cuestionario.preguntas.length; i++) {
+      const r = page.waitForResponse((x) => x.url().includes(`/mis-respuestas/${cuestionario.preguntas[i].respuestaId}/opciones`));
+      await page.locator(".rc-question").nth(i).locator("button.choice").first().click();
+      await r;
+    }
+    const nota = await entregar(page);
+    await shot(page, "CP-UI-22b_conexion_recuperada");
+    await page.context().close();
+
+    assert.ok(avisado, "muestra 'No se pudo conectar con el servidor'");
+    assert.equal(sinRed[0].n, 0, "sin conexión no se guardó nada");
+    assert.equal(g.status(), 200, "al volver la conexión la respuesta se guarda");
+    assert.equal(conRed[0].n, 1);
+    assert.match(nota, /%|Sin nota/);
   });
 });
 
