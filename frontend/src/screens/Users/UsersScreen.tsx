@@ -4,12 +4,15 @@ import { useAuth } from "../../context/authContext";
 import { ApiError } from "../../services/http";
 import {
   USER_ADMIN_ENABLED,
+  changeRolAcademico,
   changeUsuarioActivo,
-  changeUsuarioRol,
   listUsuarios,
+  setAdministrador,
 } from "../../services/userAdminService";
 import {
   ROLES_USUARIO,
+  esAdministrador,
+  rolAcademico,
   type RolUsuario,
   type UsuarioAdmin,
 } from "../../types/userAdmin";
@@ -84,16 +87,35 @@ export default function UsersScreen() {
     setUsuarios(await listUsuarios(token));
   }
 
-  async function changeRol(u: UsuarioAdmin, rol: RolUsuario) {
-    if (rol === u.rol) return;
+  async function changeRol(u: UsuarioAdmin, rol: "ESTUDIANTE" | "DOCENTE") {
+    if (rol === rolAcademico(u)) return;
     setBusyId(u.id);
     try {
-      await changeUsuarioRol(token, u.id, rol, actorId);
+      await changeRolAcademico(token, u.id, rol, actorId);
       setNotice({ ok: true, text: `Rol de ${u.nombre} cambiado a ${ROL_LABEL[rol]}.` });
     } catch (error) {
       fail(error);
     } finally {
       await refresh().catch(fail); // vuelve al valor real si hubo un rechazo
+      setBusyId(null);
+    }
+  }
+
+  async function toggleAdmin(u: UsuarioAdmin) {
+    const makeAdmin = !esAdministrador(u);
+    setBusyId(u.id);
+    try {
+      await setAdministrador(token, u.id, makeAdmin, actorId);
+      setNotice({
+        ok: true,
+        text: makeAdmin
+          ? `${u.nombre} ahora es administrador.`
+          : `${u.nombre} ya no es administrador.`,
+      });
+    } catch (error) {
+      fail(error);
+    } finally {
+      await refresh().catch(fail);
       setBusyId(null);
     }
   }
@@ -124,16 +146,17 @@ export default function UsersScreen() {
   }
 
   const visible =
-    filter === "TODOS" ? usuarios : usuarios.filter((u) => u.rol === filter);
+    filter === "TODOS" ? usuarios : usuarios.filter((u) => u.rolesActivos.includes(filter));
 
   return (
     <div className="dash">
       <header className="page-head">
         <h1>Gestión de usuarios</h1>
         <p>
-          Cambia el rol de un usuario o desactiva su cuenta. Siempre debe quedar
-          al menos un administrador activo, y nadie puede cambiar su propio rol
-          ni desactivarse a sí mismo.
+          Cambia el rol académico (estudiante o docente), agrega o quita el rol
+          de administrador, o desactiva una cuenta. Siempre debe quedar al
+          menos un administrador activo, y nadie puede cambiar su propio estado
+          ni sus roles.
         </p>
       </header>
 
@@ -153,7 +176,7 @@ export default function UsersScreen() {
         <li className="mg-stat">
           <span>Administradores</span>
           <strong>
-            {usuarios.filter((u) => u.rol === "ADMINISTRADOR").length}
+            {usuarios.filter(esAdministrador).length}
           </strong>
         </li>
       </ul>
@@ -207,23 +230,40 @@ export default function UsersScreen() {
                       </span>
                       {itsMe && " (tú)"}
                     </h3>
-                    <div className="mg-item__meta">{u.email}</div>
+                    <div className="mg-item__meta">
+                      {u.email} ·{" "}
+                      {u.rolesActivos.length > 0
+                        ? u.rolesActivos.map((r) => ROL_LABEL[r]).join(" + ")
+                        : "Sin roles (sin acceso)"}
+                    </div>
                   </div>
 
                   <div className="mg-actions">
                     <select
                       className="mg-select"
                       aria-label={`Rol de ${u.nombre}`}
-                      value={u.rol}
+                      value={rolAcademico(u) ?? ""}
                       disabled={busy || itsMe}
-                      onChange={(e) => changeRol(u, e.target.value as RolUsuario)}
+                      onChange={(e) =>
+                        changeRol(u, e.target.value as "ESTUDIANTE" | "DOCENTE")
+                      }
                     >
-                      {ROLES_USUARIO.map((r) => (
-                        <option key={r} value={r}>
-                          {ROL_LABEL[r]}
+                      {rolAcademico(u) === null && (
+                        <option value="" disabled>
+                          Sin rol académico
                         </option>
-                      ))}
+                      )}
+                      <option value="ESTUDIANTE">{ROL_LABEL.ESTUDIANTE}</option>
+                      <option value="DOCENTE">{ROL_LABEL.DOCENTE}</option>
                     </select>
+                    <button
+                      type="button"
+                      className="mg-btn mg-btn--small"
+                      disabled={busy || itsMe}
+                      onClick={() => toggleAdmin(u)}
+                    >
+                      {esAdministrador(u) ? "Quitar administrador" : "Hacer administrador"}
+                    </button>
                     {u.activo ? (
                       <button
                         type="button"

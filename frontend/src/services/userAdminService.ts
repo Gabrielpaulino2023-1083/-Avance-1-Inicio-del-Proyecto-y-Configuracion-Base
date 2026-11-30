@@ -1,26 +1,55 @@
-import type { RolUsuario, UsuarioAdmin } from "../types/userAdmin";
+import {
+  esAdministrador,
+  type RolUsuario,
+  type UsuarioAdmin,
+} from "../types/userAdmin";
 import { request, USE_MOCK } from "./http";
 
-// La pantalla solo se muestra con datos simulados, o con la API real cuando el
-// backend tenga las rutas y se active VITE_ENABLE_USER_ADMIN=true.
+// La pantalla se muestra con datos simulados o, con la API real, cuando se
+// activa VITE_ENABLE_USER_ADMIN=true (el backend debe tener las rutas
+// /api/admin/usuarios y la base la migración 011).
 export const USER_ADMIN_ENABLED =
   USE_MOCK || import.meta.env.VITE_ENABLE_USER_ADMIN === "true";
 
 // ---------- Simulación (localStorage) ----------
 
-const STORAGE_KEY = "adaptativo.usuarios";
+// v2: la forma del usuario cambió (rolesActivos en lugar de un solo rol).
+const STORAGE_KEY = "adaptativo.usuarios.v2";
 const wait = (ms = 350) => new Promise((resolve) => setTimeout(resolve, ms));
 const now = () => new Date().toISOString();
 
+const PRIORIDAD: RolUsuario[] = ["ADMINISTRADOR", "DOCENTE", "ESTUDIANTE"];
+const principal = (roles: RolUsuario[]) =>
+  PRIORIDAD.find((r) => roles.includes(r)) ?? null;
+
+function usuario(
+  id: number,
+  nombre: string,
+  apellido: string,
+  email: string,
+  roles: RolUsuario[],
+  activo = true
+): UsuarioAdmin {
+  return {
+    id,
+    nombre,
+    apellido,
+    email,
+    activo,
+    creadoEn: now(),
+    rolesActivos: roles,
+    rolPrincipal: principal(roles),
+  };
+}
+
 function seed(): UsuarioAdmin[] {
-  const t = now();
   return [
-    { id: 1, nombre: "Estudiante", apellido: "", email: "estudiante@example.com", rol: "ESTUDIANTE", activo: true, creadoEn: t },
-    { id: 2, nombre: "Docente", apellido: "", email: "docente@example.com", rol: "DOCENTE", activo: true, creadoEn: t },
-    { id: 3, nombre: "Administrador", apellido: "", email: "administrador@example.com", rol: "ADMINISTRADOR", activo: true, creadoEn: t },
-    { id: 4, nombre: "Ana", apellido: "Pérez", email: "ana.perez@example.com", rol: "ESTUDIANTE", activo: true, creadoEn: t },
-    { id: 5, nombre: "Luis", apellido: "Gómez", email: "luis.gomez@example.com", rol: "ESTUDIANTE", activo: false, creadoEn: t },
-    { id: 6, nombre: "Marta", apellido: "Díaz", email: "marta.diaz@example.com", rol: "DOCENTE", activo: true, creadoEn: t },
+    usuario(1, "Estudiante", "", "estudiante@example.com", ["ESTUDIANTE"]),
+    usuario(2, "Docente", "", "docente@example.com", ["DOCENTE"]),
+    usuario(3, "Administrador", "", "administrador@example.com", ["ADMINISTRADOR"]),
+    usuario(4, "Ana", "Pérez", "ana.perez@example.com", ["ESTUDIANTE"]),
+    usuario(5, "Luis", "Gómez", "luis.gomez@example.com", ["ESTUDIANTE"], false),
+    usuario(6, "Marta", "Díaz", "marta.diaz@example.com", ["DOCENTE"]),
   ];
 }
 
@@ -43,86 +72,118 @@ function save(users: UsuarioAdmin[]) {
 }
 
 const activeAdmins = (users: UsuarioAdmin[]) =>
-  users.filter((u) => u.rol === "ADMINISTRADOR" && u.activo).length;
+  users.filter((u) => esAdministrador(u) && u.activo).length;
+
+const SELF_ERROR =
+  "No puedes cambiar tu propio estado o roles desde la administración de usuarios.";
+const LAST_ADMIN_ERROR =
+  "La operación no es válida: debe conservarse al menos un administrador activo.";
+
+// Mismas reglas que el backend: nadie cambia su propio estado o roles,
+// siempre queda un administrador activo y ESTUDIANTE y DOCENTE no coexisten.
+async function mockUpdate(
+  id: number,
+  actorId: number,
+  change: (target: UsuarioAdmin, users: UsuarioAdmin[]) => RolUsuario[] | boolean
+): Promise<UsuarioAdmin> {
+  await wait();
+  const users = load();
+  const index = users.findIndex((u) => u.id === id);
+  if (index < 0) throw new Error("El usuario no existe.");
+  const target = users[index];
+  if (target.id === actorId) throw new Error(SELF_ERROR);
+
+  const result = change(target, users);
+  const next =
+    typeof result === "boolean"
+      ? { ...target, activo: result }
+      : { ...target, rolesActivos: result, rolPrincipal: principal(result) };
+
+  users[index] = next;
+  if (activeAdmins(users) < 1) throw new Error(LAST_ADMIN_ERROR);
+  save(users);
+  return next;
+}
 
 async function mockList(): Promise<UsuarioAdmin[]> {
   await wait();
   return load();
 }
 
-// Mismas reglas que debe validar el backend: nadie cambia su propio rol ni se
-// desactiva, y siempre queda al menos un administrador activo.
-async function mockChangeRol(
-  id: number,
-  rol: RolUsuario,
-  actorId: number
-): Promise<UsuarioAdmin> {
-  await wait();
-  const users = load();
-  const index = users.findIndex((u) => u.id === id);
-  if (index < 0) throw new Error("El usuario no existe.");
-  const target = users[index];
-  if (target.id === actorId) {
-    throw new Error("No puedes cambiar tu propio rol.");
-  }
-  if (target.rol === "ADMINISTRADOR" && rol !== "ADMINISTRADOR" && target.activo && activeAdmins(users) <= 1) {
-    throw new Error("Debe quedar al menos un administrador activo.");
-  }
-  users[index] = { ...target, rol };
-  save(users);
-  return users[index];
-}
-
-async function mockChangeActivo(
-  id: number,
-  activo: boolean,
-  actorId: number
-): Promise<UsuarioAdmin> {
-  await wait();
-  const users = load();
-  const index = users.findIndex((u) => u.id === id);
-  if (index < 0) throw new Error("El usuario no existe.");
-  const target = users[index];
-  if (!activo && target.id === actorId) {
-    throw new Error("No puedes desactivar tu propia cuenta.");
-  }
-  if (!activo && target.rol === "ADMINISTRADOR" && target.activo && activeAdmins(users) <= 1) {
-    throw new Error("Debe quedar al menos un administrador activo.");
-  }
-  users[index] = { ...target, activo };
-  save(users);
-  return users[index];
-}
-
-// ---------- API real (contrato propuesto, pendiente en el backend) ----------
+// ---------- API real ----------
 
 interface Wrapped<T> {
   success: boolean;
   data: T;
 }
 
+// El backend no devuelve el total: se piden páginas de 100 hasta que llegue
+// una con menos de 100 (esa es la última).
+const PAGE = 100;
+const MAX_PAGES = 20;
+
 // ---------- Funciones públicas ----------
 
 export async function listUsuarios(token: string | null): Promise<UsuarioAdmin[]> {
   if (USE_MOCK) return mockList();
-  const res = await request<Wrapped<UsuarioAdmin[]>>("/usuarios", { token });
+  const all: UsuarioAdmin[] = [];
+  for (let page = 0; page < MAX_PAGES; page++) {
+    const res = await request<Wrapped<UsuarioAdmin[]>>(
+      `/admin/usuarios?limite=${PAGE}&desplazamiento=${page * PAGE}`,
+      { token }
+    );
+    all.push(...res.data);
+    if (res.data.length < PAGE) break;
+  }
+  return all;
+}
+
+// Cambia entre ESTUDIANTE y DOCENTE; conserva ADMINISTRADOR si lo tiene.
+// actorId solo lo usa la simulación; con la API real el backend toma al
+// administrador del token.
+export async function changeRolAcademico(
+  token: string | null,
+  id: number,
+  rol: "ESTUDIANTE" | "DOCENTE",
+  actorId: number
+): Promise<UsuarioAdmin> {
+  if (USE_MOCK) {
+    return mockUpdate(id, actorId, (target) => [
+      ...target.rolesActivos.filter((r) => r === "ADMINISTRADOR"),
+      rol,
+    ]);
+  }
+  const res = await request<Wrapped<UsuarioAdmin>>(
+    `/admin/usuarios/${id}/rol-academico`,
+    { method: "PUT", body: { rol }, token }
+  );
   return res.data;
 }
 
-// actorId solo lo usa la simulación; con la API real, el backend toma el
-// administrador del token.
-export async function changeUsuarioRol(
+// Agrega o quita el rol ADMINISTRADOR sin tocar el rol académico.
+export async function setAdministrador(
   token: string | null,
   id: number,
-  rol: RolUsuario,
+  esAdmin: boolean,
   actorId: number
 ): Promise<UsuarioAdmin> {
-  if (USE_MOCK) return mockChangeRol(id, rol, actorId);
-  const res = await request<Wrapped<UsuarioAdmin>>(`/usuarios/${id}/rol`, {
-    method: "PATCH",
-    body: { rol },
-    token,
-  });
+  if (USE_MOCK) {
+    return mockUpdate(id, actorId, (target) =>
+      esAdmin
+        ? [...target.rolesActivos.filter((r) => r !== "ADMINISTRADOR"), "ADMINISTRADOR"]
+        : target.rolesActivos.filter((r) => r !== "ADMINISTRADOR")
+    );
+  }
+  const res = esAdmin
+    ? await request<Wrapped<UsuarioAdmin>>(`/admin/usuarios/${id}/roles`, {
+        method: "POST",
+        body: { rol: "ADMINISTRADOR" },
+        token,
+      })
+    : await request<Wrapped<UsuarioAdmin>>(
+        `/admin/usuarios/${id}/roles/ADMINISTRADOR`,
+        { method: "DELETE", token }
+      );
   return res.data;
 }
 
@@ -132,8 +193,8 @@ export async function changeUsuarioActivo(
   activo: boolean,
   actorId: number
 ): Promise<UsuarioAdmin> {
-  if (USE_MOCK) return mockChangeActivo(id, activo, actorId);
-  const res = await request<Wrapped<UsuarioAdmin>>(`/usuarios/${id}/estado`, {
+  if (USE_MOCK) return mockUpdate(id, actorId, () => activo);
+  const res = await request<Wrapped<UsuarioAdmin>>(`/admin/usuarios/${id}/estado`, {
     method: "PATCH",
     body: { activo },
     token,
