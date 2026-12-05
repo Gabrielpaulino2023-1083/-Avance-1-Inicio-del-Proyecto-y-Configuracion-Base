@@ -1,0 +1,141 @@
+BEGIN
+SET
+CREATE TABLE
+GRANT
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+INSERT 0 0
+DO
+SET
+DO
+RESET
+UPDATE 1
+SET
+ error010 
+----------
+ 
+(1 row)
+
+RESET
+UPDATE 1
+UPDATE 1
+SET
+ error010 
+----------
+ 
+(1 row)
+
+RESET
+UPDATE 1
+UPDATE 1
+SET
+ error010 
+----------
+ 
+(1 row)
+
+RESET
+UPDATE 1
+UPDATE 1
+SET
+ error010 
+----------
+ 
+(1 row)
+
+RESET
+UPDATE 1
+UPDATE 1
+SET
+ error010 
+----------
+ 
+(1 row)
+
+ ok010 
+-------
+ 
+(1 row)
+
+RESET
+ error010 
+----------
+ 
+(1 row)
+
+DO
+ROLLBACK
+BEGIN
+SET
+DO
+ROLLBACK
+
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: rol de pruebas limitado
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: sin escritura directa ni lectura directa de claves
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: auxiliar privado
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: estudiante no crea esperado 42501, recibido 42501
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: editor sin asignacion de seccion no crea esperado 42501, recibido 42501
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: docente no usa seccion ajena esperado 42501, recibido 42501
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: maximo de intentos positivo esperado 22023, recibido 22023
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: ventana de disponibilidad esperado 22023, recibido 22023
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: creacion docente en borrador y autoria
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: listar actividades propias
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: administrador consulta
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: estudiante no consulta editorial esperado 42501, recibido 42501
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: publicar sin nivel esperado 55000, recibido 55000
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: actualizar borrador
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: publicar sin preguntas esperado 55000, recibido 55000
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: puntaje redondeado a cero esperado 22023, recibido 22023
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: crear pregunta
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: orden duplicado pregunta esperado 23505, recibido 23505
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: publicacion sin opciones esperado 55000, recibido 55000
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: opcion insuficiente esperado 55000, recibido 55000
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: orden duplicado opcion esperado 23505, recibido 23505
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: lectura editorial autorizada con clave
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: estudiante no ve clave editorial esperado 42501, recibido 42501
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: reordenacion opciones sin colision
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: opcion correcta reordenada
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: permutacion repetida esperado 22023, recibido 22023
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: permutacion incompleta esperado 22023, recibido 22023
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: actualizar opcion
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: multiple requiere dos correctas esperado 55000, recibido 55000
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: reordenar preguntas
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: nuevo orden pregunta
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: puntaje total excesivo esperado 55000, recibido 55000
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: publicacion fallida no cambia estado
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: permutacion con ID ajeno esperado 22023, recibido 22023
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: publicacion valida
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: pregunta publicada inmutable esperado 55000, recibido 55000
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: configuracion publicada no editable por API esperado 55000, recibido 55000
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: no eliminar publicada esperado 55000, recibido 55000
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: volver borrador sin historial
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: compatible con 007
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: cuestionario no expone claves
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: cuestionario no expone claves
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: no archivar con intento abierto esperado 55000, recibido 55000
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: calificacion real 20/20
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: historial no vuelve a borrador esperado 55000, recibido 55000
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: archivar conserva historial
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: copia valida permisos de destino esperado 42501, recibido 42501
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: duplicacion sin intentos
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: copia de preguntas
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: IDs nuevos y opciones copiadas
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: eliminar opcion borrador
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: eliminar pregunta y opciones
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: borrado completo de borrador
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: republicar conserva nota
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: admin no necesita asignacion docente
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: dificultad invalida esperado 22023, recibido 22023
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: fecha infinita rechazada esperado 22023, recibido 22023
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: ID no positivo esperado 22023, recibido 22023
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:145: NOTICE:  OK 010: actividad inexistente esperado P0002, recibido P0002
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:150: NOTICE:  OK 010: asignacion revocada esperado 42501, recibido 42501
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:155: NOTICE:  OK 010: editor revocado esperado 42501, recibido 42501
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:160: NOTICE:  OK 010: cuenta inactiva esperado 42501, recibido 42501
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:165: NOTICE:  OK 010: rol inactivo esperado 42501, recibido 42501
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:170: NOTICE:  OK 010: curso archivado no se escribe esperado 55000, recibido 55000
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:171: NOTICE:  OK 010: lectura editorial historica permitida
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:173: NOTICE:  OK 010: trigger protege borrado directo esperado 55000, recibido 55000
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:174: NOTICE:  PRUEBAS 010 COMPLETADAS.
+psql:/home/claude/v6/proyecto-grupo4/database/test/pruebas_migracion_010.sql:185: NOTICE:  OK 010: REPEATABLE READ rechazado
