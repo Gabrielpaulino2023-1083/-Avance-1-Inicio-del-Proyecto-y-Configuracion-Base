@@ -3,8 +3,8 @@
 Esta carpeta contiene la interfaz web del proyecto, construida con React y
 TypeScript. El estudiante crea su cuenta, inicia sesión, ve su panel, resuelve
 actividades calificadas por el servidor y recibe recomendaciones del motor
-adaptativo. El administrador gestiona los cursos y, junto con el docente, el
-contenido (módulos y temas).
+adaptativo. El administrador gestiona los cursos y los usuarios y, junto con el
+docente, el contenido (módulos y temas).
 
 ## Pantallas y roles
 
@@ -22,9 +22,8 @@ un menú distinto.
 | `/progreso` | Horas de los últimos 7 días, dominio por tema y recomendación | Estudiante |
 | `/gestion` | Gestión de contenido: CRUD de módulos y temas | Docente y administrador |
 | `/cursos` | Gestión de cursos: listar, crear, editar, activar y archivar | Administrador |
-
-Un estudiante que entre a `/gestion` o `/cursos` es devuelto al inicio.
-
+| `/usuarios` | Gestión de usuarios: ver cuentas, cambiar rol académico, agregar o quitar administrador, activar o desactivar | Administrador |
+Quien entre a una pantalla que no corresponde a su rol (`/gestion`, `/cursos` o `/usuarios`) es devuelto al inicio.
 ## Flujos principales
 
 ### Gestión de contenido (módulos y temas)
@@ -48,6 +47,23 @@ orden y estado (BORRADOR, PUBLICADO o ARCHIVADO).
 Lista, crea y edita cursos, y los activa o archiva. No existe eliminar: el
 backend no tiene `DELETE` de cursos, archivar cumple esa función.
 
+### Usuarios (administrador)
+
+Lista las cuentas y permite cambiar su rol académico (estudiante o docente),
+agregar o quitar el rol de administrador, y activar o desactivar la cuenta. Un
+usuario puede tener varios roles, pero estudiante y docente no pueden convivir:
+cambiar de uno a otro reemplaza el rol académico.
+
+- **Reglas:** siempre debe quedar al menos un administrador activo, y nadie puede
+  cambiar sus propios roles ni su propio estado. La pantalla desactiva esos
+  controles en la fila del usuario en sesión y el backend lo vuelve a validar.
+- **Desactivar:** pide confirmación. Una cuenta inactiva no puede iniciar sesión,
+  y si ya tenía una sesión abierta, la siguiente petición responde 401 y se
+  cierra la sesión.
+- **Modo real:** usa `/api/admin/usuarios` y requiere la migración 011 aplicada
+  y `VITE_ENABLE_USER_ADMIN=true` en `frontend/.env.local`. En modo simulado
+  funciona con datos locales que replican las mismas reglas.
+
 ### Ciclo adaptativo (estudiante)
 
 El flujo sigue las rutas `/api/mis-*`; el estudiante siempre sale del token y
@@ -66,6 +82,11 @@ nunca se envía en la URL ni en el cuerpo:
    recomendación al motor con los intentos calificados del tema. La tarjeta
    muestra acción, dificultad, texto y la evidencia que devuelve el backend:
    dominio (`mastery`), errores e intentos promedio.
+7. Si el backend incluye `actividadSugerida` en la respuesta (campo opcional), la
+   tarjeta muestra su título y dificultad y un botón **Practicar esta actividad**,
+   que la inicia con el flujo normal del paso 3. Si no hay una actividad del nivel
+   exacto que buscó el motor, avisa que es la más cercana disponible; si es la
+   misma que acabas de hacer, también lo indica.
 
 Si se recarga la página a mitad de un intento, el `intentoId` guardado en
 `sessionStorage` permite retomarlo con `GET /mis-intentos/:id/cuestionario` sin
@@ -106,13 +127,13 @@ con:
 
     VITE_USE_MOCK=false
     VITE_API_URL=http://localhost:3000/api
+    VITE_ENABLE_USER_ADMIN=true
 
 Reiniciar `npm run dev` después de cambiar este archivo. Para volver al modo
 simulado, poner `VITE_USE_MOCK=true`.
 
-El backend se enciende desde `backend/` con `npm start`, con PostgreSQL y las
-migraciones y seeds de `database/` ya cargados (ver `backend/README.md`). Para
-la recomendación del motor se necesita además el entorno `.venv` y las
+El backend se enciende desde `backend/` con `npm start`, con PostgreSQL y las migraciones y seeds de `database/` ya cargados (el backend
+exige, además, las migraciones 010 y 011) Para la recomendación del motor se necesita además el entorno `.venv` y las
 variables `PYTHONUTF8=1` y `PYTHONIOENCODING=utf-8` en `backend/.env`. La
 documentación interactiva de la API está en `http://localhost:3000/api/docs`.
 
@@ -132,6 +153,32 @@ Cuentas en modo simulado:
 | Docente | `docente@example.com` | `docente123` |
 | Administrador | `administrador@example.com` | `admin12345` |
 
+## Acceso desde otras redes (túneles de Cloudflare)
+
+Para que otras personas prueben desde sus celulares sin instalar nada, se
+exponen el backend y el frontend con dos túneles de Cloudflare (`cloudflared`,
+no requiere cuenta). Cada uno va en su propia terminal:
+
+    cloudflared tunnel --url http://localhost:3000 --protocol http2
+    cloudflared tunnel --url http://localhost:5173 --protocol http2
+
+Orden de arranque:
+
+1. Encender el backend (`npm start` en `backend/`) y abrir el túnel del backend.
+   Copiar la dirección `https://...trycloudflare.com` que muestra.
+2. En `frontend/.env.local`, poner `VITE_API_URL=<dirección del backend>/api`.
+3. Encender el frontend (`npm run dev`) y abrir su túnel. Copiar su dirección.
+4. En `backend/.env`, poner `CORS_ORIGIN=<dirección del frontend>` y reiniciar
+   el backend; sin esto el navegador bloquea las peticiones.
+
+Notas: `vite.config.ts` ya acepta los hosts `.trycloudflare.com`. Las direcciones
+cambian cada vez que se reinicia un túnel, por lo que hay que repetir los pasos
+2 a 4. El equipo que aloja el sistema debe estar encendido, sin suspensión y con
+internet estable. El túnel gratuito sirve para pruebas, no garantiza
+disponibilidad. Si la red bloquea el protocolo por defecto, `--protocol http2`
+lo evita. Se comprobó el acceso y el inicio de sesión desde un celular con datos
+móviles, fuera de la red local.
+
 ## Qué es real y qué sigue simulado (modo real)
 
 En modo real, todas las pantallas leen la API. Los datos de ejemplo solo
@@ -150,6 +197,8 @@ aparecen en el modo simulado, y cada pantalla lo indica.
 | Contenido: cursos, módulos, temas y actividades | `/mis-cursos`, `/mis-modulos`, `/mis-inscripciones` | Real |
 | Cuestionario, respuestas y entrega | `/mis-intentos`, `/mis-respuestas` | Real (califica el servidor) |
 | Recomendación tras un intento | `/mis-inscripciones/:id/temas/:temaId/recomendacion` + motor | Real |
+| Actividad sugerida tras la recomendación | Campo opcional `actividadSugerida` de la recomendación | Real |
+| Usuarios (administrador) | `/api/admin/usuarios` | Real; requiere la migración 011 |
 | Resultados | `/mis-inscripciones/:id/resultados` | Real |
 | Progreso: horas y dominio por tema | `/minutos` y `/resultados` | Real |
 
@@ -159,15 +208,16 @@ aparecen en el modo simulado, y cada pantalla lo indica.
 - **Tema sin intentos:** la recomendación responde 404 y el frontend muestra "Sin datos suficientes".
 - **Curso por defecto:** si no se envía `cursoId`, el backend usa el curso 1. El frontend siempre envía el curso elegido.
 - **Nota promedio vacía:** un estudiante sin calificaciones recibe `null`; se muestra "—" y nunca 0.
-- **Límite de intentos (429):** el login permite 10 intentos cada 15 minutos; se muestra un mensaje claro.
+- **Límite de intentos (429):** el login permite 10 intentos cada 15 minutos por IP; se muestra un mensaje claro. Con los túneles de Cloudflare todas las personas llegan con la misma IP, así que el límite se comparte; el ajuste (`trust proxy` y un límite mayor) está pendiente en el backend.
 - **Porcentaje semanal:** la base no guarda el historial del progreso, así que el backend siempre devuelve `null` y se muestra un guion.
 - **Actividades pendientes:** la API calcula la variación semanal con los intentos entregados, no con las pendientes. Por eso esa tarjeta no muestra variación.
 - **Errores por evaluación:** no se guardan por actividad; la tabla de resultados muestra un guion en esa columna.
 - **Dominio por tema:** `/progreso` mide actividades completadas, no dominio. La pantalla usa el promedio de las notas del tema (≥ 85 dominado, ≥ 60 en progreso, menor a 60 reforzar, los mismos umbrales del motor).
 - **Intento abierto:** no existe una ruta para listar el intento en curso. Si el navegador pierde el `intentoId` guardado, iniciar la actividad responde 409 hasta que el intento venza.
-- **Crear actividades y preguntas:** el backend no tiene rutas para eso; el docente no puede hacerlo desde la interfaz y el contenido de actividades se carga con seeds.
+- **Crear actividades y preguntas, e incribir estudiantes :** el backend no tiene rutas HTTP para eso (la migración 010 lo permite solo por SQL); el docente no puede hacerlo desde la interfaz y el contenido de actividades y las inscripciones se cargan en la base.
 - **Material de refuerzo:** las lecciones no existen en la base de datos. En modo real, el refuerzo es practicar otra actividad del mismo tema y el motor recalcula con el nuevo intento; la lista de lecciones de refuerzo solo aparece en el modo simulado.
 - **Usuarios del seed inicial sin acceso:** tienen hashes ficticios; se usan las cuentas de desarrollo de arriba.
+- **Usuarios sin rutas del backend:** si el backend no tiene `/api/admin/usuarios` o falta la migración 011, la pantalla de Usuarios aparece vacía con "Ruta no encontrada".
 
 ## Evidencia (capturas)
 
@@ -187,6 +237,8 @@ salvo las dos marcadas como modo simulado:
 | `09-resultado-recomendacion` | Resultado calificado por el servidor y recomendación del motor |
 | `10-progreso-real` | Progreso con horas de los últimos 7 días y dominio por tema |
 | `11-gestion-docente-selector` | Gestión de contenido del docente con el selector de cursos |
+| `12-actividad-sugerida` | Actividad sugerida tras la recomendación del motor |
+| `13-usuarios` | Gestión de usuarios con roles múltiples (administrador) |
 
 ## Tecnologías
 
@@ -211,6 +263,8 @@ origen mediante `CORS_ORIGIN`. Para comprobar que el proyecto compila:
 3. **Docente:** login → Gestión → elegir uno de sus cursos → crear y editar módulos y temas.
 4. **Error de red:** apagar el backend y recargar cualquier pantalla; debe aparecer un mensaje claro.
 5. **Intento abierto:** iniciar una actividad, salir, borrar la entrada `adaptativo.intento.*` de Session Storage e iniciarla de nuevo; el backend responde 409 y se muestra el motivo.
+6. **Usuarios (administrador):** login → Usuarios → cambiar el rol académico de una cuenta → agregar y quitar administrador → desactivar y reactivar (con confirmación). En tu propia fila los controles están desactivados.
+7. **Acceso desde otra red:** abrir los dos túneles (sección anterior) y entrar desde un celular con datos móviles; debe cargar el login y permitir iniciar sesión.
 
 ## Observaciones técnicas
 
