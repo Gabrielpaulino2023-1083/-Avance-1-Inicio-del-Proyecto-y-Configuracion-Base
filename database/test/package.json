@@ -1,0 +1,17 @@
+{
+  "name": "bd-pruebas-entrega-final",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pruebas aisladas de PostgreSQL; no conecta a la central",
+  "scripts": {
+    "test": "node ejecutar_integracion.cjs && node --test pruebas_seleccion_009.cjs && node ejecutar_concurrencia.cjs"
+  },
+  "dependencies": {
+    "pg": "8.23.1",
+    "bcryptjs": "3.0.3",
+    "embedded-postgres": "18.6.0-beta.19"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
