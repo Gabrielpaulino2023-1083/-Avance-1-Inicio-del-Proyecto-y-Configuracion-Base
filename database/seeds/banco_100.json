@@ -1,0 +1,3022 @@
+{
+  "version": 1,
+  "fuente": "Banco_de_100_preguntas.pdf",
+  "sha256PDF": "376f3c1eaf0e4e57a9ef72cbe12898619837626bc100bcfb8681dcba964d4eb2",
+  "cursos": [
+    {
+      "numero": 1,
+      "nombre": "Ciencias Sociales",
+      "modulos": [
+        {
+          "numero": 1,
+          "nombre": "Historia dominicana",
+          "dificultad": "BAJA",
+          "instrucciones": "Selecciona una sola respuesta por pregunta. Cada respuesta correcta vale 10 puntos.",
+          "preguntas": [
+            {
+              "numero": 1,
+              "enunciado": "¿En qué fecha se proclamó la Independencia Nacional?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "26 de enero de 1813",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "27 de febrero de 1844",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "C",
+                  "texto": "12 de octubre de 1492",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "16 de agosto de 1863",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 2
+            },
+            {
+              "numero": 2,
+              "enunciado": "¿Quién fundó La Trinitaria?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Gregorio Luperón",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "Juan Pablo Duarte",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "C",
+                  "texto": "Pedro Santana",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "Cristóbal Colón",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 2
+            },
+            {
+              "numero": 3,
+              "enunciado": "¿Qué buscaba La Trinitaria?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "La conquista de Cuba",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "La independencia nacional",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "C",
+                  "texto": "La creación de un virreinato",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "La anexión a España",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 2
+            },
+            {
+              "numero": 4,
+              "enunciado": "¿En qué lugar se proclamó la independencia en 1844?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Puerta del Conde",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "B",
+                  "texto": "Palacio Nacional",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "Fortaleza San Felipe",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "Faro a Colón",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 2
+            },
+            {
+              "numero": 5,
+              "enunciado": "¿Quién disparó el trabucazo asociado a la proclamación de independencia?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Matías Ramón Mella",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "B",
+                  "texto": "Eugenio María de Hostos",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "Gregorio Luperón",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "Juan Pablo Duarte",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 2
+            },
+            {
+              "numero": 6,
+              "enunciado": "¿En qué fecha comenzó la Guerra de la Restauración?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "6 de noviembre de 1844",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "16 de agosto de 1863",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "C",
+                  "texto": "12 de octubre de 1492",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "27 de febrero de 1844",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 3
+            },
+            {
+              "numero": 7,
+              "enunciado": "¿Qué buscaba la Restauración?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Establecer una colonia francesa",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "Cambiar la capital a Santiago",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "Recuperar la soberanía dominicana",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "D",
+                  "texto": "Fundar La Trinitaria",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 3
+            },
+            {
+              "numero": 8,
+              "enunciado": "¿Quién fue una figura destacada de la Restauración?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Gregorio Luperón",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "B",
+                  "texto": "Américo Vespucio",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "Nicolás de Ovando",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "Cristóbal Colón",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 3
+            },
+            {
+              "numero": 9,
+              "enunciado": "¿Cuál de estos hechos ocurrió primero?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Anexión a España de 1861",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "Fundación de La Trinitaria",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "C",
+                  "texto": "Proclamación de la Independencia",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "Inicio de la Restauración",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 3
+            },
+            {
+              "numero": 10,
+              "enunciado": "¿Qué diferencia fundamental existe entre Independencia y Restauración?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "La Restauración ocurrió antes de la Independencia",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "Ambas fueron guerras contra Francia",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "La Independencia buscaba anexarse a España",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "La primera proclamó la separación de Haití y la segunda recuperó la soberanía frente a España",
+                  "esCorrecta": true
+                }
+              ],
+              "paginaPDF": 3
+            }
+          ]
+        },
+        {
+          "numero": 2,
+          "nombre": "Geografía dominicana",
+          "dificultad": "MEDIA",
+          "instrucciones": "Selecciona una sola respuesta por pregunta. Cada respuesta correcta vale 10 puntos.",
+          "preguntas": [
+            {
+              "numero": 1,
+              "enunciado": "¿Cuál es la capital de República Dominicana?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "La Romana",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "Higüey",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "Santiago",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "Santo Domingo",
+                  "esCorrecta": true
+                }
+              ],
+              "paginaPDF": 4
+            },
+            {
+              "numero": 2,
+              "enunciado": "¿Qué país comparte la isla con República Dominicana?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Puerto Rico",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "Jamaica",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "Cuba",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "Haití",
+                  "esCorrecta": true
+                }
+              ],
+              "paginaPDF": 4
+            },
+            {
+              "numero": 3,
+              "enunciado": "¿Qué océano se encuentra al norte del país?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Atlántico",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "B",
+                  "texto": "Pacífico",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "Ártico",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "Índico",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 4
+            },
+            {
+              "numero": 4,
+              "enunciado": "¿Qué mar se encuentra al sur?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Mediterráneo",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "Caribe",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "C",
+                  "texto": "Rojo",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "Báltico",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 4
+            },
+            {
+              "numero": 5,
+              "enunciado": "¿Cuál es la montaña más alta del país?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Loma Quita Espuela",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "Pico del Yaque",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "Isabel de Torres",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "Pico Duarte",
+                  "esCorrecta": true
+                }
+              ],
+              "paginaPDF": 4
+            },
+            {
+              "numero": 6,
+              "enunciado": "¿En qué región se ubica La Romana?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Suroeste",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "Este",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "C",
+                  "texto": "Noroeste",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "Norte",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 5
+            },
+            {
+              "numero": 7,
+              "enunciado": "¿Qué río es el más largo de República Dominicana?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Ozama",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "Higuamo",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "Chavón",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "Yaque del Norte",
+                  "esCorrecta": true
+                }
+              ],
+              "paginaPDF": 5
+            },
+            {
+              "numero": 8,
+              "enunciado": "¿Qué formación montañosa contiene el Pico Duarte?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Sierra de Bahoruco",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "Cordillera Central",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "C",
+                  "texto": "Sierra de Neiba",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "Cordillera Septentrional",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 5
+            },
+            {
+              "numero": 9,
+              "enunciado": "¿Por qué las llanuras y valles suelen favorecer la agricultura?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Porque siempre están bajo el mar",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "Porque carecen de suelo",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "Porque no reciben lluvia",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "Por su relieve relativamente plano y disponibilidad de suelos cultivables",
+                  "esCorrecta": true
+                }
+              ],
+              "paginaPDF": 5
+            },
+            {
+              "numero": 10,
+              "enunciado": "¿Qué medida ayuda a conservar las cuencas hidrográficas?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Arrojar basura al cauce",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "Proteger los bosques cercanos a los ríos",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "C",
+                  "texto": "Construir sin control sobre las riberas",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "Eliminar toda vegetación",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "nombre": "Lengua Española",
+      "modulos": [
+        {
+          "numero": 1,
+          "nombre": "Ortografía",
+          "dificultad": "MEDIA",
+          "instrucciones": "Selecciona una sola respuesta por pregunta. Cada respuesta correcta vale 10 puntos.",
+          "preguntas": [
+            {
+              "numero": 1,
+              "enunciado": "¿Cuál palabra está escrita correctamente?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Arboll",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "Arvol",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "Árbol",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "D",
+                  "texto": "Árvol",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 6
+            },
+            {
+              "numero": 2,
+              "enunciado": "¿Cuál palabra necesita tilde por ser esdrújula?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Animal",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "Reloj",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "Papel",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "Música",
+                  "esCorrecta": true
+                }
+              ],
+              "paginaPDF": 6
+            },
+            {
+              "numero": 3,
+              "enunciado": "¿Cuál es la escritura correcta?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Huebo",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "Uevo",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "Uhevo",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "Huevo",
+                  "esCorrecta": true
+                }
+              ],
+              "paginaPDF": 6
+            },
+            {
+              "numero": 4,
+              "enunciado": "¿Qué signo abre una pregunta en español?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "¡",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": ":",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": ";",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "¿",
+                  "esCorrecta": true
+                }
+              ],
+              "paginaPDF": 6
+            },
+            {
+              "numero": 5,
+              "enunciado": "¿Cuál oración está correctamente acentuada?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "María compro un lapiz.",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "Maria compro un lapiz.",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "Maria compró un lapiz.",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "María compró un lápiz.",
+                  "esCorrecta": true
+                }
+              ],
+              "paginaPDF": 6
+            },
+            {
+              "numero": 6,
+              "enunciado": "¿Cuál palabra es aguda y lleva tilde?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Canción",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "B",
+                  "texto": "Mesa",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "Música",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "Lápiz",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 7
+            },
+            {
+              "numero": 7,
+              "enunciado": "¿Cuál opción completa correctamente «Voy ___ estudiar»?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "a",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "B",
+                  "texto": "ha",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "há",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "ah",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 7
+            },
+            {
+              "numero": 8,
+              "enunciado": "¿Cuál oración usa correctamente «hay»?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Ahí tres libros en la mesa.",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "Hay tres libros en la mesa.",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "C",
+                  "texto": "Ay tres libros en la mesa.",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "Hai tres libros en la mesa.",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 7
+            },
+            {
+              "numero": 9,
+              "enunciado": "¿Cuál oración distingue correctamente «él» y «el»?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "El guardó él cuaderno.",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "Él guardó él cuaderno.",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "El guardó el cuaderno.",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "Él guardó el cuaderno.",
+                  "esCorrecta": true
+                }
+              ],
+              "paginaPDF": 7
+            },
+            {
+              "numero": 10,
+              "enunciado": "¿Cuál oración emplea correctamente la coma de vocativo?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Daniel revisa tu tarea,",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "Daniel revisa, tu tarea.",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "Daniel revisa tu, tarea.",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "Daniel, revisa tu tarea.",
+                  "esCorrecta": true
+                }
+              ],
+              "paginaPDF": 7
+            }
+          ]
+        },
+        {
+          "numero": 2,
+          "nombre": "Comprensión lectora",
+          "dificultad": "ALTA",
+          "instrucciones": "Selecciona una sola respuesta por pregunta. Cada respuesta correcta vale 10 puntos.",
+          "preguntas": [
+            {
+              "numero": 1,
+              "enunciado": "¿A dónde llegó Lucía?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Al hospital",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "Al estadio",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "Al mercado",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "A la biblioteca",
+                  "esCorrecta": true
+                }
+              ],
+              "paginaPDF": 8
+            },
+            {
+              "numero": 2,
+              "enunciado": "¿Sobre qué debía preparar una exposición?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "La historia del deporte",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "Los planetas",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "La alimentación",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "El cuidado del agua",
+                  "esCorrecta": true
+                }
+              ],
+              "paginaPDF": 8
+            },
+            {
+              "numero": 3,
+              "enunciado": "¿Cuántos libros consultó?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Tres",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "Uno",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "Dos",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "D",
+                  "texto": "Cinco",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 8
+            },
+            {
+              "numero": 4,
+              "enunciado": "¿Con quién conversó?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Con un médico",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "Con un entrenador",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "Con la bibliotecaria",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "D",
+                  "texto": "Con un conductor",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 8
+            },
+            {
+              "numero": 5,
+              "enunciado": "¿Qué elaboró al regresar a casa?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Una maqueta",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "Un mapa",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "Un cartel",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "D",
+                  "texto": "Una canción",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 8
+            },
+            {
+              "numero": 6,
+              "enunciado": "¿Qué hicieron sus compañeros después de la presentación?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Dejaron los grifos abiertos",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "Cancelaron las clases",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "Compraron libros nuevos",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "Decidieron cerrar los grifos al cepillarse",
+                  "esCorrecta": true
+                }
+              ],
+              "paginaPDF": 9
+            },
+            {
+              "numero": 7,
+              "enunciado": "¿Cuál es la idea principal del texto?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Narrar una excursión al mar",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "Describir una competencia deportiva",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "Explicar cómo cocinar",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "Investigar y promover el ahorro de agua",
+                  "esCorrecta": true
+                }
+              ],
+              "paginaPDF": 9
+            },
+            {
+              "numero": 8,
+              "enunciado": "¿Qué significa «consultó» en el contexto del texto?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Dañó los libros",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "Escondió los libros",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "Vendió los libros",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "Buscó información en los libros",
+                  "esCorrecta": true
+                }
+              ],
+              "paginaPDF": 9
+            },
+            {
+              "numero": 9,
+              "enunciado": "¿Qué característica demuestra Lucía al organizar sus apuntes?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Responsabilidad",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "B",
+                  "texto": "Indiferencia",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "Impuntualidad",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "Desorden",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 9
+            },
+            {
+              "numero": 10,
+              "enunciado": "¿Cuál sería un título apropiado para el texto?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Una tarde de baloncesto",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "El viaje de Lucía al mar",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "Una biblioteca cerrada",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "Una exposición para cuidar el agua",
+                  "esCorrecta": true
+                }
+              ],
+              "paginaPDF": 9
+            }
+          ],
+          "textoReferencia": "Lucía llegó temprano a la biblioteca. Debía preparar una exposición sobre el cuidado del agua. Consultó dos libros, tomó apuntes y conversó con la bibliotecaria. Al regresar a casa, organizó sus ideas y creó un cartel con propuestas para ahorrar agua. Al día siguiente presentó su trabajo y sus compañeros decidieron cerrar los grifos mientras se cepillaban los dientes."
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "nombre": "Matemática",
+      "modulos": [
+        {
+          "numero": 1,
+          "nombre": "Aritmética",
+          "dificultad": "BAJA",
+          "instrucciones": "Selecciona una sola respuesta por pregunta. Cada respuesta correcta vale 10 puntos.",
+          "preguntas": [
+            {
+              "numero": 1,
+              "enunciado": "¿Cuánto es 25 + 17?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "43",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "42",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "C",
+                  "texto": "52",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "32",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 10
+            },
+            {
+              "numero": 2,
+              "enunciado": "¿Cuánto es 84 - 29?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "65",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "45",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "55",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "D",
+                  "texto": "53",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 10
+            },
+            {
+              "numero": 3,
+              "enunciado": "¿Cuánto es 7 × 8?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "56",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "B",
+                  "texto": "48",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "54",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "64",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 10
+            },
+            {
+              "numero": 4,
+              "enunciado": "¿Cuánto es 72 ÷ 9?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "7",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "6",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "9",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "8",
+                  "esCorrecta": true
+                }
+              ],
+              "paginaPDF": 10
+            },
+            {
+              "numero": 5,
+              "enunciado": "¿Cuál es la mitad de 150?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "80",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "75",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "C",
+                  "texto": "60",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "50",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 10
+            },
+            {
+              "numero": 6,
+              "enunciado": "¿Cuánto es 3/4 de 20?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "12",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "10",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "18",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "15",
+                  "esCorrecta": true
+                }
+              ],
+              "paginaPDF": 11
+            },
+            {
+              "numero": 7,
+              "enunciado": "¿Cuánto es el 20% de 250?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "75",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "50",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "C",
+                  "texto": "100",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "25",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 11
+            },
+            {
+              "numero": 8,
+              "enunciado": "¿Cuánto es 6 + 4 × 3?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "18",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "B",
+                  "texto": "24",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "16",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "30",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 11
+            },
+            {
+              "numero": 9,
+              "enunciado": "Si compras 3 cuadernos de RD$45, ¿cuánto pagas?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "RD$145",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "RD$135",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "C",
+                  "texto": "RD$125",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "RD$90",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 11
+            },
+            {
+              "numero": 10,
+              "enunciado": "Un artículo cuesta RD$800 y tiene un descuento de 15%. ¿Cuál es su precio final?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "RD$120",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "RD$785",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "RD$680",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "D",
+                  "texto": "RD$920",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 11
+            }
+          ]
+        },
+        {
+          "numero": 2,
+          "nombre": "Álgebra básica",
+          "dificultad": "MEDIA",
+          "instrucciones": "Selecciona una sola respuesta por pregunta. Cada respuesta correcta vale 10 puntos.",
+          "preguntas": [
+            {
+              "numero": 1,
+              "enunciado": "¿Cuál es el valor de x si x + 5 = 12?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "5",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "17",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "12",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "7",
+                  "esCorrecta": true
+                }
+              ],
+              "paginaPDF": 12
+            },
+            {
+              "numero": 2,
+              "enunciado": "¿Cuál es el valor de x si x - 4 = 9?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "4",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "9",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "13",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "D",
+                  "texto": "5",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 12
+            },
+            {
+              "numero": 3,
+              "enunciado": "¿Cuál es el valor de x si 3x = 21?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "18",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "7",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "C",
+                  "texto": "8",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "6",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 12
+            },
+            {
+              "numero": 4,
+              "enunciado": "¿Cuánto vale x si x/4 = 6?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "10",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "12",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "2",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "24",
+                  "esCorrecta": true
+                }
+              ],
+              "paginaPDF": 12
+            },
+            {
+              "numero": 5,
+              "enunciado": "¿Cuál es la expresión equivalente a x + x + x?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "3 + x",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "3x",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "C",
+                  "texto": "x + 3",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "x³",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 12
+            },
+            {
+              "numero": 6,
+              "enunciado": "¿Cuánto vale 2x + 3 si x = 4?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "8",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "9",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "14",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "11",
+                  "esCorrecta": true
+                }
+              ],
+              "paginaPDF": 13
+            },
+            {
+              "numero": 7,
+              "enunciado": "¿Cuál es el valor de x en 2x + 5 = 17?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "12",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "5",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "11",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "6",
+                  "esCorrecta": true
+                }
+              ],
+              "paginaPDF": 13
+            },
+            {
+              "numero": 8,
+              "enunciado": "¿Cuál es el resultado de simplificar 5x - 2x + 4?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "7x + 4",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "7x - 4",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "3x + 4",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "D",
+                  "texto": "3x",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 13
+            },
+            {
+              "numero": 9,
+              "enunciado": "¿Cuánto vale x en 3(x + 2) = 18?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "6",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "12",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "8",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "4",
+                  "esCorrecta": true
+                }
+              ],
+              "paginaPDF": 13
+            },
+            {
+              "numero": 10,
+              "enunciado": "La suma de dos números consecutivos es 21. ¿Cuál es el menor?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "10",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "B",
+                  "texto": "12",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "9",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "11",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 13
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "nombre": "Física",
+      "modulos": [
+        {
+          "numero": 1,
+          "nombre": "Movimiento",
+          "dificultad": "BAJA",
+          "instrucciones": "Selecciona una sola respuesta por pregunta. Cada respuesta correcta vale 10 puntos.",
+          "preguntas": [
+            {
+              "numero": 1,
+              "enunciado": "¿Qué magnitud indica la distancia recorrida por unidad de tiempo?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Rapidez",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "B",
+                  "texto": "Volumen",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "Temperatura",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "Masa",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 14
+            },
+            {
+              "numero": 2,
+              "enunciado": "¿Cuál es la unidad de velocidad del Sistema Internacional?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "m/s",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "B",
+                  "texto": "N",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "kg",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "J",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 14
+            },
+            {
+              "numero": 3,
+              "enunciado": "¿Qué describe un objeto en reposo respecto a un observador?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Su posición no cambia respecto al observador",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "B",
+                  "texto": "Su masa desaparece",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "Su velocidad es infinita",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "Su temperatura siempre aumenta",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 14
+            },
+            {
+              "numero": 4,
+              "enunciado": "¿Qué magnitud expresa el cambio de velocidad por unidad de tiempo?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Masa",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "Distancia",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "Aceleración",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "D",
+                  "texto": "Energía",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 14
+            },
+            {
+              "numero": 5,
+              "enunciado": "¿Cuánto recorre un objeto a 5 m/s durante 4 s?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "9 m",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "1,25 m",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "20 m",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "D",
+                  "texto": "25 m",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 14
+            },
+            {
+              "numero": 6,
+              "enunciado": "¿Cuál es la rapidez media de un móvil que recorre 100 m en 20 s?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "100 m/s",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "20 m/s",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "5 m/s",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "D",
+                  "texto": "2 m/s",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 15
+            },
+            {
+              "numero": 7,
+              "enunciado": "¿Qué ocurre en un movimiento rectilíneo uniforme?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "La masa aumenta",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "La dirección cambia constantemente",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "La velocidad permanece constante",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "D",
+                  "texto": "La aceleración crece siempre",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 15
+            },
+            {
+              "numero": 8,
+              "enunciado": "Un vehículo pasa de 0 a 20 m/s en 5 s. ¿Cuál es su aceleración media?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "5 m/s²",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "4 m/s²",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "C",
+                  "texto": "20 m/s²",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "100 m/s²",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 15
+            },
+            {
+              "numero": 9,
+              "enunciado": "Un corredor completa una vuelta y regresa al punto de partida. ¿Cuál es su desplazamiento neto?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Su rapidez media",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "La longitud de la pista",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "Cero",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "D",
+                  "texto": "El doble de la pista",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 15
+            },
+            {
+              "numero": 10,
+              "enunciado": "Dos móviles recorren 60 m. El primero tarda 10 s y el segundo 15 s. ¿Cuál tiene mayor rapidez media?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "El segundo",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "No se puede determinar",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "El primero",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "D",
+                  "texto": "Ambos tienen la misma",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 15
+            }
+          ]
+        },
+        {
+          "numero": 2,
+          "nombre": "Fuerza y energía",
+          "dificultad": "ALTA",
+          "instrucciones": "Selecciona una sola respuesta por pregunta. Cada respuesta correcta vale 10 puntos.",
+          "preguntas": [
+            {
+              "numero": 1,
+              "enunciado": "¿Cuál es la unidad de fuerza en el Sistema Internacional?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Joule",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "Watt",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "Kilogramo",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "Newton",
+                  "esCorrecta": true
+                }
+              ],
+              "paginaPDF": 16
+            },
+            {
+              "numero": 2,
+              "enunciado": "¿Qué fuerza atrae los cuerpos hacia la Tierra?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Tensión",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "Fricción",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "Empuje",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "Gravedad",
+                  "esCorrecta": true
+                }
+              ],
+              "paginaPDF": 16
+            },
+            {
+              "numero": 3,
+              "enunciado": "¿Qué fuerza se opone al deslizamiento entre superficies?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Peso",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "Gravedad",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "Magnetismo",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "Fricción",
+                  "esCorrecta": true
+                }
+              ],
+              "paginaPDF": 16
+            },
+            {
+              "numero": 4,
+              "enunciado": "¿Qué energía posee un cuerpo debido a su movimiento?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Potencial gravitatoria",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "Nuclear",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "Química",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "Cinética",
+                  "esCorrecta": true
+                }
+              ],
+              "paginaPDF": 16
+            },
+            {
+              "numero": 5,
+              "enunciado": "¿Qué energía almacena un objeto elevado sobre el suelo?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Sonora",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "Potencial gravitatoria",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "C",
+                  "texto": "Cinética exclusivamente",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "Eléctrica",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 16
+            },
+            {
+              "numero": 6,
+              "enunciado": "¿Qué fuerza neta acelera una masa de 2 kg a 3 m/s²?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "6 N",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "B",
+                  "texto": "1 N",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "5 N",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "9 N",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 17
+            },
+            {
+              "numero": 7,
+              "enunciado": "Si la fuerza neta sobre un objeto es cero, ¿qué ocurre con su velocidad?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Cambia de dirección necesariamente",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "Aumenta siempre",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "Disminuye siempre",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "Permanece constante",
+                  "esCorrecta": true
+                }
+              ],
+              "paginaPDF": 17
+            },
+            {
+              "numero": 8,
+              "enunciado": "¿Qué trabajo realiza una fuerza constante de 10 N al mover un objeto 3 m en su misma dirección?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "3 J",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "7 J",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "13 J",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "30 J",
+                  "esCorrecta": true
+                }
+              ],
+              "paginaPDF": 17
+            },
+            {
+              "numero": 9,
+              "enunciado": "¿Qué ocurre con la energía cinética si se duplica la rapidez y la masa no cambia?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Se reduce a la mitad",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "Se cuadruplica",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "C",
+                  "texto": "No cambia",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "Se duplica",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 17
+            },
+            {
+              "numero": 10,
+              "enunciado": "Un objeto cae sin resistencia del aire. ¿Qué transformación de energía ocurre?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "De térmica a nuclear",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "De eléctrica a sonora",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "De cinética a química",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "De potencial gravitatoria a cinética",
+                  "esCorrecta": true
+                }
+              ],
+              "paginaPDF": 17
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "nombre": "Educación Física",
+      "modulos": [
+        {
+          "numero": 1,
+          "nombre": "Baloncesto",
+          "dificultad": "MEDIA",
+          "instrucciones": "Selecciona una sola respuesta por pregunta. Cada respuesta correcta vale 10 puntos.",
+          "preguntas": [
+            {
+              "numero": 1,
+              "enunciado": "¿Cuántos jugadores de cada equipo están en cancha?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Siete",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "Cuatro",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "Cinco",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "D",
+                  "texto": "Seis",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 18
+            },
+            {
+              "numero": 2,
+              "enunciado": "¿Cuántos puntos vale un tiro libre convertido?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Cuatro",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "Dos",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "Tres",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "Uno",
+                  "esCorrecta": true
+                }
+              ],
+              "paginaPDF": 18
+            },
+            {
+              "numero": 3,
+              "enunciado": "¿Cómo se llama hacer rebotar el balón mientras se avanza?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Bloqueo de voleibol",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "Saque de esquina",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "Remate",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "Drible",
+                  "esCorrecta": true
+                }
+              ],
+              "paginaPDF": 18
+            },
+            {
+              "numero": 4,
+              "enunciado": "¿Qué se busca al lanzar el balón al aro contrario?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Obtener un saque lateral",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "Detener el reloj",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "Anotar puntos",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "D",
+                  "texto": "Cambiar de cancha",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 18
+            },
+            {
+              "numero": 5,
+              "enunciado": "¿Cuántos puntos vale un lanzamiento convertido desde detrás de la línea de tres?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Dos",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "Tres",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "C",
+                  "texto": "Uno",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "Cuatro",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 18
+            },
+            {
+              "numero": 6,
+              "enunciado": "¿Qué infracción se comete al volver a driblar después de detener el drible y sujetar el balón con ambas manos?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Tiro libre",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "Rebote",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "Doble drible",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "D",
+                  "texto": "Fuera de juego",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 19
+            },
+            {
+              "numero": 7,
+              "enunciado": "¿Qué acción permite entregar el balón a un compañero?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Rebote",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "Falta",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "Salto inicial",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "Pase",
+                  "esCorrecta": true
+                }
+              ],
+              "paginaPDF": 19
+            },
+            {
+              "numero": 8,
+              "enunciado": "¿Cómo se llama recuperar el balón después de un lanzamiento fallado?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Tiro libre",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "Drible",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "Rebote",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "D",
+                  "texto": "Asistencia",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 19
+            },
+            {
+              "numero": 9,
+              "enunciado": "¿Qué acción favorece una defensa individual eficaz?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Empujar al rival",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "Mantener una postura equilibrada y seguir al atacante",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "C",
+                  "texto": "Cerrar los ojos",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "Sujetar su camiseta",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 19
+            },
+            {
+              "numero": 10,
+              "enunciado": "Si un equipo convierte dos triples y tres tiros libres, ¿cuántos puntos anota?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "8",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "7",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "9",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "D",
+                  "texto": "6",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 19
+            }
+          ]
+        },
+        {
+          "numero": 2,
+          "nombre": "Atletismo",
+          "dificultad": "ALTA",
+          "instrucciones": "Selecciona una sola respuesta por pregunta. Cada respuesta correcta vale 10 puntos.",
+          "preguntas": [
+            {
+              "numero": 1,
+              "enunciado": "¿Cuál de estas pruebas pertenece al atletismo?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Carrera de 100 metros",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "B",
+                  "texto": "Natación libre",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "Tenis",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "Baloncesto",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 20
+            },
+            {
+              "numero": 2,
+              "enunciado": "¿Qué prueba consiste en saltar la mayor distancia horizontal posible?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Lanzamiento de disco",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "Salto de longitud",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "C",
+                  "texto": "Salto de altura",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "Marcha",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 20
+            },
+            {
+              "numero": 3,
+              "enunciado": "¿Qué objeto se entrega entre corredores en una carrera de relevos?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Balón",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "Disco",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "Testigo",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "D",
+                  "texto": "Raqueta",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 20
+            },
+            {
+              "numero": 4,
+              "enunciado": "¿Qué capacidad se trabaja principalmente al correr una distancia larga a ritmo sostenido?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Resistencia",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "B",
+                  "texto": "Fuerza máxima exclusivamente",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "Equilibrio estático",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "Flexibilidad exclusivamente",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 20
+            },
+            {
+              "numero": 5,
+              "enunciado": "¿Qué se recomienda realizar antes de una actividad atlética?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Permanecer sentado toda la sesión",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "Calentamiento progresivo",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "C",
+                  "texto": "Detener toda movilidad",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "Comenzar con esfuerzo máximo sin preparar el cuerpo",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 20
+            },
+            {
+              "numero": 6,
+              "enunciado": "¿Cuál es una prueba de lanzamiento?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "100 metros",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "Jabalina",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "C",
+                  "texto": "Salto de altura",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "400 metros vallas",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 21
+            },
+            {
+              "numero": 7,
+              "enunciado": "¿Cuál es la distancia oficial de un maratón?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "10 km",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "40 km",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "42,195 km",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "D",
+                  "texto": "21 km",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 21
+            },
+            {
+              "numero": 8,
+              "enunciado": "¿Qué caracteriza a una carrera de velocidad?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Recorrer una distancia corta en el menor tiempo posible",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "B",
+                  "texto": "Mantener una postura inmóvil",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "Saltar una barra vertical",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "Lanzar un objeto pesado",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 21
+            },
+            {
+              "numero": 9,
+              "enunciado": "En un relevo 4 × 100 m, ¿qué distancia recorre cada integrante normalmente?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "400 m",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "B",
+                  "texto": "100 m",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "C",
+                  "texto": "200 m",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "50 m",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 21
+            },
+            {
+              "numero": 10,
+              "enunciado": "¿Qué estrategia suele ser más adecuada para una carrera de fondo?",
+              "tipo": "SELECCION_UNICA",
+              "puntaje": 10,
+              "opciones": [
+                {
+                  "letra": "A",
+                  "texto": "Mantener un ritmo sostenible y distribuir el esfuerzo",
+                  "esCorrecta": true
+                },
+                {
+                  "letra": "B",
+                  "texto": "Correr al máximo desde el inicio sin considerar la distancia",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "C",
+                  "texto": "Saltar continuamente durante toda la carrera",
+                  "esCorrecta": false
+                },
+                {
+                  "letra": "D",
+                  "texto": "Detenerse en cada curva",
+                  "esCorrecta": false
+                }
+              ],
+              "paginaPDF": 21
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "asignacionDificultad": {
+    "origen": "Asignación aleatoria solicitada por Jeison para la demostración; no es una clasificación pedagógica del PDF.",
+    "metodo": "Reparto equilibrado realizado una sola vez: BAJA 3, MEDIA 4, ALTA 3; dos niveles distintos por curso. Se conserva al repetir la carga."
+  }
+}

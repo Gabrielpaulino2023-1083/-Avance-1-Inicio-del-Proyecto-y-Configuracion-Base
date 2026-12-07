@@ -1,121 +1,69 @@
-# Base de datos — plataforma educativa
+# Base de datos — entrega final v1.0.0
 
-Entrega consolidada **010/011 para revisión**, posterior a la base main a8accad8f494c5050564e9dbd97535479e98d407. Los archivos de esta entrega se prepararon localmente; no se publicaron ni se ejecutaron sobre el servidor del equipo.
+PostgreSQL de la plataforma educativa de aprendizaje adaptativo. Esta carpeta contiene el esquema versionado, permisos, datos de demostración, pruebas y herramientas para preparar y recuperar la base. No incluye credenciales ni respaldos reales.
 
-**Estado comprobado:** 010 y 011 tienen pruebas funcionales y concurrentes locales aprobadas, confirmadas por Jeison. Las operaciones SQL están disponibles tras instalarlas; los endpoints y pantallas de gestión editorial y de INC-09 necesitan integración del backend/frontend. El cierre del registro directo está preparado, pero no se aplica todavía.
+La versión contiene **17 tablas, 94 funciones propias, 15 triggers, una vista y un tipo compuesto de retorno seguro**. Las migraciones 001–011 se conservan sin cambios respecto al repositorio de referencia. El catálogo mínimo y el rol auxiliar worker se preparan mediante archivos separados.
 
-## Documentos vigentes
+## Requisitos
 
-| Documento | Contenido |
-|---|---|
-| [Contrato de integración](docs/CONTRATO_INTEGRACION_BD.md) | Permisos, operaciones, seguridad y responsabilidades |
-| [Diccionario](docs/DICCIONARIO_DATOS_BD.md) | Tipos y restricciones; incluido el retorno seguro de 011 |
-| [Cuestionarios 010](docs/GESTION_CUESTIONARIOS_010.md) | Gestión editorial, publicación, copia, estados y claves |
-| [Firmas 010](docs/FIRMAS_010.md) | Parámetros y retornos exactos |
-| [Usuarios 011](docs/USUARIOS_ROLES_011.md) | INC-09, roles, transiciones y registro en dos fases |
-| [Firmas 011](docs/FIRMAS_USUARIOS_011.md) | Parámetros y retornos exactos |
-| [Entrega 010/011](docs/ENTREGA_010_011.md) | Qué se validó y qué falta integrar |
+- PostgreSQL 18; versión comprobada 18.6.
+- PowerShell 5.1 o superior en Windows para los lanzadores `.ps1` y herramientas psql/createdb/pg_dump/pg_restore.
+- Node.js 22 o superior. Los operadores Node utilizan pg y bcryptjs del backend: ejecutar `npm ci` dentro de backend antes de usarlos.
+- Cuenta instaladora postgres. La aplicación utiliza plataforma_backend, nunca la cuenta instaladora.
 
-Las guías de 005–009 ya presentes en el repositorio siguen siendo referencias operativas para sus funciones. El contrato histórico 009 se conserva separado y no es la fuente del estado actual.
+## Instalación rápida en una base nueva
 
-## Estructura y migraciones
-
-Después de instalar 001–011 y seguridad: **17 tablas, 94 funciones propias, 15 triggers, una vista de resultados y un tipo compuesto de retorno creado en 011**. No se cuentan extensiones, tipos fila automáticos ni auxiliares temporales de pruebas.
-
-| Migración | Responsabilidad |
-|---|---|
-| 001 | Usuarios, roles, cursos, ediciones, secciones, asignaciones e inscripciones |
-| 002 | Módulos y temas |
-| 003 | Actividades, cuestionarios, intentos, respuestas, entrega y calificación |
-| Seguridad 001 | Roles PostgreSQL y privilegios iniciales |
-| 004 | Inscripción autónoma/administrativa y cupos |
-| 005 | Administración de cursos |
-| 006 | Gestión de módulos y temas |
-| 007 | Lecturas del estudiante sin claves |
-| 008 | Selector, resultados, progreso, minutos e interacciones del motor |
-| 009 | Dificultad y candidatas autorizadas |
-| 010 | Gestión docente de actividades, preguntas y opciones |
-| 011 | Gestión de usuarios/roles, registro controlado y protecciones de identidad |
-
-No reescribir migraciones publicadas. La secuencia nueva es **001 → 002 → 003 → seguridad → 004 → … → 011**. Las migraciones se aplican una vez por base. No existe un ejecutor automático de versiones ni un script que adivine el historial aplicado; registrarlo por entorno. El merge no ejecuta SQL.
-
-## Instalación
-
-Requiere PostgreSQL, psql, Node para concurrencia y pg instalado como dependencia del backend. Instalar como cuenta administradora; Express usa plataforma_backend.
-
-### Base nueva
-
-El instalador encadena 001–011 en orden y rechaza una base con tablas públicas. No carga seeds ni cierra el registro antiguo.
+Desde la raíz del proyecto, ajustar la ruta de PostgreSQL:
 
 ```powershell
-$baseNueva = 'proyectofinal_revision011_' + (Get-Date -Format 'yyyyMMdd_HHmmss')
-createdb -U postgres $baseNueva
-if ($LASTEXITCODE -ne 0) { throw 'No se pudo crear la base.' }
-psql -X -U postgres -d $baseNueva -v ON_ERROR_STOP=1 -f database/test/instalar_revision_011.sql
-if ($LASTEXITCODE -ne 0) { throw 'La instalacion fallo; revisar antes de seguir.' }
+& .\database\scripts\instalar.ps1 -BaseDatos proyectofinal_evaluacion `
+    -CrearBase -BinPostgres 'D:\PostgreSQL\18\bin'
+& .\database\scripts\verificar.ps1 -BaseDatos proyectofinal_evaluacion `
+    -BinPostgres 'D:\PostgreSQL\18\bin'
 ```
 
-### Base existente
+El instalador rechaza tablas públicas preexistentes. Por defecto cierra el registro directo: el backend actual debe usar registrar_estudiante. No carga automáticamente usuarios, contenido ni intentos. Definir una contraseña privada para plataforma_backend con `\password plataforma_backend` desde psql como postgres y configurar el backend según config/conexion.example.env.
 
-Respaldar antes de actualizar y aplicar solo lo pendiente. Si ya se validaron 010 y 011, no reinstalarlas. Consultar los objetos de la base de destino y seguir LEEME_010.md / LEEME_011.md para las dependencias; comprobar firmas no sustituye pasar las pruebas.
+Para preparar la demostración, elegir fechas reales ISO con zona y una carpeta **fuera del repositorio**:
 
-```sql
-SELECT current_database(), current_user, version();
-SELECT to_regprocedure('public.publicar_actividad(integer,integer)') AS funcion_010,
-       to_regtype('public.usuario_resumen_011') AS tipo_011,
-       to_regprocedure('public.registrar_estudiante(text,text,text,text)') AS registro_011;
+```powershell
+& .\database\scripts\demostracion.ps1 -BaseDatos proyectofinal_evaluacion `
+    -CarpetaPrivada 'D:\BD_Privado_Evaluacion' `
+    -Desde '2026-12-07T00:00:00-04:00' -Hasta '2026-12-10T00:00:00-04:00'
 ```
 
-Usar siempre -h/-p/-d explícitos si hay varios servidores. psql y Node deben apuntar al mismo destino. Un error de tipo o función ausente en otra base no se corrige repitiendo una migración ya instalada en la primera.
+Las fechas son un ejemplo de formato y deben ajustarse al día de evaluación. Se crean tres cuentas demo, cinco cursos con diez actividades/cien preguntas, quince participantes y QA. Las claves se guardan en archivos privados; no se generan notas. Las cuentas del piloto no se incluyen en Git.
+
+## Base existente
+
+Copiar/reorganizar esta carpeta no ejecuta SQL ni modifica la central. Una base que ya tenga 001–011 no debe reinstalarse. Consultar [INSTALACION.md](docs/INSTALACION.md) para comprobar la versión y aplicar solo lo que falte, respaldando antes. Las demostraciones nuevas ya generan los títulos y códigos simplificados. La herramienta histórica de renombrado se conserva fuera de esta entrega.
+
+## Documentación
+
+| Documento | Uso |
+|---|---|
+| [Instalación](docs/INSTALACION.md) | Base nueva, actualización y configuración |
+| [Diccionario](docs/DICCIONARIO_DATOS_BD.md) | Tipos, nulabilidad, restricciones e índices |
+| [Funciones SQL](docs/FIRMAS_SQL.md) | Firmas, retornos, propietarios y permisos |
+| [Seguridad](docs/SEGURIDAD_Y_PERMISOS.md) | Actores, roles y reglas de negocio |
+| [Demostración](docs/DEMOSTRACION.md) | Datos, cuentas y recorrido del evaluador |
+| [Mantenimiento](docs/MANTENIMIENTO.md) | Nombres, métricas e intervenciones controladas |
+| [Recuperación](docs/RESPALDO_Y_RECUPERACION.md) | Respaldo, integridad y segunda PC |
+| [Estado final](docs/ESTADO_FINAL.md) | Alcance, evidencia y límites de la versión |
+| [Modelo](docs/modelo/modelo_entidad_relacion.svg) | Diagrama funcional; autorías y FKs completas en el diccionario |
 
 ## Pruebas
 
-Pruebas funcionales propias de 010/011: fixtures SQL y ROLLBACK; no requieren seeds. Las secuencias pueden avanzar. Usar postgres sin transacción abierta; las pruebas cambian internamente a plataforma_backend.
+Las pruebas deben ejecutarse sobre bases aisladas. [test/README.md](test/README.md) explica las suites y sus dependencias. La ruta automatizada Node crea sus propios PostgreSQL temporales y no toma la conexión de la central:
 
 ```powershell
-psql -X -U postgres -d TU_BASE -v ON_ERROR_STOP=1 -f database/test/pruebas_migracion_010.sql
-# Continuar solo si termino correctamente:
-psql -X -U postgres -d TU_BASE -v ON_ERROR_STOP=1 -f database/test/pruebas_migracion_011.sql
+Set-Location .\database\test
+npm ci
+npm test
 ```
 
-Concurrencia: usar únicamente el lanzador corregido. Crea bases separadas, instala 010/011 según el caso y configura las variables. No depende de $baseNueva ni reutiliza desarrollo.
+La primera instalación descarga binarios temporales de PostgreSQL para las pruebas. La alternativa con PostgreSQL ya instalado está en la misma guía. El informe final diferencia validación SQL/Node, concurrencia y comprobaciones operativas de Windows/HTTP.
 
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\database\test\ejecutar_concurrencia_010_011.ps1
-```
+## Estructura
 
-La política de ejecución se aplica solo a ese proceso. Se piden credenciales con Get-Credential y se restauran las variables del entorno al finalizar. La prueba 010 limpia sus fixtures; la 011 los conserva en su base descartable para respetar al último administrador. No desactivar triggers para limpiarla.
-
-Regresiones 003–009: conservar sus fixtures/seeds y seguir las instrucciones de cada archivo. Las pruebas funcionales, concurrentes y la integración HTTP son evidencias distintas. Logs del asistente: test/concurrencia_postgresql_18_6.log, test/validacion_postgresql_18_6.log y test/correccion_prevalidacion_linux.log. La validación Windows está registrada como confirmación de Jeison; guardar los logs finales de su equipo por separado.
-
-## Datos de demostración
-
-| Seed | Dependencia / propósito |
-|---|---|
-| datos_prueba.sql | Catálogos y escenario inicial; hashes ficticios de algunas cuentas no sirven para login |
-| datos_prueba_modulos_temas.sql | Módulos/temas del escenario inicial |
-| datos_prueba_actividades_intentos.sql | Estudiante autenticable, actividades e intentos; requiere hash bcrypt |
-| datos_prueba_administrador.sql | Administrador demo autenticable |
-| datos_prueba_docente.sql | Docente demo y curso DEMO-006 |
-| datos_prueba_integracion_resultados.sql | Tres temas SQL y resultados históricos |
-| datos_prueba_dificultad_009.sql | Referencia y actividades BAJA/MEDIA/ALTA; reutiliza estudiante |
-| datos_prueba_gestion_cuestionarios_010.sql | Curso separado, doble asignación docente y prácticas creadas por funciones |
-
-No cargar todos automáticamente al iniciar Express. Seguir dependencias y prompts de cada seed; ejecutar como administrador. Los seeds reejecutables conservan contenido e intentos y no son herramientas de reinicio. No asumir IDs fijos. Elegir y verificar el escenario oficial antes de centralizar.
-
-Las cuentas demo siguen siendo las existentes; 010/011 no cambian sus contraseñas. Generar hashes con bcryptjs siguiendo las guías anteriores; no publicar .env, tokens, passwords PostgreSQL o hashes reales de usuarios.
-
-## Seguridad y transición de registro
-
-- Roles de aplicación: ESTUDIANTE, DOCENTE, ADMINISTRADOR; distintos de los roles PostgreSQL.
-- Express: plataforma_backend; propietario operativo de funciones: plataforma_operaciones NOLOGIN. No usar postgres como cuenta habitual de Express.
-- Las funciones editoriales 010 exigen editor del curso y docente de la sección; un rol docente aislado no basta.
-- 011 bloquea ESTUDIANTE+DOCENTE activos y protege al último administrador efectivo, también frente a SQL directo. ADMINISTRADOR puede coexistir con uno académico.
-- No se amplían escrituras directas sobre cuestionarios. La lectura editorial de claves requiere autorización; 007 no las devuelve.
-- 011 mantiene temporalmente INSERT de registro para compatibilidad. security/002_cerrar_registro_directo.sql solo se aplica cuando backend ya usa registrar_estudiante y registro/login se comprobaron. No forma parte del instalador.
-- Tras el cierre, no reaplicar security/001_roles_permisos.sql como si fuera un script idempotente de permisos: volvería a habilitar los INSERT antiguos.
-- No hay RLS: el rol compartido y las funciones no sustituyen la autenticación del backend. Revalidar cuenta/roles actuales, no confiar solo en un JWT anterior a una revocación.
-
-## Lo que sigue pendiente
-
-Integración HTTP de 010/INC-09 y sus evidencias; cierre de registro cuando corresponda; operaciones de ediciones/secciones/asignaciones e inscripciones; consistencia/cierre de intentos y métricas; base central por red privada; datos oficiales; respaldo y restauración comprobados en otra computadora. Los pendientes se enumeran en esta sección. No se declara completada toda la BD v1 ni desplegada la base central.
+migrations y security definen la base; seeds contiene datos; scripts ofrece las entradas principales; operacion agrupa preparación y recuperación; test conserva pruebas y evidencias; docs documenta la versión. Las rutas de scripts, ejemplos y banco de preguntas corresponden a esta organización.

@@ -1,0 +1,117 @@
+{
+  "sesion": "piloto-100-202612",
+  "administradorEmail": "administrador.demo@example.com",
+  "inicio": "COMPLETAR_FECHA_ISO_CON_ZONA",
+  "fin": "COMPLETAR_FECHA_ISO_CON_ZONA",
+  "disponibleDesde": "COMPLETAR_FECHA_ISO_CON_ZONA",
+  "disponibleHasta": "COMPLETAR_FECHA_ISO_CON_ZONA",
+  "maxIntentos": 3,
+  "duracionMinutos": 30,
+  "finalidad": "EVALUACION",
+  "crearContexto": false,
+  "codigoEdicion": "PILOTO-100-202612",
+  "codigoSeccion": "PILOTO-15",
+  "cupoSeccion": 30,
+  "cursos": [
+    {
+      "numeroPDF": 1,
+      "nombrePDF": "Ciencias Sociales",
+      "cursoId": null,
+      "seccionId": null,
+      "modulos": [
+        {
+          "numeroPDF": 1,
+          "nombrePDF": "Historia dominicana",
+          "moduloId": null,
+          "temaId": null
+        },
+        {
+          "numeroPDF": 2,
+          "nombrePDF": "Geografía dominicana",
+          "moduloId": null,
+          "temaId": null
+        }
+      ]
+    },
+    {
+      "numeroPDF": 2,
+      "nombrePDF": "Lengua Española",
+      "cursoId": null,
+      "seccionId": null,
+      "modulos": [
+        {
+          "numeroPDF": 1,
+          "nombrePDF": "Ortografía",
+          "moduloId": null,
+          "temaId": null
+        },
+        {
+          "numeroPDF": 2,
+          "nombrePDF": "Comprensión lectora",
+          "moduloId": null,
+          "temaId": null
+        }
+      ]
+    },
+    {
+      "numeroPDF": 3,
+      "nombrePDF": "Matemática",
+      "cursoId": null,
+      "seccionId": null,
+      "modulos": [
+        {
+          "numeroPDF": 1,
+          "nombrePDF": "Aritmética",
+          "moduloId": null,
+          "temaId": null
+        },
+        {
+          "numeroPDF": 2,
+          "nombrePDF": "Álgebra básica",
+          "moduloId": null,
+          "temaId": null
+        }
+      ]
+    },
+    {
+      "numeroPDF": 4,
+      "nombrePDF": "Física",
+      "cursoId": null,
+      "seccionId": null,
+      "modulos": [
+        {
+          "numeroPDF": 1,
+          "nombrePDF": "Movimiento",
+          "moduloId": null,
+          "temaId": null
+        },
+        {
+          "numeroPDF": 2,
+          "nombrePDF": "Fuerza y energía",
+          "moduloId": null,
+          "temaId": null
+        }
+      ]
+    },
+    {
+      "numeroPDF": 5,
+      "nombrePDF": "Educación Física",
+      "cursoId": null,
+      "seccionId": null,
+      "modulos": [
+        {
+          "numeroPDF": 1,
+          "nombrePDF": "Baloncesto",
+          "moduloId": null,
+          "temaId": null
+        },
+        {
+          "numeroPDF": 2,
+          "nombrePDF": "Atletismo",
+          "moduloId": null,
+          "temaId": null
+        }
+      ]
+    }
+  ]
+}

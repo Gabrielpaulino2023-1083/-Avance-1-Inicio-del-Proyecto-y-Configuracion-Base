@@ -1,0 +1,138 @@
+erDiagram
+    usuarios ||--o{ usuario_roles : posee
+    roles ||--o{ usuario_roles : define
+    usuarios ||--o{ curso_editores : edita
+    cursos ||--o{ curso_editores : autoriza
+    cursos ||--o{ ediciones_curso : ofrece
+    ediciones_curso ||--o{ secciones : organiza
+    secciones ||--o{ seccion_docentes : asigna
+    usuarios ||--o{ seccion_docentes : imparte
+    usuarios ||--o{ inscripciones : estudia
+    secciones ||--o{ inscripciones : recibe
+    cursos ||--o{ modulos : contiene
+    modulos ||--o{ temas : contiene
+    temas ||--o{ actividades : propone
+    secciones ||--o{ actividades : publica
+    actividades ||--o{ preguntas : contiene
+    preguntas ||--o{ opciones_respuestas : ofrece
+    inscripciones ||--o{ intentos : realiza
+    actividades ||--o{ intentos : evalua
+    intentos ||--o{ respuestas : registra
+    preguntas ||--o{ respuestas : responde
+    respuestas ||--o{ respuesta_opciones : selecciona
+    opciones_respuestas ||--o{ respuesta_opciones : elegida
+    actividades {
+        integer id
+        integer seccion_id
+        integer tema_id
+        text titulo
+        text instrucciones
+    }
+    curso_editores {
+        integer id
+        integer curso_id
+        integer usuario_id
+        boolean activo
+        integer asignado_por
+    }
+    cursos {
+        integer id
+        text codigo
+        text nombre
+        text descripcion
+        character_varying_50_ estado
+    }
+    ediciones_curso {
+        integer id
+        integer curso_id
+        text codigo
+        text nombre
+        timestamp_with_time_zone fecha_inicio
+    }
+    inscripciones {
+        integer id
+        integer estudiante_id
+        integer edicion_id
+        integer seccion_id
+        character_varying_50_ estado
+    }
+    intentos {
+        integer id
+        integer actividad_id
+        integer inscripcion_id
+        integer numero_intento
+        text estado
+    }
+    modulos {
+        integer id
+        integer curso_id
+        text nombre
+        text descripcion
+        integer orden
+    }
+    opciones_respuestas {
+        integer id
+        integer pregunta_id
+        text texto
+        integer orden
+        boolean es_correcta
+    }
+    preguntas {
+        integer id
+        integer actividad_id
+        text enunciado
+        text tipo
+        integer orden
+    }
+    respuesta_opciones {
+        integer respuesta_id
+        integer pregunta_id
+        integer opcion_id
+    }
+    respuestas {
+        integer id
+        integer intento_id
+        integer pregunta_id
+        integer actividad_id
+        timestamp_with_time_zone creado_en
+    }
+    roles {
+        integer id
+        character_varying_50_ codigo
+        character_varying_50_ nombre
+    }
+    seccion_docentes {
+        integer id
+        integer seccion_id
+        integer usuario_id
+        boolean activo
+        integer asignado_por
+    }
+    secciones {
+        integer id
+        integer edicion_id
+        text codigo
+        integer cupo_maximo
+        character_varying_50_ estado
+    }
+    temas {
+        integer id
+        integer modulo_id
+        text nombre
+        text descripcion
+        integer orden
+    }
+    usuario_roles {
+        integer id
+        integer usuario_id
+        integer rol_id
+        boolean activo
+        integer asignado_por
+    }
+    usuarios {
+        integer id
+        character_varying_50_ nombre
+        character_varying_50_ apellido
+        text email
+        text password_hash
+    }

@@ -1,4 +1,4 @@
-param(
+﻿param(
     [string]$Servidor = 'localhost',
     [int]$Puerto = 5432,
     [string]$Usuario = 'postgres',
@@ -16,7 +16,7 @@ $versiones = if ($Prueba -eq 'Ambas') { @('010', '011') } else { @($Prueba) }
 foreach ($version in $versiones) {
     foreach ($archivo in @("instalar_revision_$version.sql", "pruebas_concurrencia_$version.cjs", 'comprobar_entorno_concurrencia.cjs')) {
         if (-not (Test-Path -LiteralPath (Join-Path $PSScriptRoot $archivo))) {
-            throw "Falta database/test/$archivo. Copiar el parche y conservar los archivos anteriores."
+            throw "Falta database/test/$archivo. Verificar la integridad de la carpeta de pruebas."
         }
     }
 }

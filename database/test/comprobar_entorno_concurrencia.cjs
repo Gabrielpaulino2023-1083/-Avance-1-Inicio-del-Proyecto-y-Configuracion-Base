@@ -2,7 +2,7 @@
 function configuracionPrueba(version) {
   const database=(process.env.DB_NAME||'').trim();
   const flag=`BD${version}_VALIDACION_AISLADA`;
-  if(!database) throw Error(`Falta DB_NAME. Las instrucciones anteriores podian usar $baseNueva sin definir. Use el lanzador ejecutar_concurrencia_010_011.ps1.`);
+  if(!database) throw Error(`Falta DB_NAME. Use el lanzador ejecutar_concurrencia_010_011.ps1.`);
   if(!/validacion|revision|test|prueba/i.test(database)) throw Error(`DB_NAME=${database}: esta prueba exige una base independiente de validacion/revision/test/prueba. No cambie esta proteccion para usar desarrollo.`);
   if(process.env[flag]!=='SI') throw Error(`Falta ${flag}=SI para la prueba ${version}. Cada prueba usa su propia confirmacion. Use el lanzador.`);
   const port=Number(process.env.DB_PORT||5432);
