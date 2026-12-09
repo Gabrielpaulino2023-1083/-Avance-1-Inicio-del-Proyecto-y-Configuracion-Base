@@ -1,0 +1,11 @@
+Destino 010: base=motor_adaptativo_revision010_concurrencia; usuario=postgres; search_path=pg_catalog, public
+Servidor: PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, 64-bit
+OK CONCURRENCIA 010: Editar antes de publicar: serializacion correcta
+OK CONCURRENCIA 010: publicacion conserva la edicion confirmada
+OK CONCURRENCIA 010: Iniciar impide archivo concurrente: esperado 55000, recibido 55000
+OK CONCURRENCIA 010: Publicar impide nueva pregunta concurrente: esperado 55000, recibido 55000
+OK CONCURRENCIA 010: Revocacion antes de editar: esperado 42501, recibido 42501
+OK CONCURRENCIA 010: edicion revocada no cambia contenido
+PRUEBAS CONCURRENCIA 010 COMPLETADAS: cuatro carreras y dos verificaciones de contenido.
+Fixtures concurrentes eliminados. Las secuencias pueden avanzar.
+

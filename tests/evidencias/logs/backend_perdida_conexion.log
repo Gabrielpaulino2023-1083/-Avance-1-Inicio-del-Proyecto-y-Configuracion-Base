@@ -1,0 +1,25 @@
+
+[arrancando el backend]
+◇ injected env (0) from .env
+Servidor corriendo en http://localhost:41149
+[pg pool] Connection terminated unexpectedly
+Error: Connection terminated unexpectedly
+    at /home/claude/v6/proyecto-grupo4/backend/node_modules/pg-pool/index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async Object.findCurrentAccess (/home/claude/v6/proyecto-grupo4/backend/src/models/userModel.js:45:20)
+    at async verifyToken (/home/claude/v6/proyecto-grupo4/backend/src/middlewares/authMiddleware.js:35:14)
+Error: Connection terminated due to connection timeout
+    at /home/claude/v6/proyecto-grupo4/backend/node_modules/pg-pool/index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async Object.findByEmail (/home/claude/v6/proyecto-grupo4/backend/src/models/userModel.js:13:20)
+    at async Object.login (/home/claude/v6/proyecto-grupo4/backend/src/services/authService.js:22:16)
+    at async login (/home/claude/v6/proyecto-grupo4/backend/src/controllers/authController.js:9:18) {
+  [cause]: Error: Connection terminated unexpectedly
+      at Connection.<anonymous> (/home/claude/v6/proyecto-grupo4/backend/node_modules/pg/lib/client.js:204:73)
+      at Object.onceWrapper (node:events:633:28)
+      at Connection.emit (node:events:519:28)
+      at Socket.<anonymous> (/home/claude/v6/proyecto-grupo4/backend/node_modules/pg/lib/connection.js:64:12)
+      at Socket.emit (node:events:519:28)
+      at TCP.<anonymous> (node:net:347:12)
+}
+[pg pool] Connection terminated unexpectedly

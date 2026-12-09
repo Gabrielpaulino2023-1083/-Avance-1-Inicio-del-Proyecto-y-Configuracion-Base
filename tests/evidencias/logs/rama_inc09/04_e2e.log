@@ -1,0 +1,91 @@
+◇ injected env (0) from .env
+▶ Frontend E2E — autenticación y navegación
+  ✔ CP-UI-01 login real desde el navegador contra el backend (CORS) (32256.572661ms)
+  ✔ CP-UI-02 login válido en la pantalla (2340.037416ms)
+  ✔ CP-UI-03 login inválido en la pantalla (2438.761986ms)
+  ✔ CP-UI-04 validación de campos vacíos e inválidos en el formulario (3194.554723ms)
+  ✔ CP-UI-05 rutas protegidas sin sesión redirigen a /login (3226.180596ms)
+  ✔ CP-UI-06 registro desde la pantalla y login con la cuenta nueva (4107.564274ms)
+  ✔ CP-UI-07 navegación entre pantallas sin recarga (2845.698997ms)
+  ✔ CP-UI-08 la sesión se conserva al recargar y se borra al cerrar sesión (3681.468576ms)
+  ✖ CP-UI-18 el menú muestra solo las secciones de cada rol (4551.594393ms)
+✖ Frontend E2E — autenticación y navegación (59219.121538ms)
+▶ Frontend E2E — motor adaptativo y datos reales
+  ✔ CP-UI-09 Dashboard con datos reales del backend (33543.457753ms)
+  ✔ CP-UI-10 cuestionario real de Contenido: responder y entregar (4598.86789ms)
+  ✔ CP-UI-11 las respuestas del estudiante se envían y guardan en el backend (2071.425613ms)
+  ✔ CP-UI-12 recorrido visual completo del estudiante con recomendación real (9159.010364ms)
+  ✔ CP-UI-13 estudiante sin intentos ni cursos ve avisos, no errores (4777.01873ms)
+  ✔ CP-UI-14 error del motor: la pantalla informa sin romperse (3694.669705ms)
+✔ Frontend E2E — motor adaptativo y datos reales (57845.619173ms)
+▶ Frontend E2E — administración de cursos y contenido
+  ✔ CP-UI-16 el administrador crea un curso desde la pantalla (4207.184397ms)
+  ✖ CP-UI-17 el docente crea un módulo de su curso desde la pantalla (31769.736166ms)
+✖ Frontend E2E — administración de cursos y contenido (35977.612071ms)
+▶ Frontend E2E — pendientes de integración y robustez
+  ✖ CP-UI-19 el docente elige su curso de una lista (cursos administrables) (31979.811128ms)
+  ✔ CP-UI-20 el Dashboard sigue funcionando cuando el motor falla (34600.310848ms)
+✖ Frontend E2E — pendientes de integración y robustez (66580.499445ms)
+▶ Frontend E2E — actividad sugerida y pérdida de conexión
+  ✔ CP-UI-21 la pantalla muestra la actividad sugerida por dificultad y permite practicarla (4567.391214ms)
+  ✔ CP-UI-22 sin internet a mitad del intento: avisa, no pierde el control y continúa al volver la conexión (4018.19829ms)
+✔ Frontend E2E — actividad sugerida y pérdida de conexión (8585.942921ms)
+▶ Frontend E2E — desconexión del backend
+  ✔ CP-UI-15 el frontend avisa cuando el backend se desconecta (5773.36463ms)
+✔ Frontend E2E — desconexión del backend (5773.565712ms)
+ℹ tests 22
+ℹ suites 6
+ℹ pass 19
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 234797.935302
+
+✖ failing tests:
+
+test at functional/e2e_frontend.test.mjs:282:3
+✖ CP-UI-18 el menú muestra solo las secciones de cada rol (4551.594393ms)
+  AssertionError [ERR_ASSERTION]: DOCENTE
+  + actual - expected
+  
+    [
+  +   'Dashboard',
+  -   'Inicio',
+      'Contenido',
+  +   'Resultados',
+  +   'Progreso'
+    ]
+  
+      at TestContext.<anonymous> (file:///home/claude/v5-inc09/tests/functional/e2e_frontend.test.mjs:294:14)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'Dashboard', 'Contenido', 'Resultados', 'Progreso' ],
+    expected: [ 'Inicio', 'Contenido' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at functional/e2e_frontend.test.mjs:455:3
+✖ CP-UI-17 el docente crea un módulo de su curso desde la pantalla (31769.736166ms)
+  page.waitForURL: Timeout 30000ms exceeded.
+  =========================== logs ===========================
+  waiting for navigation to "http://localhost:5181/gestion" until "load"
+  ============================================================
+      at TestContext.<anonymous> (/home/claude/v5-inc09/tests/functional/e2e_frontend.test.mjs:460:16) {
+    name: 'TimeoutError',
+    log: []
+  }
+
+test at functional/e2e_frontend.test.mjs:492:3
+✖ CP-UI-19 el docente elige su curso de una lista (cursos administrables) (31979.811128ms)
+  page.waitForURL: Timeout 30000ms exceeded.
+  =========================== logs ===========================
+  waiting for navigation to "http://localhost:5181/gestion" until "load"
+  ============================================================
+      at TestContext.<anonymous> (/home/claude/v5-inc09/tests/functional/e2e_frontend.test.mjs:496:16) {
+    name: 'TimeoutError',
+    log: []
+  }
